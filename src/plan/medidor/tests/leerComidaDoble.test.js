@@ -42,7 +42,7 @@ describe('leerComida: la comida doble se lee igual junta que plato a plato', () 
     }
   });
 
-  it('14 × 23 con SIBO (aceite aromatizado con ajo): igual junta que plato a plato', () => {
+  it('14 × 23 con SIBO: igual junta que plato a plato', () => {
     for (const [p, s] of pares()) {
       const m = componerComidaDoble(p, s, 2000, { porPlato: adaptarComidaFodmap });
       const { primero, segundo } = platosDe(m);

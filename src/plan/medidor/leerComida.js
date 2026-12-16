@@ -158,7 +158,7 @@ const RECONOCER = [
   [/mantequilla de cacahuete/, 'crema_cacahuete'],
   [/mantequilla/, 'mantequilla'],
   [/aove|aceite de oliva/, 'aove'],
-  // SIBO: sustituye al AOVE del plato (es aceite de oliva aromatizado).
+  // SIBO antes de D-125 (planes guardados): sustituía al AOVE del plato.
   [/aceite aromatizado con ajo/, 'aove'],
   [/aceite/, 'aceite_semillas'],
   [/almendra/, 'almendra'],

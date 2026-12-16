@@ -3,8 +3,7 @@
 //
 // Dos pasos (D-104):
 //   1. adaptarTextoFodmap: cambia lo que tiene sustituto de uso habitual en
-//      dietas bajas en FODMAP: el ajo se quita (o se usa aceite aromatizado
-//      con ajo, sin trozos), la cebolla y el puerro pasan a su parte verde,
+//      dietas bajas en FODMAP: el ajo se quita sin sustituto (D-125), la cebolla y el puerro pasan a su parte verde,
 //      el trigo a sin gluten, los lácteos a sin lactosa y la miel a sirope de
 //      arce.
 //   2. fodmapRestante: lo que queda alto en FODMAP y no tiene sustituto
@@ -15,27 +14,50 @@
 // Es una adaptación orientativa: la dieta baja en FODMAP se hace por fases y
 // la debe guiar un profesional (la app lo avisa).
 
+// Ajo (D-125, revierte D-113): se quita sin sustituto y se cocina con el aceite
+// del plato. Solo se quita el trozo del ajo; el resto de la frase se conserva
+// («Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón» →
+// «Calienta el aceite, aparta del fuego y añade el pimentón»).
 const CAMBIOS = [
-  // Lo ya adaptado no se vuelve a tocar (adaptar dos veces da lo mismo).
-  [/aceite aromatizado con ajo/gi, 'ACEITEAJO'],
-  [/\bal aceite de ajo\b/gi, 'al ACEITEDEAJO'],
-  // «Al ajillo»: el aceite aromatizado con ajo da el sabor sin los fructanos
-  // (son solubles en agua, no en aceite).
-  [/\bal ajillo\b/gi, 'al ACEITEDEAJO'],
-  [/\bsalsa de ajo, perejil y guindilla\b/gi, 'salsa de perejil y guindilla con ACEITEAJO'],
-  // Ajo: pasos de receta cuyo protagonista es el ajo.
-  [/\b(dora|sofr[ií]e|saltea|pocha|calienta)\s+(el\s+)?ajo\s+(laminado|picado|machacado)?[^.·]*/gi, 'Calienta ACEITEAJO (sin trozos de ajo)'],
-  [/\b(a[ñn]ade|echa)\s+(los\s+|el\s+)?ajos?\b[^.·]*/gi, 'añade 1 cda de ACEITEAJO'],
-  [/\bincorpora(r)?\s+(el\s+)?(sofrito de\s+)?ajo\b/gi, 'incorpora el ACEITEAJO'],
-  [/\bsofrito (suave )?de ajo( y aove)?/gi, 'ACEITEAJO'],
+  // Textos adaptados con el aceite aromatizado de D-113 (planes ya guardados):
+  // el aceite aromatizado vuelve a ser el AOVE del plato.
+  [/aceite aromatizado con ajo(\s*\(sin trozos( de ajo)?\))?/gi, 'AOVE'],
+  [/\bal aceite de ajo\b/gi, 'al ajillo'],
+  // «Al ajillo» de aliño (pasta, legumbres): el aliño queda en perejil y
+  // guindilla, que ya van en la receta y en la compra. Los platos en que el
+  // ajo es el plato («pollo al ajillo», con ajos enteros) no se adaptan: PROTAGONISTA.
+  // Conejo y gambas «al ajillo» de plantilla (D-105): guiso o salteado con perejil y guindilla.
+  [/\b(gambas|conejo) al ajillo\b/gi, '$1 con perejil y guindilla'],
+  [/\bal ajillo con ([^·.]+)/gi, (m, resto) => `con ${resto}, perejil y guindilla`],
+  [/\bal ajillo\b/gi, 'con perejil y guindilla'],
+  [/\bsalsa de ajo, perejil y guindilla\b/gi, 'salsa de perejil y guindilla'],
+  // La ajada (ajo dorado y pimentón) queda en aceite con pimentón.
+  [/\buna ajada \(ajo dorado y piment[oó]n fuera del fuego\)/gi, 'el aceite templado con pimentón (fuera del fuego)'],
+  [/\s*\(la ajada\)/gi, ''],
+  [/\b(la|una) ajada\b/gi, 'el aceite con pimentón'],
+  // Dorar el ajo en el aceite → calentar el aceite (sin el «hasta dorado»).
+  [/\b(dora|sofr[ií]e|saltea|pocha)\s+(el\s+)?ajos?(\s+(laminados?|picados?|machacados?))?\s+en\s+(el\s+|la\s+)?(aceite|aove|wok|sart[eé]n|cazuela)\b(\s+a fuego (bajo|suave|lento))?(\s+\d+\s*min)?(\s+(hasta (que est[eé] )?dorado|sin que (se )?dore))?/gi,
+    (m, ...g) => (/^(aceite|aove)$/i.test(g[5]) ? `calienta el ${g[5]}` : `calienta el aceite en ${g[4] || ''}${g[5]}`) + (g[6] || '')],
+  [/\b(dora|sofr[ií]e|saltea|pocha)\s+(el\s+)?ajos?(\s+(laminados?|picados?|machacados?))?(?=\s*[,.;])/gi, 'calienta el aceite'],
+  // «… y añade el ajo picado» / «añade los ajos enteros y …»: fuera ese trozo.
+  [/\s+y\s+(a[ñn]ade|echa)\s+(el\s+|los\s+)?ajos?(\s+(laminados?|picados?|machacados?|enteros?))?(\s+sin pelar)?\b/gi, ''],
+  [/\b(a[ñn]ade|echa)\s+(el\s+|los\s+)ajos?(\s+(laminados?|picados?|machacados?|enteros?))?(\s+sin pelar)?(\s+y\s+|\s*,\s*)?/gi, ''],
+  [/\b(incorpora(?:r)?)\s+(el\s+)?(sofrito (suave )?de\s+)?ajo(,\s*|\s+y\s+)/gi, (m, v) => `${v} `],
+  [/\bsofrito (suave )?de ajo( y aove)?/gi, 'aceite'],
+  [/,\s*ajo y jengibre\b/gi, ' y jengibre'],
   [/\bajo y jengibre\b/gi, 'jengibre'],
   [/\bajos?\s+(enteros?|laminados?|picados?|machacados?|en polvo|rallados?)(\s+(sin pelar|y laminados?|y picados?))*/gi, 'ajo'],
   [/\s*\+\s*ajo\b/gi, ''],
-  [/,\s*ajo\b/gi, ''],
+  // «limón, orégano y ajo» → «limón y orégano»; «la cebolla, el pimiento y el ajo» → «la cebolla y el pimiento».
+  [/,\s*([^,.;·()]+?)\s+y\s+(el\s+|los\s+)?ajos?\b(?!\s*,)/gi, (m, x) => ` y ${x}`],
+  [/\bcon\s+(el\s+)?ajo\s+y\s+/gi, 'con '],
+  // «sal y ajo, perejil…» → «sal, perejil…»; «cebolla y ajo, añade…» → «cebolla, añade…».
+  [/\s+y\s+(el\s+|los\s+)?ajos?\s*,/gi, ','],
+  [/,\s*(el\s+|los\s+)?ajos?\b/gi, ''],
   [/\bajo,\s*/gi, ''],
-  [/\s+y\s+ajo\b/gi, ''],
-  [/\bajo\s+y\s+/gi, ''],
-  [/\s+con\s+ajo\b/gi, ''],
+  [/\s+y\s+(el\s+|los\s+)?ajos?\b/gi, ''],
+  [/\b(el\s+|los\s+)?ajos?\s+y\s+/gi, ''],
+  [/\s+con\s+(el\s+)?ajo\b/gi, ''],
   [/\s+de\s+ajo\b/gi, ''],
   [/\s*·\s*ajo\b/gi, ''],
   [/^\s*ajo\b\s*(·\s*)?/gi, ''],
@@ -95,102 +117,58 @@ const LIMPIEZA = [
 // Conserva la mayúscula inicial de lo sustituido («Pasta integral» → «Pasta sin gluten»).
 const conMayuscula = (original, nuevo) => (/^[A-ZÁÉÍÓÚÑ]/.test(original) ? nuevo.charAt(0).toUpperCase() + nuevo.slice(1) : nuevo);
 
+// Lo que pone una regla en lugar de lo encontrado: una función o un texto con $1…$9.
+const sustituir = (por, args) => {
+  if (typeof por === 'function') return por(...args);
+  const grupos = args.slice(1).filter((x) => typeof x === 'string' || x === undefined);
+  return por.replace(/\$(\d)/g, (x, n) => grupos[n - 1] || '');
+};
+
 export function adaptarTextoFodmap(texto) {
   if (texto == null) return texto;
   let t = String(texto);
-  for (const [re, por] of CAMBIOS) t = t.replace(re, (m) => conMayuscula(m, m.replace(new RegExp(re.source, re.flags.replace('g', '')), por)));
+  for (const [re, por] of CAMBIOS) t = t.replace(re, (...args) => conMayuscula(args[0], sustituir(por, args)));
   for (const [re, por] of LIMPIEZA) t = t.replace(re, por);
-  t = t.replace(/ACEITEAJO/g, 'aceite aromatizado con ajo').replace(/ACEITEDEAJO/g, 'aceite de ajo').replace(/\(parte verde\) \(/g, '(parte verde, ');
+  t = t.replace(/\(parte verde\) \(/g, '(parte verde, ');
   return t.trim().replace(/^[a-záéíóúñ]/, (c) => (/^[A-ZÁÉÍÓÚÑ]/.test(String(texto).trim()) ? c.toUpperCase() : c));
 }
 
 // Platos cuyo protagonista es el ajo, la cebolla, el puerro o el espárrago:
 // no se adaptan, no se ofrecen.
-const PROTAGONISTA = /sopa de ajo|caldo de ajo|sopa castellana|ajo ?blanco|sopa de cebolla|cebolla caramelizada|crema de puerro|^\s*esp[aá]rragos/i;
+const PROTAGONISTA = /sopa de ajo|(pollo|champi[ñn]ones|setas) al ajillo|caldo de ajo|sopa castellana|ajo ?blanco|sopa de cebolla|cebolla caramelizada|crema de puerro|^\s*esp[aá]rragos/i;
 export function protagonistaFodmap(texto) {
   const m = String(texto || '').match(PROTAGONISTA);
   return m ? m[0].toLowerCase() : null;
 }
 
-const AROMATIZADO = /^\s*aceite aromatizado con ajo/i;
-const ACEITE_AROMATIZADO = 'aceite aromatizado con ajo';
-// Aceite de cocinar que el aromatizado puede sustituir, por orden: el AOVE y,
-// si no hay, el de girasol (también «Aceite de sésamo o girasol», el aceite de
-// cocinar del pad thai; decisión de Javi del 2026-11-13). Nunca el aceite de
-// sésamo solo, que es un aliño de sabor propio.
-const COCINAR = [
-  { tipo: 'aove', linea: /^\s*(aove|aceite de oliva( virgen)?( extra)?)\b/i, texto: /\baove\b( virgen extra)?|\baceite de oliva( virgen)?( extra)?/gi },
-  { tipo: 'girasol', linea: /^\s*aceite de (s[eé]samo o )?girasol\b/i, texto: /\baceite de (s[eé]samo o )?girasol\b/gi },
-];
+// Ajo en la compra: «Ajo (2 dientes)», «Ajo en polvo»… se quitan; si la línea
+// lleva algo más («Ajo y perejil»), se queda lo demás. El aceite de cocinar no
+// se toca (D-125: sin aceite aromatizado con ajo).
+const SOLO_AJO = /^\s*ajos?(\s+en polvo)?\s*(\(.*\))?\s*$/i;
+// Línea de D-113 sin cantidad, que se añadía al final: se quita.
+const AROMATIZADO_OPCIONAL = /^\s*aceite aromatizado con ajo\s*\(opcional\)\s*$/i;
 
-/** Compra adaptada y qué aceite de cocinar se ha sustituido (o null). */
 function adaptarCompra(lineas) {
   const out = [];
-  let sinAjo = false;
   for (const l of lineas || []) {
-    if (/^\s*ajos?\b/i.test(l)) { sinAjo = true; continue; }
+    if (SOLO_AJO.test(l) || AROMATIZADO_OPCIONAL.test(l)) continue;
     if (/^\s*guisantes\b/i.test(l)) continue;
-    // Ya sustituido: se conserva (adaptar dos veces da lo mismo). La línea
-    // antigua sin cantidad se quita y se sustituye el aceite de cocinar.
-    if (AROMATIZADO.test(l)) {
-      if (/\(opcional\)/i.test(l)) sinAjo = true;
-      else out.push(l);
-      continue;
-    }
     const a = adaptarTextoFodmap(l);
     if (a) out.push(a);
   }
-  if (!sinAjo || out.some((l) => AROMATIZADO.test(l))) return { lineas: out, sustituido: null };
-  for (const c of COCINAR) {
-    const i = out.findIndex((l) => c.linea.test(l));
-    if (i >= 0) {
-      out[i] = out[i].replace(c.linea, 'Aceite aromatizado con ajo');
-      return { lineas: out, sustituido: c };
-    }
-  }
-  return { lineas: out, sustituido: null };
+  return out;
 }
 
-/**
- * Líneas de la compra: el ajo suelto desaparece; el resto se adapta.
- * I-4 (decisiones de Javi, 2026-11-12): sin ajo, el aceite aromatizado con ajo
- * SUSTITUYE al aceite de cocinar del plato (el AOVE o, si no hay, el de
- * girasol; nunca el de sésamo), con su misma cantidad: una sola línea de
- * aceite. Antes se añadía al final «Aceite aromatizado con ajo (opcional)», sin
- * cantidad, y se contaba como una segunda ración de aceite. Sin aceite de
- * cocinar en la compra no hay nada que sustituir y no se añade aceite.
- */
+/** Líneas de la compra: el ajo desaparece; el resto se adapta. */
 export function adaptarCompraFodmap(lineas) {
-  return adaptarCompra(lineas).lineas;
-}
-
-// Mayúscula solo si empieza el texto o una frase; tras «·» o dentro de una frase,
-// minúscula, como escribe adaptarTextoFodmap (así adaptar dos veces da lo mismo).
-const enSuSitio = (nuevo) => (m, ...args) => {
-  const offset = args[args.length - 2];
-  const antes = args[args.length - 1].slice(0, offset);
-  return /(^\s*|\.\s+)$/.test(antes) ? nuevo.charAt(0).toUpperCase() + nuevo.slice(1) : nuevo;
-};
-
-/**
- * I-4. El texto nombra el mismo aceite que la compra: el aceite de cocinar
- * sustituido pasa a llamarse aceite aromatizado con ajo; y si la compra no
- * lleva aceite aromatizado (no había aceite de cocinar que sustituir), el texto
- * dice «aceite» donde la adaptación del ajo había escrito el aromatizado.
- */
-function textoCoherente(texto, sustituido, conAromatizado) {
-  if (typeof texto !== 'string') return texto;
-  let t = texto;
-  if (sustituido) t = t.replace(sustituido.texto, enSuSitio(ACEITE_AROMATIZADO));
-  if (!conAromatizado) t = t.replace(/aceite aromatizado con ajo(\s*\(sin trozos(?: de ajo)?\))?/gi, enSuSitio('aceite'));
-  return t;
+  return adaptarCompra(lineas);
 }
 
 const RESTANTE = /lenteja|garbanzo|alubia|jud[ií]as? (blanca|pinta|roja|negra)|fabes|frijol|habichuela|guisante|hummus|falafel|\bhab(as?|itas?)\b|edamame|cusc[uú]s|bulgur|seit[aá]n|centeno|cebada|coliflor|champi[ñn]ones(?! en conserva)|champi[ñn][oó]n\b|\bsetas?\b|shiitake|esp[aá]rrago|alcachofa|aguacate|guacamole|anacardo|pistacho|manzana|\bperas?\b|mango|sand[ií]a|melocot[oó]n|ciruela|cereza|\bajo\b|ajillo|\bcebolla\b|sopa de cebolla|crema de puerro|inulina|agave|\bpasas\b|\buvas? pasas?\b|vino dulce|moscatel|oporto|pedro xim[eé]nez|\bapio\b/i;
 
 /** Lo alto en FODMAP que queda tras adaptar (null si nada). */
 export function fodmapRestante(texto) {
-  const t = String(texto || '').replace(/aceite aromatizado con ajo[^·,.)]*/gi, ' ').replace(/sin gluten|sin lactosa|aceite de ajo/gi, ' ');
+  const t = String(texto || '').replace(/sin gluten|sin lactosa/gi, ' ');
   const m = t.match(RESTANTE);
   return m ? m[0].toLowerCase() : null;
 }
@@ -198,15 +176,13 @@ export function fodmapRestante(texto) {
 /** Adapta una comida completa (título, preparación, compra y receta). */
 export function adaptarComidaFodmap(meal) {
   if (!meal) return meal;
-  const { lineas, sustituido } = adaptarCompra(meal.shopping);
-  const conAromatizado = lineas.some((l) => AROMATIZADO.test(l));
-  const texto = (t) => textoCoherente(adaptarTextoFodmap(t), sustituido, conAromatizado);
+  const texto = adaptarTextoFodmap;
   return {
     ...meal,
     title: texto(meal.title),
     p1: texto(meal.p1),
     p2: texto(meal.p2),
-    shopping: lineas,
+    shopping: adaptarCompra(meal.shopping),
     recipe: Array.isArray(meal.recipe) ? meal.recipe.map((p) => (typeof p === 'string' ? texto(p) : p)) : meal.recipe,
     adaptadoFodmap: true,
   };

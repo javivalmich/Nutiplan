@@ -189,21 +189,18 @@ describe('la comida doble con una sola comida principal, con SIBO y con dietas',
     const s = CATALOGO.filter(esSegundoDeLegumbre)[0];
     const m = componerComidaDoble(p, s, 2000, { porPlato: (plato) => adaptarSiProcede(plato, sibo) });
     const [c1, c2] = compraPorPlato(m);
-    // El texto de cada plato nombra el mismo aceite que su compra (decisión de Javi del 2026-11-12).
-    expect(m.p1).toContain('aceite aromatizado con ajo (10 ml)');
-    expect(c1).toContain('Aceite aromatizado con ajo (10 ml)');
-    expect(m.p2).toContain('aceite aromatizado con ajo (15 ml)');
-    expect(c2).toContain('Aceite aromatizado con ajo (15 ml)');
-    expect(m.shopping.some((l) => /^AOVE/.test(l))).toBe(false);
+    // D-125: sin ajo y sin aceite aromatizado; cada plato conserva su AOVE, con su cantidad.
+    const aove = /^AOVE \(\d+ ml\)/;
+    expect(c1.some((l) => aove.test(l))).toBe(true);
+    expect(c2.some((l) => aove.test(l))).toBe(true);
+    expect([m.p1, m.p2, ...m.shopping].join(' · ')).not.toMatch(/\bajos?\b|aromatizado/i);
     // Ya adaptada: volver a pasarla por la adaptación no la toca.
     expect(adaptarSiProcede(m, sibo)).toBe(m);
     // Y las raciones la vuelven a escribir adaptada, plato a plato.
     const r = ajustarDia({ name: 'Lunes', meals: [m] }, sibo, 2000).day.meals[0];
     const [r1, r2] = compraPorPlato(r);
-    expect(r1.some((l) => /^Aceite aromatizado con ajo \(\d+ ml\)/.test(l))).toBe(true);
-    expect(r2.some((l) => /^Aceite aromatizado con ajo \(\d+ ml\)/.test(l))).toBe(true);
-    expect(r.shopping.some((l) => /^AOVE/.test(l))).toBe(false);
-    expect(r.p1).toMatch(/aceite aromatizado con ajo \(\d+ ml\)/);
-    expect(r.p2).toMatch(/aceite aromatizado con ajo \(\d+ ml\)/);
+    expect(r1.some((l) => aove.test(l))).toBe(true);
+    expect(r2.some((l) => aove.test(l))).toBe(true);
+    expect([r.p1, r.p2, ...r.shopping].join(' · ')).not.toMatch(/\bajos?\b|aromatizado/i);
   });
 });

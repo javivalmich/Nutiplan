@@ -5134,15 +5134,21 @@ Efecto (banco, línea base regenerada; medición de 100 semanas por perfil en `s
 - Pescado, semanas con 4: estándar 0 %; sin gluten 8 % → 5 %; SIBO 8 % → 10 %. Nunca 5.
   - En todas, el cuarto es la cena del domingo y actúa la vuelta atrás que ya existía (`tope_pescado_semana_cede_d099`).
   - El cuarto nunca es un plato nuevo; los nuevos solo están entre los tres primeros (en 4 de 5 semanas de sin gluten y 4 de 10 de SIBO).
+  - **Aceptado (Javi, 2026-12-17):** la cuarta ración de pescado, ocasional, en la cena del domingo. D-099.3 sigue por delante del tope (decisión del 2026-11-16); no se implementa la propuesta de mantener el tope y relajar la separación por proteína.
 - Solo el poke no sale nunca en ningún perfil. Los cuatro platos con verdura añadida ya salen.
 - Huevo secundario que sube de 1 a 2 (en 100 semanas): estándar 29 → 34, sin gluten 0 → 15, SIBO 0 → 1. Antes era la sopa castellana; ahora también las ensaladas de patata con atún, de arroz con atún y de garbanzos aliñados.
 - Usuarios actuales: la semana en curso está guardada y no se recalcula al abrir la app; el catálogo nuevo entra en la semana siguiente o cuando el usuario cambia una comida, regenera, hace el check-in o cambia el perfil.
 
-Pendiente
+Pendiente (PR aparte; este PR, el del lote 1, se fusiona tal cual cuando Javi pase `pdb.characterization`)
+- Los 77 platos que no han entrado, con su motivo y la propuesta para cada grupo: `scripts/recetarios/fuera-lote1.md`. Incluye la frecuencia ocasional con filtros y semilla, sin implementar, y qué hacer con los primeros.
+- **Adaptación a SIBO que borra más que el ajo** (ya estaba antes de este lote; `fodmap.js`, las reglas de «dora / sofríe / saltea el ajo…» y «añade el ajo…»). Cambian la frase entera hasta el punto por «Calienta aceite aromatizado con ajo» o «añade 1 cda de aceite aromatizado con ajo», y se pierde lo demás.
+  - Pasa en 13 platos, 11 de ellos disponibles para SIBO.
+  - El pimentón, que la guía AEG permite, se pierde en 3: merluza a la gallega, caldeirada y alubias blancas estofadas (esta, fuera para SIBO por la legumbre).
+  - En 4 guisos de plantilla se pierden también el perejil, la guindilla, la cebolla, el agua y el tiempo de cocción: ternera (2), conejo y crema de zanahoria con bacalao.
+  - Otros: las gambas del pad thai y del revuelto de gambas, el tomate y la albahaca de los gnocchi, el pimiento de la paella y el jengibre del wok.
 - Lote 2, con `bedca.json` en solo lectura: tabla de entradas propuestas por ingrediente y redacción de los diez «Ensalada — 150 g».
 - Los 16 primeros y guarniciones, el pez espada, los 29 ocasionales (15 del lote 1 y 14 del lote 2) y los cinco platos del punto 5.
 - Activar el capricho. Ese hueco tendrá que respetar el tope de pescado y la separación por proteína.
-- Pescado a 3 como máximo: propuesta pendiente de decisión. Cuando el tope cedería, mantenerlo y relajar solo en ese hueco la separación por proteína (D-099.3), con su causa. Revierte la prioridad decidida el 2026-11-16.
 - La alternativa que cambia una comida de una pareja de cremas puede traer otra crema del mismo vegetal fuera de la ventana (ya estaba pendiente en D-122).
 - `pdb.characterization` pasa con valores ficticios de localhost en la línea de comandos (37/37, igual que en `main`); falta pasarlo en un entorno con `.env.local` o en CI (el repo no tiene CI).
 - Falsos positivos de los filtros:

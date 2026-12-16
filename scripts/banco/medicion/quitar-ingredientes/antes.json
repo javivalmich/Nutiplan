@@ -1,0 +1,444 @@
+{
+  "alimentos": [
+    "ajo",
+    "cebolla",
+    "tomate",
+    "huevo",
+    "guisantes",
+    "queso"
+  ],
+  "filas": [
+    {
+      "perfil": "omni-1434",
+      "sinQuitar": 367,
+      "alimentos": {
+        "ajo": {
+          "quedan": 155,
+          "quitadosPorAlimento": 212,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 241,
+          "quitadosPorAlimento": 126,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 243,
+          "quitadosPorAlimento": 124,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 289,
+          "quitadosPorAlimento": 78,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 361,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 338,
+          "quitadosPorAlimento": 29,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "omni-2174",
+      "sinQuitar": 367,
+      "alimentos": {
+        "ajo": {
+          "quedan": 155,
+          "quitadosPorAlimento": 212,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 241,
+          "quitadosPorAlimento": 126,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 243,
+          "quitadosPorAlimento": 124,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 289,
+          "quitadosPorAlimento": 78,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 361,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 338,
+          "quitadosPorAlimento": 29,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "omni-2600-3comidas",
+      "sinQuitar": 367,
+      "alimentos": {
+        "ajo": {
+          "quedan": 155,
+          "quitadosPorAlimento": 212,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 241,
+          "quitadosPorAlimento": 126,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 243,
+          "quitadosPorAlimento": 124,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 289,
+          "quitadosPorAlimento": 78,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 361,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 338,
+          "quitadosPorAlimento": 29,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "omni-3714",
+      "sinQuitar": 367,
+      "alimentos": {
+        "ajo": {
+          "quedan": 155,
+          "quitadosPorAlimento": 212,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 241,
+          "quitadosPorAlimento": 126,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 243,
+          "quitadosPorAlimento": 124,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 289,
+          "quitadosPorAlimento": 78,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 361,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 338,
+          "quitadosPorAlimento": 29,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "celiaco-2400",
+      "sinQuitar": 269,
+      "alimentos": {
+        "ajo": {
+          "quedan": 102,
+          "quitadosPorAlimento": 167,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 178,
+          "quitadosPorAlimento": 91,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 193,
+          "quitadosPorAlimento": 76,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 231,
+          "quitadosPorAlimento": 38,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 265,
+          "quitadosPorAlimento": 4,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 262,
+          "quitadosPorAlimento": 7,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "sin-lactosa-2000",
+      "sinQuitar": 315,
+      "alimentos": {
+        "ajo": {
+          "quedan": 127,
+          "quitadosPorAlimento": 188,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 213,
+          "quitadosPorAlimento": 102,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 220,
+          "quitadosPorAlimento": 95,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 248,
+          "quitadosPorAlimento": 67,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 309,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 315,
+          "quitadosPorAlimento": 0,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "sin-pescado-2000",
+      "sinQuitar": 238,
+      "alimentos": {
+        "ajo": {
+          "quedan": 101,
+          "quitadosPorAlimento": 137,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 142,
+          "quitadosPorAlimento": 96,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 163,
+          "quitadosPorAlimento": 75,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 180,
+          "quitadosPorAlimento": 58,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 236,
+          "quitadosPorAlimento": 2,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 215,
+          "quitadosPorAlimento": 23,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "sibo-2000",
+      "sinQuitar": 305,
+      "alimentos": {
+        "ajo": {
+          "quedan": 129,
+          "quitadosPorAlimento": 176,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 218,
+          "quitadosPorAlimento": 87,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 199,
+          "quitadosPorAlimento": 106,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 236,
+          "quitadosPorAlimento": 69,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 303,
+          "quitadosPorAlimento": 2,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 278,
+          "quitadosPorAlimento": 27,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "vegetariana-2000",
+      "sinQuitar": 101,
+      "alimentos": {
+        "ajo": {
+          "quedan": 59,
+          "quitadosPorAlimento": 42,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 53,
+          "quitadosPorAlimento": 48,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 60,
+          "quitadosPorAlimento": 41,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 67,
+          "quitadosPorAlimento": 34,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 101,
+          "quitadosPorAlimento": 0,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 89,
+          "quitadosPorAlimento": 12,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "vegana-1400",
+      "sinQuitar": 54,
+      "alimentos": {
+        "ajo": {
+          "quedan": 34,
+          "quitadosPorAlimento": 20,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 19,
+          "quitadosPorAlimento": 35,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 31,
+          "quitadosPorAlimento": 23,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 54,
+          "quitadosPorAlimento": 34,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 54,
+          "quitadosPorAlimento": 0,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 54,
+          "quitadosPorAlimento": 0,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "omni-2174-ancla",
+      "sinQuitar": 367,
+      "alimentos": {
+        "ajo": {
+          "quedan": 155,
+          "quitadosPorAlimento": 212,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 241,
+          "quitadosPorAlimento": 126,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 243,
+          "quitadosPorAlimento": 124,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 289,
+          "quitadosPorAlimento": 78,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 361,
+          "quitadosPorAlimento": 6,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 338,
+          "quitadosPorAlimento": 29,
+          "adaptados": 0
+        }
+      }
+    },
+    {
+      "perfil": "omni-2000-sin-atun",
+      "sinQuitar": 342,
+      "alimentos": {
+        "ajo": {
+          "quedan": 134,
+          "quitadosPorAlimento": 208,
+          "adaptados": 0
+        },
+        "cebolla": {
+          "quedan": 221,
+          "quitadosPorAlimento": 121,
+          "adaptados": 0
+        },
+        "tomate": {
+          "quedan": 238,
+          "quitadosPorAlimento": 104,
+          "adaptados": 0
+        },
+        "huevo": {
+          "quedan": 275,
+          "quitadosPorAlimento": 67,
+          "adaptados": 0
+        },
+        "guisantes": {
+          "quedan": 338,
+          "quitadosPorAlimento": 4,
+          "adaptados": 0
+        },
+        "queso": {
+          "quedan": 315,
+          "quitadosPorAlimento": 27,
+          "adaptados": 0
+        }
+      }
+    }
+  ]
+}

@@ -80,8 +80,8 @@ export const TEXTO_INTOLERANCIA = Object.freeze({
   frutos_secos: /nuez|nueces|almendra|pistacho|cacahuete|anacardo|avellana|frutos secos|pi[ñn]ones|sésamo|tahini/i,
 });
 const PROTEINA_INTOLERANCIA = Object.freeze({
-  pescado: new Set(['salmon', 'merluza', 'bacalao', 'dorada', 'sardinas', 'atun', 'bonito', 'corvina']),
-  mariscos: new Set(['gambas', 'calamares', 'mejillones', 'berberechos']),
+  pescado: new Set(['salmon', 'merluza', 'bacalao', 'dorada', 'sardinas', 'atun', 'bonito', 'corvina', 'lubina', 'trucha', 'caballa', 'jurel', 'palometa']),
+  mariscos: new Set(['gambas', 'calamares', 'mejillones', 'berberechos', 'pulpo', 'sepia', 'almejas', 'langostinos']),
   cerdo: new Set(['cerdo', 'jamon', 'lacon', 'guanciale']),
   huevo: new Set(['huevo']),
   legumbres: new Set(['lentejas', 'garbanzos', 'alubias', 'alubias_negras', 'tofu']),
@@ -201,8 +201,8 @@ export function filtrarCatalogo(catalogBase, profile, targetKcal, opts) {
 // ─── Memoria de proteínas del motor viejo (por si se vuelve a él) ───────────
 
 const LEGUMBRE = new Set(['lentejas', 'garbanzos', 'alubias', 'alubias_negras']);
-const PESCADO = new Set(['salmon', 'merluza', 'bacalao', 'dorada', 'sardinas', 'atun', 'bonito', 'corvina']);
-const MARISCO = new Set(['gambas', 'calamares', 'mejillones', 'berberechos']);
+const PESCADO = new Set(['salmon', 'merluza', 'bacalao', 'dorada', 'sardinas', 'atun', 'bonito', 'corvina', 'lubina', 'trucha', 'caballa', 'jurel', 'palometa']);
+const MARISCO = new Set(['gambas', 'calamares', 'mejillones', 'berberechos', 'pulpo', 'sepia', 'almejas', 'langostinos']);
 function claveMemoria(prot) {
   if (!prot) return 'pollo';
   if (LEGUMBRE.has(prot)) return 'legumbre';

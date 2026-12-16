@@ -107,6 +107,8 @@ export const TOPE_PROTEINA_SEMANA = 2;
  */
 export const ESPECIES_PESCADO_MARISCO = Object.freeze(new Set([
   'atun', 'bacalao', 'berberechos', 'bonito', 'calamares', 'corvina', 'dorada', 'gambas', 'mejillones', 'merluza', 'salmon', 'sardinas',
+  // Platos de los recetarios (2026-12-16): la lubina, especie propia, y las del lote 2. El pez espada, no (Javi).
+  'lubina', 'trucha', 'caballa', 'jurel', 'palometa', 'pulpo', 'sepia', 'almejas', 'langostinos',
 ]));
 
 /** ¿Es un plato de pescado o marisco (por su proteina principal)? */

@@ -87,6 +87,9 @@ const LIMPIEZA = [
   [/\by\s*(·|,|$)/gi, '$1'],
   [/^\s*[·,]\s*/g, ''],
   [/\s*[·,]\s*$/g, ''],
+  // Otra vez tras quitar la «y» suelta («el azafrán y, al hervir» → «el azafrán, al hervir»):
+  // sin esto quedaba «azafrán , al hervir» y adaptar dos veces no daba lo mismo.
+  [/\s+([,.)])/g, '$1'],
 ];
 
 // Conserva la mayúscula inicial de lo sustituido («Pasta integral» → «Pasta sin gluten»).

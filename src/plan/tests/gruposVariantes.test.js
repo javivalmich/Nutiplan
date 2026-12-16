@@ -22,7 +22,7 @@ describe('grupos de variantes en el catálogo', () => {
     }
     for (const [g, n] of Object.entries(cuenta)) expect([g, n > 1]).toEqual([g, true]);
   });
-  it('los demás platos no llevan grupo', () => {
-    for (const d of cat) if (!GRUPO_DE_PLATO_EXISTENTE[d.id]) expect(d.grupo).toBeUndefined();
+  it('los demás platos de antes no llevan grupo', () => {
+    for (const d of cat) if (!GRUPO_DE_PLATO_EXISTENTE[d.id] && !d.id.startsWith('rec_')) expect(d.grupo).toBeUndefined();
   });
 });

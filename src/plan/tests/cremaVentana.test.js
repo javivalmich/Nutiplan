@@ -117,13 +117,16 @@ describe('D-122: el texto de los dos días y el medidor', () => {
   });
 });
 
+// Con el catálogo de antes de los platos de los recetarios (2026-12-16): con ellos, en estas 120 semanas
+// ninguna crema se repite y la pareja no llega a formarse. Se prueba el mecanismo con las semanas de siempre.
+const SIN_RECETARIOS = catalogoApp().filter((d) => !d.id.startsWith('rec_'));
 describe('D-122: en semanas reales', { timeout: 300000 }, () => {
   const semanas = [];
   for (const id of ['omni-1434', 'omni-2174', 'celiaco-2400']) {
     const p = PERFILES.find((x) => x.id === id);
     let ant = null;
     for (let w = 60; w < 100; w++) {
-      const plan = generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w) });
+      const plan = generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w), catalogo: SIN_RECETARIOS });
       semanas.push({ id, w, p, plan });
       ant = plan;
     }
@@ -153,7 +156,7 @@ describe('D-122: en semanas reales', { timeout: 300000 }, () => {
     const { plan, p, w, id } = caso;
     const i = plan.days.findIndex((d) => d.meals.some((m) => m && m._crema && m._crema.rol === 'cocinar'));
     const m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
-    const n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {} });
+    const n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, catalogo: SIN_RECETARIOS });
     const resto = n.days.flatMap((d) => d.meals.filter(Boolean));
     expect(resto.some((x) => x._crema)).toBe(false);
     expect(resto.some((x) => (x.recipe || []).some((r) => /que hiciste el /.test(r)))).toBe(false);

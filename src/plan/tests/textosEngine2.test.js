@@ -15,7 +15,10 @@ import { INGREDIENTES } from '../../engine2/nutrientes/ingredientes.js';
 import { FREEFORM_POOL } from '../../data/freeformPool.js';
 
 const P = { intolerances: [], eliminatedFoods: [], tiempoCocina: 'normal', experiencia: 'intermedio', simpleMode: false, hambre: 'media', kcalAdjust: 0, extras: {}, gender: 'female', age: 34, weight: 62, height: 165, activity: 'moderate', goal: 'maintain', mealsPerDay: 4, trainingDays: ['Martes'] };
-const O = (w, u = 'textos') => ({ month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: u, saveMealMemory: () => {}, platosRecientes: [] });
+// Con el catálogo de antes de los platos de los recetarios (2026-12-16): estos tests miran los textos de los
+// platos compuestos en semanas concretas, y con los platos nuevos esas semanas llevan menos compuestos.
+const SIN_RECETARIOS = catalogoApp().filter((d) => !d.id.startsWith('rec_'));
+const O = (w, u = 'textos') => ({ month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: u, saveMealMemory: () => {}, platosRecientes: [], catalogo: SIN_RECETARIOS });
 const texto = (m) => [m.title, m.p1, m.p2, ...(m.shopping || []), ...((m.recipe || []).filter((x) => typeof x === 'string'))].join(' · ');
 const DEFECTOS = /\d+\s*g g\b|(^|·)\s*·|\s{2,}|undefined|null|NaN|\bel (patata|quinoa|pasta)\b|(Ternera|Pechuga de (pollo|pavo)|Merluza|Dorada)( magra| fresco)? \(\d+ g\) (salteado|guisado|asado|revuelto)\b/;
 const compuestos = catalogoApp().filter((d) => tuplaDe(d.id));

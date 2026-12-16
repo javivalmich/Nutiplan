@@ -4049,6 +4049,10 @@ export function checkDuplicates(combos) {
       }
     }
 
+    // Variantes declaradas (mismo grupo, GRUPOS_VARIANTES.js; 2026-12-16): misma
+    // proteína y mismo tipo de plato a propósito; no son duplicado.
+    var previo = byProteinPlate[key] !== undefined ? combos[byProteinPlate[key]] : null;
+    if (previo && c.grupo && previo.grupo === c.grupo) continue;
     if (byProteinPlate[key] !== undefined) {
       softDuplicates.push({
         key: key,

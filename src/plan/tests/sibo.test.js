@@ -18,19 +18,23 @@ describe('adaptación baja en FODMAP', () => {
     expect(adaptarTextoFodmap('Espinacas salteadas con ajo 3 min')).toBe('Espinacas salteadas 3 min');
     expect(adaptarTextoFodmap('Sofríe cebolla picada')).toBe('Sofríe cebolleta (parte verde) picada');
     expect(adaptarTextoFodmap('Pasta integral (80g) · yogur griego 0% (125g) · 1 cda miel')).toBe('Pasta sin gluten (80g) · yogur sin lactosa (125g) · 1 cda sirope de arce');
-    expect(adaptarTextoFodmap('Dora el ajo laminado en AOVE')).toMatch(/^Calienta aceite aromatizado con ajo/);
+    expect(adaptarTextoFodmap('Dora el ajo laminado en AOVE')).toBe('Calienta el AOVE');
     expect(adaptarTextoFodmap('Bechamel con leche y harina')).toBe('Bechamel con leche sin lactosa y harina de arroz');
     expect(adaptarTextoFodmap('Ceviche en leche de tigre')).toBe('Ceviche en leche de tigre');
   });
 
-  it('el ajillo se hace con aceite aromatizado y las verduras de acompañamiento se cambian', () => {
-    expect(adaptarTextoFodmap('Pasta integral al ajillo con gambas')).toBe('Pasta sin gluten al aceite de ajo con gambas');
-    expect(adaptarTextoFodmap('salsa de ajo, perejil y guindilla')).toBe('salsa de perejil y guindilla con aceite aromatizado con ajo');
+  // D-125: sin aceite aromatizado; el ajillo de aliño queda en perejil y guindilla.
+  it('el ajillo de aliño queda en perejil y guindilla y las verduras de acompañamiento se cambian', () => {
+    expect(adaptarTextoFodmap('Pasta integral al ajillo con gambas')).toBe('Pasta sin gluten con gambas, perejil y guindilla');
+    expect(adaptarTextoFodmap('Conejo al ajillo con zanahoria y arroz blanco')).toBe('Conejo con perejil y guindilla con zanahoria y arroz blanco');
+    expect(adaptarTextoFodmap('salsa de ajo, perejil y guindilla')).toBe('salsa de perejil y guindilla');
     expect(adaptarTextoFodmap('Muslo de pollo · ajo entero sin pelar y laminado · patatas')).toBe('Muslo de pollo · patatas');
     expect(adaptarTextoFodmap('Ternera con champiñones')).toBe('Ternera con champiñones en conserva');
     expect(adaptarTextoFodmap('Salmón con espárragos (190g)')).toBe('Salmón con judías verdes (190g)');
     expect(protagonistaFodmap('Espárragos con mayonesa y atún')).toBeTruthy();
-    expect(fodmapRestante(adaptarTextoFodmap('Pollo al ajillo con champiñones'))).toBeNull();
+    // El pollo al ajillo (ajos enteros) no tiene sentido sin ajo: no se ofrece.
+    expect(protagonistaFodmap('Pollo al ajillo con patatas nuevas')).toBeTruthy();
+    expect(protagonistaFodmap('Conejo al ajillo con zanahoria')).toBeNull();
   });
 
   it('adaptar dos veces da lo mismo', () => {
@@ -56,7 +60,7 @@ describe('planes con SIBO', { timeout: 120000 }, () => {
       for (const d of p.days) for (const m of d.meals) {
         if (!m) continue;
         expect(intoleranciasDe(m, P), `${d.name} ${m.time}: ${m.title}`).toEqual([]);
-        expect(texto(m).replace(/aceite (aromatizado con|de) ajo/gi, '')).not.toMatch(/\bajo\b|\bcebolla\b|pan integral|yogur griego 0/i);
+        expect(texto(m)).not.toMatch(/\bajo\b|ajillo|aromatizado|\bcebolla\b|pan integral|yogur griego 0/i);
       }
     }
   });

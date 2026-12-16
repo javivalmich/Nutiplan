@@ -4620,6 +4620,8 @@ Lo que la ficha pide en poca cantidad (una salsa, un rebozado, un aderezo) se si
 
 ## D-113 — [2026-11-13] SIBO: el aceite aromatizado con ajo sustituye al aceite de cocinar
 
+**Revertida por D-125 (2026-12-17):** con SIBO ya no hay aceite aromatizado con ajo.
+
 Decide: Javi (2026-11-12 y 2026-11-13). Implementado en `33abeae`, `1ca217c` y `5c2e1a9` (rama `motor/i0-banco-cantidades`).
 
 Contexto
@@ -5141,7 +5143,7 @@ Efecto (banco, línea base regenerada; medición de 100 semanas por perfil en `s
 
 Pendiente (PR aparte; este PR, el del lote 1, se fusiona tal cual cuando Javi pase `pdb.characterization`)
 - Los 77 platos que no han entrado, con su motivo y la propuesta para cada grupo: `scripts/recetarios/fuera-lote1.md`. Incluye la frecuencia ocasional con filtros y semilla, sin implementar, y qué hacer con los primeros.
-- **Adaptación a SIBO que borra más que el ajo** (ya estaba antes de este lote; `fodmap.js`, las reglas de «dora / sofríe / saltea el ajo…» y «añade el ajo…»). Cambian la frase entera hasta el punto por «Calienta aceite aromatizado con ajo» o «añade 1 cda de aceite aromatizado con ajo», y se pierde lo demás.
+- **Adaptación a SIBO que borra más que el ajo** (resuelto en D-125) (ya estaba antes de este lote; `fodmap.js`, las reglas de «dora / sofríe / saltea el ajo…» y «añade el ajo…»). Cambian la frase entera hasta el punto por «Calienta aceite aromatizado con ajo» o «añade 1 cda de aceite aromatizado con ajo», y se pierde lo demás.
   - Pasa en 13 platos, 11 de ellos disponibles para SIBO.
   - El pimentón, que la guía AEG permite, se pierde en 3: merluza a la gallega, caldeirada y alubias blancas estofadas (esta, fuera para SIBO por la legumbre).
   - En 4 guisos de plantilla se pierden también el perejil, la guindilla, la cebolla, el agua y el tiempo de cocción: ternera (2), conejo y crema de zanahoria con bacalao.
@@ -5158,3 +5160,51 @@ Pendiente (PR aparte; este PR, el del lote 1, se fusiona tal cual cuando Javi pa
 
 Estado resultante
 Implementado en la rama, sin merge.
+
+## D-125 — [2026-12-17] SIBO: el ajo se quita sin sustituto y solo el trozo del ajo (revierte D-113)
+
+Decide: Javi (2026-12-17). Rama `motor/fix-fodmap-frase`.
+
+Contexto
+- La adaptación a SIBO (`src/engine2/nutrientes/fodmap.js`) cambiaba la frase entera del ajo, hasta el punto, por «Calienta aceite aromatizado con ajo (sin trozos)» o «añade 1 cda de aceite aromatizado con ajo». Se perdía lo que iba después del ajo en 13 platos, 11 de ellos disponibles para SIBO (lista en D-124, Pendiente): el pimentón de la merluza a la gallega y de la caldeirada, las gambas del pad thai y del revuelto, y el agua, la cebolla y la cocción de los guisos de plantilla.
+- D-113 hacía que, con SIBO, el aceite aromatizado con ajo sustituyera al aceite de cocinar del plato, para que no hubiera dos aceites.
+
+Por qué revierte D-113
+Javi decide que, para SIBO, el ajo se quite sin sustituto y se cocine con el AOVE normal del plato: no se usa aceite aromatizado con ajo, ni como sustituto ni en el texto. Sin aceite aromatizado no queda nada que sustituir. El problema que resolvía D-113 (una segunda ración de aceite sin cantidad) no vuelve, porque la adaptación ya no añade ni cambia ningún aceite: el del plato se queda con su nombre y su cantidad. Se retira el código de D-113 (sustitución en la compra y texto coherente con ella).
+
+Decisión
+1. Con SIBO, el ajo se quita sin sustituto. En la compra se quitan las líneas que solo son ajo («Ajo (2 dientes)», «Ajo en polvo»); de «Ajo y perejil» queda «Perejil» (antes se perdía la línea entera). El aceite de cocinar no se toca: el AOVE sigue siendo AOVE, el girasol sigue siendo girasol.
+2. De cada frase se quita solo el trozo del ajo y se conserva el resto:
+   - «Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón» → «Calienta el aceite, aparta del fuego y añade el pimentón». Lo que solo describe el ajo («hasta dorado», «sin que dore») se va con él.
+   - «… y añade el ajo picado» → fuera ese trozo; «Saltea ajo y gambas» → «Saltea gambas».
+   - «limón, orégano y ajo» → «limón y orégano»; «sal y ajo, perejil y guindilla» → «sal, perejil y guindilla».
+   - La ajada (ajo dorado y pimentón) pasa a «el aceite con pimentón».
+3. Platos con el ajo en el nombre:
+   - **Excluido de SIBO:** «Pollo al ajillo con patatas nuevas». Lleva 8 dientes de ajo enteros: sin ellos el plato pierde el sentido. Se excluye por nombre («pollo / champiñones / setas al ajillo», `protagonistaFodmap`).
+   - **Pasta al ajillo** (con atún, huevos, pollo, gambas y merluza): el aliño es ajo, perejil y guindilla, y la receta y la compra ya llevan el perejil y la guindilla. «Pasta integral al ajillo con gambas» → «Pasta sin gluten con gambas, perejil y guindilla».
+   - **Conejo y gambas «al ajillo»** (nombre que les da D-105 a los guisos y salteados de plantilla con ajo, perejil y guindilla): son un guiso o un salteado con perejil, guindilla y cebolla. «Conejo al ajillo con zanahoria y arroz blanco» → «Conejo con perejil y guindilla con zanahoria y arroz blanco».
+   - **Legumbres al ajillo:** el mismo cambio de nombre, aunque no se ofrecen con SIBO (legumbre).
+   - **Aliños con ajo en el nombre** («con limón, orégano y ajo», «con ajo, perejil y guindilla», «con pimentón ahumado y ajo», «salsa de ajo, perejil y guindilla»): el nombre queda sin el ajo y coincide con la receta.
+   - **Merluza a la gallega, caldeirada y bacalao con grelos:** conservan el pimentón; la ajada pasa a aceite con pimentón.
+4. Planes guardados con el aceite aromatizado de D-113: si se vuelven a adaptar, «aceite aromatizado con ajo» pasa a AOVE con su cantidad y la línea antigua «(opcional)» se quita. El medidor sigue leyendo el aceite aromatizado como AOVE.
+5. Si tras adaptar queda la palabra «ajo» en un texto, el plato no se ofrece (`fodmapRestante` ya no descuenta el aceite aromatizado). En el catálogo actual no queda en ninguno.
+6. El aviso de la app con SIBO dice «sin ajo», sin «(aceite aromatizado con ajo)».
+7. Tests:
+   - `src/plan/tests/siboFraseAjo.test.js`: los 13 platos, con el paso afectado tal como queda; cada paso conserva todas sus palabras menos las del ajo. Con el código anterior fallan 26 de sus 27 casos.
+   - `src/plan/tests/siboSinAjo.test.js` sustituye a `siboAceite.test.js` (D-113).
+
+Medido
+- **Catálogo**, 347 platos con las reservas de dieta: fuera de las frases con ajo solo cambian 8 textos. En 5 platos (pad thai, wok, gyozas, teriyaki y bibimbap) el aceite de girasol vuelve a ser girasol; en 2, la línea «Ajo y perejil» conserva el perejil (albóndigas de ternera y de pescado).
+- **Platos que se ofrecen con SIBO:** 284 → 285.
+  - Sale «Pollo al ajillo con patatas nuevas».
+  - Entran «Redondo de ternera en su salsa con arroz blanco» y «Bacalao con grelos y cachelos». Antes la adaptación les dejaba «el ajo en trozos» y «ajada (ajo dorado…)», y ese ajo los excluía.
+- **Banco, perfil `sibo-2000`**, 8 semanas, 224 comidas:
+  - Comidas con aceite aromatizado: 51 → 0.
+  - Cambian de plato 93 comidas. El cambio viene solo de los 3 platos que entran o salen. Control: con el código nuevo y el conjunto de platos de antes, no cambia de plato ninguna comida y solo cambia el texto de esas 51. Ninguno de los 3 platos sale en los menús de estas 8 semanas.
+  - Desvío de la semana: de −1,8…−0,4 % a −2,5…−0,9 %, dentro de ±5 %.
+  - Platos vetados: 0.
+  - Los demás perfiles del banco no cambian.
+  - Línea base regenerada en el mismo commit.
+
+Estado resultante
+Una persona con SIBO ve las recetas enteras sin el ajo, cocinadas con el aceite del plato y con la cantidad de la compra.

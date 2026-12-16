@@ -5,9 +5,8 @@
 //
 // La comida con primero y segundo (D-116, textos/comidaDoble.js) no se adapta
 // entera: se adapta cada plato por separado, antes de unirlos (al componerla y
-// al volver a escribirla con sus cantidades). Adaptada entera, la sustitución
-// del aceite por el aromatizado con ajo (SIBO) solo alcanzaría al primer aceite
-// de la compra, y el texto del segundo nombraría otro aceite que su compra.
+// al volver a escribirla con sus cantidades), para que cada plato conserve su
+// texto y su compra.
 
 import { adaptarComidaFodmap } from '../engine2/nutrientes/fodmap.js';
 import { adaptarComidaDieta, dietaDe } from '../engine2/nutrientes/dietas.js';

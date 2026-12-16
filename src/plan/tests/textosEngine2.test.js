@@ -15,10 +15,11 @@ import { INGREDIENTES } from '../../engine2/nutrientes/ingredientes.js';
 import { FREEFORM_POOL } from '../../data/freeformPool.js';
 
 const P = { intolerances: [], eliminatedFoods: [], tiempoCocina: 'normal', experiencia: 'intermedio', simpleMode: false, hambre: 'media', kcalAdjust: 0, extras: {}, gender: 'female', age: 34, weight: 62, height: 165, activity: 'moderate', goal: 'maintain', mealsPerDay: 4, trainingDays: ['Martes'] };
-// Con el catálogo de antes de los platos de los recetarios (2026-12-16): estos tests miran los textos de los
-// platos compuestos en semanas concretas, y con los platos nuevos esas semanas llevan menos compuestos.
+// Las reglas del plan se prueban con el catálogo actual y con el de antes de los platos de los recetarios
+// (2026-12-16), que es el de las semanas con las que se escribieron estos tests.
 const SIN_RECETARIOS = catalogoApp().filter((d) => !d.id.startsWith('rec_'));
-const O = (w, u = 'textos') => ({ month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: u, saveMealMemory: () => {}, platosRecientes: [], catalogo: SIN_RECETARIOS });
+const CATALOGOS = [['catálogo actual', catalogoApp()], ['catálogo sin recetarios', SIN_RECETARIOS]];
+const O = (w, u = 'textos', catalogo = catalogoApp()) => ({ month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: u, saveMealMemory: () => {}, platosRecientes: [], catalogo });
 const texto = (m) => [m.title, m.p1, m.p2, ...(m.shopping || []), ...((m.recipe || []).filter((x) => typeof x === 'string'))].join(' · ');
 const DEFECTOS = /\d+\s*g g\b|(^|·)\s*·|\s{2,}|undefined|null|NaN|\bel (patata|quinoa|pasta)\b|(Ternera|Pechuga de (pollo|pavo)|Merluza|Dorada)( magra| fresco)? \(\d+ g\) (salteado|guisado|asado|revuelto)\b/;
 const compuestos = catalogoApp().filter((d) => tuplaDe(d.id));
@@ -63,10 +64,10 @@ describe('platos compuestos escritos por engine2', () => {
   });
 });
 
-describe('en el plan', { timeout: 300000 }, () => {
-  it('las cantidades del texto son las de la compra y la semana sale igual con la misma semilla', () => {
-    const a = generarPlan(P, 2000, O(42));
-    const b = generarPlan(P, 2000, O(42));
+describe.each(CATALOGOS)('en el plan (%s)', (nombreCatalogo, catalogo) => {
+  it('las cantidades del texto son las de la compra y la semana sale igual con la misma semilla', { timeout: 300000 }, () => {
+    const a = generarPlan(P, 2000, O(42, 'textos', catalogo));
+    const b = generarPlan(P, 2000, O(42, 'textos', catalogo));
     expect(JSON.stringify(a.days.map((d) => d.meals))).toBe(JSON.stringify(b.days.map((d) => d.meals)));
     let n = 0;
     // Cada plato compuesto, y cada uno de los dos de una comida doble (D-116) con el texto de su plato.
@@ -82,13 +83,14 @@ describe('en el plan', { timeout: 300000 }, () => {
         }
       }
     }
-    expect(n).toBeGreaterThan(10);
+    // Con el catálogo actual esa semana lleva menos platos compuestos (9 cantidades comprobadas).
+    expect(n).toBeGreaterThan(nombreCatalogo === 'catálogo actual' ? 5 : 10);
   });
 
-  it('cocinar de una vez y aprovechar: cuánto hacer y nada de cocinar en crudo lo ya cocinado', () => {
+  it('cocinar de una vez y aprovechar: cuánto hacer y nada de cocinar en crudo lo ya cocinado', { timeout: 300000 }, () => {
     for (const dia of ['Miercoles', 'Domingo']) {
       for (const w of [41, 42, 43]) {
-        const plan = generarPlan({ ...P, cocinarEnCantidad: { activo: true, dia } }, 2000, O(w));
+        const plan = generarPlan({ ...P, cocinarEnCantidad: { activo: true, dia } }, 2000, O(w, 'textos', catalogo));
         const conAncla = plan.days.flatMap((d) => d.meals.filter((m) => m && m._ancla));
         expect(conAncla.length, `${dia} ${w}`).toBeGreaterThan(0);
         for (const m of conAncla) {
@@ -109,10 +111,10 @@ describe('en el plan', { timeout: 300000 }, () => {
     }
   });
 
-  it('desayunos y tentempiés sin cantidades dobles ni acompañamientos repetidos', () => {
+  it('desayunos y tentempiés sin cantidades dobles ni acompañamientos repetidos', { timeout: 300000 }, () => {
     const familia = (c) => (c.startsWith('pan_') ? 'pan' : INGREDIENTES[c] ? INGREDIENTES[c].grupo : c);
     for (const w of [41, 42, 43, 44]) {
-      const plan = generarPlan({ ...P, mealsPerDay: 5 }, 2000, O(w, 'desayunos'));
+      const plan = generarPlan({ ...P, mealsPerDay: 5 }, 2000, O(w, 'desayunos', catalogo));
       for (const d of plan.days) for (const m of d.meals) {
         if (!m || m.time === 'Comida' || m.time === 'Cena') continue;
         for (const t of [m.p1, m.p2]) expect(t, m.title).not.toMatch(/\b\d+\s*(g|ml) [a-záéíóúñ][^·()]{1,40}? \(\d+\s*(g|ml)\)/i);

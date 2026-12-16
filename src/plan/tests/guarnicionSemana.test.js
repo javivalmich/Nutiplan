@@ -43,7 +43,8 @@ const legumbresSemana = (plan) => guarniciones(plan).length + plan.days.flatMap(
 const hidratoDe = (m) => (m._guarnicion ? 'legumbre' : (tuplaDe(m._dishId) || {}).C || null);
 
 const OMNI = semanas('omni-2174', 16);
-const SIN_PESCADO = semanas('sin-pescado-2000', 12);
+// 15 semanas (60 a 74): con los platos de los recetarios, el tope de legumbres actúa en la 74 (2026-12-17).
+const SIN_PESCADO = semanas('sin-pescado-2000', 15);
 const VEGETARIANA = semanas('vegetariana-2000', 8);
 const VEGANA = semanas('vegana-1400', 8);
 // SIBO: sin ninguna legumbre de guarnición posible, pero con platos de plantilla con hidrato.

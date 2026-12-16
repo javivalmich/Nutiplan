@@ -183,11 +183,18 @@ describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () =
         expect(a2.m.recipe.some((x) => /^Calienta la crema de .* que hiciste el /.test(x))).toBe(true);
       }
     }
-    // Cambiar la comida que cocina la pareja deja la otra como una crema normal, también con el catálogo actual.
-    const plan = planes[0];
-    const i = plan.days.findIndex((d) => d.meals.some((m) => m && m._crema && m._crema.rol === 'cocinar'));
-    const m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
-    const n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: 60, userId: 'crema-forzada', saveMealMemory: () => {}, catalogo: cat });
+    // Cambiar la comida que cocina la pareja deja la otra como una crema normal, también con el catálogo actual. Se
+    // prueba en la primera semana en que la alternativa encuentra plato: como todas las cenas que no son crema
+    // cuentan como recientes, en alguna semana (la 60) no hay ninguna y la comida no cambia.
+    let n = null;
+    let m = null;
+    for (const [k, plan] of planes.entries()) {
+      const i = plan.days.findIndex((d) => d.meals.some((x) => x && x._crema && x._crema.rol === 'cocinar'));
+      m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
+      n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: 60 + k, userId: 'crema-forzada', saveMealMemory: () => {}, catalogo: cat });
+      if (n && !n.alternativaSinCambio) break;
+    }
+    expect(n && !n.alternativaSinCambio).toBe(true);
     const vegCocinar = vegetalDeCrema(porId.get(m._dishId).nombre);
     const resto = n.days.flatMap((d) => d.meals.filter(Boolean));
     expect(resto.some((x) => x._crema && vegetalDeCrema((porId.get(x._dishId) || {}).nombre) === vegCocinar)).toBe(false);

@@ -112,9 +112,14 @@ function medirPerfil(p) {
         if (servidos2 >= 2 - 0.05) huevoSecundario.push({ semana, dia: day.name || i, plato: d.nombre, ficha: r1(enFicha), servidos: r1(servidos2) });
       }
     });
+    // Semanas con 4 o más pescados: qué platos y dónde cedió el tope.
+    const detallePescado = pescado >= 4 ? {
+      pescados: servidos.filter((h) => ESPECIES_PESCADO_MARISCO.has(proteinaPrincipal(porId.get(h.id)))).map((h) => `${h.nombreDia} ${h.momento}: ${porId.get(h.id).nombre}${idsNuevos.has(h.id) ? ' [nuevo]' : ''}`),
+      cede: (plan.decisionLog || []).filter((e) => e && e.causa === 'tope_pescado_semana_cede_d099').map((e) => `${e.day}: ${e.evidencia || e.detalle || ''}`),
+    } : {};
     semanas.push({
       semana, motor: plan.motor || 'legacy', aviso: plan.motorAviso || null,
-      pescado, ternera: ternera.length, terneraGuiso: ternera.filter(esGuiso).length,
+      pescado, ...detallePescado, ternera: ternera.length, terneraGuiso: ternera.filter(esGuiso).length,
       repetidosEnSemana, repetidosDeLaAnterior, variantesMismaSemana, variantesSemanaSeguida,
     });
     prev = { nombres, dishes };

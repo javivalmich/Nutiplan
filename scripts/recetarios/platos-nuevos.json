@@ -1,0 +1,4270 @@
+[
+ {
+  "fila_hoja": 2,
+  "entra": "Sí",
+  "plato": "Potaje de garbanzos con espinacas y bacalao",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Garbanzos cocidos — 200 g (1 bote pequeño escurrido) o 80 g en seco",
+   "Bacalao desalado — 80 g",
+   "Espinacas frescas — 100 g (2 puñados)",
+   "Cebolla — 50 g (½)",
+   "Tomate — 50 g (½)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "Huevo — 1 (opcional, duro y picado)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla y el ajo; añade el tomate y el pimentón.",
+   "Echa los garbanzos y 400 ml de agua o caldo; 10 min. (En seco: remojo de 12 h y cocción de 90 min, o 20 min en olla rápida).",
+   "Añade las espinacas y el bacalao en trozos; 8 min más.",
+   "Sirve con el huevo duro picado por encima."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Garbanzos (si se cuecen en cantidad)",
+  "encaje_reglas": "Cuenta como legumbre y además lleva pescado: el motor tendría que decidir si suma al tope semanal de pescado.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 3,
+  "entra": "Sí",
+  "plato": "Judías pintas con arroz",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Alubias pintas — 70 g en seco o 190 g cocidas",
+   "Arroz — 30 g (2 cdas)",
+   "Cebolla — 50 g (½)",
+   "Pimiento verde — 30 g (¼)",
+   "Tomate — 40 g (½ pequeño)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece las alubias remojadas con laurel y media cebolla, 60–80 min (20 en olla rápida).",
+   "Haz un sofrito con el resto de la cebolla, el pimiento, el ajo, el tomate y el pimentón.",
+   "Junta el sofrito con las alubias y su caldo, añade el arroz y cuece 18 min.",
+   "Reposa 5 min antes de servir: debe quedar caldoso."
+  ],
+  "tiempo_min": 100,
+  "ancla": "Alubias",
+  "encaje_reglas": "Legumbre y cereal en el mismo plato: proteína completa, útil también para perfiles vegetarianos. Con bote, 30 min.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 4,
+  "entra": "Sí",
+  "plato": "Habas salteadas con jamón y huevo escalfado",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (primavera)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Habas tiernas (frescas o congeladas) — 200 g",
+   "Jamón serrano en taquitos — 30 g",
+   "Cebolleta — 40 g (½)",
+   "Ajo — 1 diente",
+   "Huevo — 1",
+   "AOVE — 10 ml (1 cda)",
+   "Hierbabuena — unas hojas (opcional)"
+  ],
+  "elaboracion": [
+   "Si son frescas, hierve las habas 5 min; las congeladas van directas.",
+   "Sofríe la cebolleta y el ajo; añade el jamón 1 min.",
+   "Echa las habas y rehoga 8 min tapado, con un chorrito de agua si se pegan.",
+   "Escalfa el huevo y ponlo encima."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Las habas cuentan como legumbre, igual que los guisantes. El libro gallego las hace con tocino u oreja; aquí van con jamón.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (157–159)"
+  ]
+ },
+ {
+  "fila_hoja": 5,
+  "entra": "Sí",
+  "plato": "Guisantes con jamón",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Primero (pide segundo) o guarnición",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Guisantes — 150 g",
+   "Jamón serrano en taquitos — 25 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Caldo o agua — 50 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla picada en el aceite 6 min.",
+   "Añade el jamón 1 min.",
+   "Echa los guisantes y el caldo; 10 min tapado (5 si son congelados finos)."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "El libro lo pone de cena, pero con tu regla los guisantes son legumbre y no van en cena: queda solo para comida.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (396)"
+  ]
+ },
+ {
+  "fila_hoja": 6,
+  "entra": "Sí",
+  "plato": "Redondo de ternera en su salsa con arroz blanco",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Redondo de ternera — 140 g por ración (se guisa la pieza entera, unos 700 g)",
+   "Cebolla — 50 g (½)",
+   "Zanahoria — 60 g (1 pequeña)",
+   "Ajo — 1 diente",
+   "Vino blanco — 30 ml",
+   "Caldo — 100 ml",
+   "Arroz — 50 g (¼ de taza)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Ata la pieza y dórala entera por todos lados.",
+   "Añade la cebolla, la zanahoria y el ajo en trozos y rehoga 5 min.",
+   "Echa el vino, el caldo y cuece tapado 60 min a fuego suave, dándole la vuelta.",
+   "Tritura la salsa, filetea la carne fría y sírvela con la salsa caliente y arroz blanco."
+  ],
+  "tiempo_min": 80,
+  "ancla": "Genera ternera para «Redondo frío con ensalada de tomate»",
+  "encaje_reglas": "Ejemplo de ancla tal como lo describiste: la pieza se cocina una vez y se usa dos días distintos.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 7,
+  "entra": "Sí",
+  "plato": "Redondo frío con ensalada de tomate",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Redondo de ternera — 120 g (de la pieza del día del guiso)",
+   "Tomate — 150 g (1 grande)",
+   "Lechuga — 50 g (un puñado)",
+   "Cebolleta — 30 g (¼)",
+   "Aceitunas — 15 g (6–8)",
+   "Pan — 40 g (1 rebanada)",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Filetea fino el redondo frío.",
+   "Haz la ensalada con el tomate, la lechuga, la cebolleta y las aceitunas.",
+   "Sirve la carne con un poco de su salsa templada o con un hilo de aceite."
+  ],
+  "tiempo_min": 10,
+  "ancla": "Aprovecha la ternera del redondo",
+  "encaje_reglas": "Encaja con tu regla de que el segundo plato con carne sea uno donde entre ya cocinada.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 8,
+  "entra": "Sí",
+  "plato": "Albóndigas de ternera en salsa con arroz",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Carne picada de ternera magra — 120 g",
+   "Huevo — ½ (batido)",
+   "Pan rallado — 10 g (1 cda)",
+   "Ajo y perejil — al gusto",
+   "Cebolla — 50 g (½)",
+   "Zanahoria — 40 g (½ pequeña)",
+   "Tomate triturado — 100 g",
+   "Vino blanco — 20 ml",
+   "Arroz — 50 g (¼ de taza)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Amasa la carne con el huevo, el pan rallado, el ajo y el perejil; forma bolitas.",
+   "Dóralas poco en la sartén (o 10 min en horno a 200 °C).",
+   "Haz la salsa: cebolla y zanahoria pochadas, vino, tomate; 10 min.",
+   "Cuece las albóndigas en la salsa 15 min y sírvelas con arroz blanco."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (pan rallado sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 9,
+  "entra": "Sí",
+  "plato": "Pimientos rellenos de carne y arroz",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo (la versión de soja del catálogo solo sale a vegetarianos y veganos)",
+  "ingredientes_por_racion_crudo": [
+   "Pimientos rojos — 2 medianos (300 g)",
+   "Carne picada de ternera — 100 g",
+   "Arroz — 30 g (2 cdas)",
+   "Cebolla — 40 g (½ pequeña)",
+   "Tomate triturado — 80 g",
+   "Ajo — 1 diente",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Corta la tapa de los pimientos y vacíalos.",
+   "Sofríe la cebolla y el ajo, añade la carne y el tomate; mezcla con el arroz crudo.",
+   "Rellena los pimientos hasta ¾ y tápalos con su tapa.",
+   "Hornea a 180 °C 45–50 min, regando con su jugo."
+  ],
+  "tiempo_min": 60,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña",
+   "Cunqueiro (187, 188)"
+  ]
+ },
+ {
+  "fila_hoja": 10,
+  "entra": "Sí",
+  "plato": "Hojas de repollo rellenas de carne",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Hojas grandes de repollo o berza — 4 (150 g)",
+   "Carne picada — 100 g",
+   "Arroz — 25 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Tomate triturado — 100 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Escalda las hojas 3 min y quítales el nervio grueso.",
+   "Mezcla la carne con el arroz medio cocido y la cebolla pochada.",
+   "Envuelve el relleno en las hojas como paquetitos.",
+   "Cuécelos en una salsa de tomate con pimentón, tapados, 25 min."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (144, corazones de berza rellenos)"
+  ]
+ },
+ {
+  "fila_hoja": 11,
+  "entra": "Sí",
+  "plato": "Jarrete de ternera guisado (ossobuco) con puré",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Jarrete de ternera en rodajas — 200 g con hueso (unos 130 g de carne)",
+   "Cebolla — 50 g (½)",
+   "Zanahoria — 50 g (½)",
+   "Apio — 30 g (½ rama)",
+   "Tomate — 60 g (½)",
+   "Vino blanco — 40 ml",
+   "Caldo — 200 ml",
+   "Patata — 150 g (para puré)",
+   "Piel de limón — una tira",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora las rodajas de jarrete y apártalas.",
+   "Pocha la cebolla, la zanahoria y el apio picados; añade el vino y el tomate.",
+   "Vuelve la carne, cubre con caldo, añade la piel de limón y cuece tapado 90 min (35 en olla rápida).",
+   "Sírvelo con puré de patata."
+  ],
+  "tiempo_min": 110,
+  "ancla": "—",
+  "encaje_reglas": "Cuenta como ternera en guiso (tope 2 por semana).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 12,
+  "entra": "Sí",
+  "plato": "Pastel de carne picada y puré de patata",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Carne picada de ternera — 110 g",
+   "Patata — 200 g (1 grande)",
+   "Leche semidesnatada — 40 ml",
+   "Cebolla — 40 g (½ pequeña)",
+   "Zanahoria — 40 g (½ pequeña)",
+   "Tomate triturado — 60 g",
+   "Huevo duro — ½",
+   "Queso rallado — 10 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece la patata y haz un puré con la leche.",
+   "Sofríe la cebolla y la zanahoria, añade la carne y el tomate; 10 min.",
+   "En una fuente, pon la carne, el huevo duro picado, el puré encima y el queso.",
+   "Gratina 10 min."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (434, picadillo de ternera)"
+  ]
+ },
+ {
+  "fila_hoja": 13,
+  "entra": "Sí",
+  "plato": "Raxo con patatas y pimientos de Padrón",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Cinta de lomo de cerdo — 130 g",
+   "Ajo — 2 dientes",
+   "Pimentón dulce — 1 cdta",
+   "Orégano — 1 pizca",
+   "Vino blanco — 20 ml",
+   "Patata — 150 g (1 mediana)",
+   "Pimientos de Padrón — 60 g (un puñado)",
+   "AOVE — 15 ml (1 cda y media)"
+  ],
+  "elaboracion": [
+   "Corta el lomo en tacos y adóbalo con el ajo picado, el pimentón, el orégano, el vino y sal; mínimo 2 h o desde la noche anterior.",
+   "Asa la patata en dados en el horno o la freidora de aire, 25 min.",
+   "Saltea el raxo a fuego fuerte 6–8 min.",
+   "Haz los pimientos a la plancha con sal gruesa."
+  ],
+  "tiempo_min": 35,
+  "ancla": "Cerdo",
+  "encaje_reglas": "Las patatas fritas del original pasan a horno o freidora de aire. El nombre no lleva el ajo, según D-105.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (452, 457; pimientos de Herbón 184)"
+  ]
+ },
+ {
+  "fila_hoja": 14,
+  "entra": "Sí",
+  "plato": "Chuletillas de cordero con ensalada",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Segundo (con guarnición)",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Chuletillas de cordero — 150 g (4–5)",
+   "Lechuga — 80 g",
+   "Tomate — 100 g (1 mediano)",
+   "Cebolleta — 20 g",
+   "Patata — 120 g (opcional, asada)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sala las chuletillas y hazlas en la plancha muy caliente, 2 min por lado.",
+   "Prepara la ensalada.",
+   "Si quieres hidrato, acompaña con la patata asada."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Cordero graso y caro: ocasional. El libro gallego las fríe; aquí van a la plancha.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (369)"
+  ]
+ },
+ {
+  "fila_hoja": 15,
+  "entra": "Sí",
+  "plato": "Lacón con grelos y cachelos (sin chorizo)",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Lacón cocido — 120 g",
+   "Grelos — 200 g (1 manojo pequeño)",
+   "Patata — 200 g (2 pequeñas)",
+   "Pimentón dulce — 1 pizca",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Si el lacón es curado, desálalo 24–36 h y cuécelo 60 min; si lo compras cocido, solo caliéntalo en agua.",
+   "En ese caldo cuece las patatas enteras 20 min y los grelos 10 min.",
+   "Sirve el lacón en lonchas con los cachelos y los grelos, con aceite y pimentón."
+  ],
+  "tiempo_min": 90,
+  "ancla": "—",
+  "encaje_reglas": "Muy salado: ocasional. El original lleva chorizo; se quita.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (102, 103)"
+  ]
+ },
+ {
+  "fila_hoja": 16,
+  "entra": "Sí",
+  "plato": "Filete de ternera empanado con ensalada",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (rebozado)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Filete fino de ternera — 130 g",
+   "Huevo — ½",
+   "Pan rallado — 20 g (2 cdas)",
+   "AOVE para freír — absorbe unos 10 ml (o freidora de aire)",
+   "Lechuga y tomate — 150 g",
+   "Limón — ¼"
+  ],
+  "elaboracion": [
+   "Pasa el filete por huevo batido y pan rallado.",
+   "Fríelo vuelta y vuelta en aceite caliente, o 8 min en la freidora de aire a 200 °C.",
+   "Escúrrelo y sírvelo con la ensalada y el limón."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Uno de los rebozados que pediste dejar entrar alguna vez.",
+  "sin_gluten": "Adaptable (pan rallado sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 17,
+  "entra": "Sí",
+  "plato": "Pollo guisado con cerveza y cebolla",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo sin piel — 150 g",
+   "Cebolla — 100 g (1)",
+   "Zanahoria — 50 g (½)",
+   "Cerveza — 80 ml",
+   "Laurel — 1 hoja",
+   "Patata — 150 g (o arroz 50 g)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo y apártalo.",
+   "Pocha la cebolla en juliana y la zanahoria 10 min.",
+   "Vuelve el pollo, echa la cerveza y deja reducir; añade agua hasta casi cubrir y el laurel.",
+   "Cuece 30 min; la patata en trozos va los últimos 20 min."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (cerveza sin gluten)",
+  "fuente": [
+   "Menús",
+   "Rosiña (pollo con cerveza)"
+  ]
+ },
+ {
+  "fila_hoja": 18,
+  "entra": "Sí",
+  "plato": "Pollo en pepitoria con arroz",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo — 150 g",
+   "Cebolla — 60 g (½)",
+   "Ajo — 1 diente",
+   "Almendras — 10 g",
+   "Yema de huevo duro — 1",
+   "Vino blanco — 40 ml",
+   "Caldo — 150 ml",
+   "Azafrán — unas hebras",
+   "Arroz — 50 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo; pocha la cebolla y el ajo.",
+   "Echa el vino, deja reducir y añade el caldo; 30 min.",
+   "Maja las almendras con la yema y el azafrán; incorpóralo para espesar la salsa, 5 min.",
+   "Sirve con arroz blanco."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "El libro usa gallina; en casa hoy se hace con pollo.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (384)"
+  ]
+ },
+ {
+  "fila_hoja": 19,
+  "entra": "Sí",
+  "plato": "Pollo guisado con pimientos, tomate y piñones",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo — 150 g",
+   "Pimiento verde — 80 g (½ grande)",
+   "Tomate — 120 g (1 grande)",
+   "Cebolla — 50 g (½)",
+   "Ajo — 1 diente",
+   "Piñones — 8 g (1 cda)",
+   "Arroz — 50 g (o patata 150 g)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo en trozos.",
+   "Añade la cebolla, el ajo y el pimiento; 8 min.",
+   "Echa el tomate pelado y troceado y cuece 20 min tapado.",
+   "Tuesta los piñones en seco y añádelos al final. Sirve con arroz o patata."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 20,
+  "entra": "Sí",
+  "plato": "Huevos a la flamenca",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Tomate triturado — 150 g",
+   "Pimiento rojo — 40 g (¼)",
+   "Cebolla — 40 g (½ pequeña)",
+   "Jamón serrano — 20 g",
+   "Espárragos — 2",
+   "Judía verde — 40 g (en lugar de guisantes)",
+   "Pan — 30 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Haz un sofrito de cebolla y pimiento; añade el tomate y la judía; 10 min.",
+   "Ponlo en una cazuelita, casca los huevos encima y reparte el jamón y los espárragos.",
+   "Hornea a 200 °C 8–10 min, hasta que cuaje la clara."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "El original lleva guisantes, que con tu regla son legumbre y no van en cena: se cambian por judía verde.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 21,
+  "entra": "Sí",
+  "plato": "Huevos en cazuelita con tomate y jamón",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Tomate frito casero — 120 g",
+   "Jamón serrano — 20 g",
+   "Queso rallado — 10 g",
+   "Pan — 30 g"
+  ],
+  "elaboracion": [
+   "Pon el tomate en una cazuelita de barro y casca los huevos encima.",
+   "Reparte el jamón y el queso.",
+   "Hornea a 200 °C 8–10 min."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 22,
+  "entra": "Sí",
+  "plato": "Tortilla de grelos",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Grelos cocidos y escurridos — 150 g",
+   "Patata — 80 g (opcional)",
+   "Cebolla — 30 g",
+   "Pan — 30 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pica los grelos cocidos y escúrrelos bien.",
+   "Pocha la cebolla (y la patata en láminas finas, si la pones).",
+   "Mézclalo con los huevos batidos y cuaja la tortilla por los dos lados."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Plato gallego de temporada; da variedad a las cenas de huevo.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Cunqueiro (134)"
+  ]
+ },
+ {
+  "fila_hoja": 23,
+  "entra": "Sí",
+  "plato": "Tortilla de setas",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (otoño)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Setas variadas — 150 g",
+   "Cebolleta — 30 g",
+   "Ajo — 1 diente",
+   "Ensalada verde — 100 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Saltea la cebolleta, el ajo y las setas troceadas a fuego fuerte 6 min.",
+   "Mézclalas con los huevos batidos.",
+   "Cuaja la tortilla y sírvela con la ensalada."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (tortilla de liscos)",
+   "Cunqueiro (136)"
+  ]
+ },
+ {
+  "fila_hoja": 24,
+  "entra": "Sí",
+  "plato": "Tortilla de atún en escabeche con ensalada de tomate",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Atún en escabeche escurrido — 50 g",
+   "Cebolla — 30 g",
+   "Tomate — 150 g (1 grande)",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla.",
+   "Mézclala con los huevos batidos y el atún desmigado.",
+   "Cuaja la tortilla y sírvela con el tomate aliñado."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Lleva atún: decidir si cuenta como pescado en la semana.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 25,
+  "entra": "Sí",
+  "plato": "Huevos encapotados con salsa de tomate",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (frito)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2 (más ½ batido para rebozar)",
+   "Harina — 10 g",
+   "Pan rallado — 15 g",
+   "AOVE para freír — absorbe unos 15 ml",
+   "Tomate frito — 100 g",
+   "Ensalada — 100 g"
+  ],
+  "elaboracion": [
+   "Fríe los huevos poco hechos, escúrrelos y deja que se enfríen.",
+   "Recórtalos y pásalos por harina, huevo batido y pan rallado.",
+   "Fríelos rápido en aceite muy caliente.",
+   "Sírvelos sobre la salsa de tomate, con ensalada."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Frito pesado: de los que dijiste que podían entrar alguna vez. Sale en los tres libros.",
+  "sin_gluten": "Adaptable (harina y pan sin gluten)",
+  "fuente": [
+   "Menús",
+   "Rosiña",
+   "Cunqueiro (99)"
+  ]
+ },
+ {
+  "fila_hoja": 26,
+  "entra": "Sí",
+  "plato": "Merluza en salsa verde",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Merluza — 150 g",
+   "Almejas — 60 g con concha (opcional)",
+   "Ajo — 1 diente",
+   "Perejil — 1 puñado",
+   "Harina — 5 g (1 cdta)",
+   "Vino blanco — 30 ml",
+   "Caldo de pescado — 100 ml",
+   "Patata — 100 g (opcional)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el ajo picado sin que se queme; añade la harina y remueve.",
+   "Echa el vino y el caldo poco a poco, moviendo la cazuela.",
+   "Pon la merluza y las almejas; 5–6 min moviendo para que ligue la salsa.",
+   "Termina con el perejil picado."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin harina o maicena)",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (303)"
+  ]
+ },
+ {
+  "fila_hoja": 27,
+  "entra": "Sí",
+  "plato": "Bonito con tomate y cebolla",
+  "momento": "Comida o cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Bonito fresco — 150 g",
+   "Tomate triturado — 150 g",
+   "Cebolla — 80 g (1 pequeña)",
+   "Pimiento verde — 40 g (¼)",
+   "Ajo — 1 diente",
+   "Arroz — 50 g (o pan 40 g)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla, el pimiento y el ajo, 12 min.",
+   "Añade el tomate y cuece 15 min.",
+   "Echa el bonito en tacos y apaga a los 3 min: que no se seque."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Temporada de bonito (junio–septiembre).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña (bonito con pimientos)"
+  ]
+ },
+ {
+  "fila_hoja": 28,
+  "entra": "Sí",
+  "plato": "Lubina al horno con puerros",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Lubina en lomos — 150 g",
+   "Puerro — 150 g (1)",
+   "Patata — 100 g (en láminas finas)",
+   "Vino blanco — 30 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pocha el puerro en rodajas 10 min.",
+   "Hornea la patata en láminas a 200 °C 15 min.",
+   "Pon el puerro y la lubina encima, riega con el vino y hornea 10 min más."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña"
+  ]
+ },
+ {
+  "fila_hoja": 29,
+  "entra": "Sí",
+  "plato": "Trucha a la plancha con jamón y almendras",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Trucha abierta — 180 g (1 pieza)",
+   "Jamón serrano — 20 g",
+   "Almendras laminadas — 8 g",
+   "Ensalada — 150 g",
+   "Patata — 100 g (opcional)",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Pon el jamón dentro de la trucha.",
+   "Hazla a la plancha 4 min por lado.",
+   "Tuesta las almendras en la misma sartén y échalas por encima."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Pescado barato: ayuda a tu preocupación por el precio.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Menús (truchas a la molinera)",
+   "Cunqueiro (341)"
+  ]
+ },
+ {
+  "fila_hoja": 30,
+  "entra": "Sí",
+  "plato": "Pulpo á feira con cachelos",
+  "momento": "Comida o cena",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pulpo cocido — 150 g",
+   "Patata — 200 g (2 pequeñas)",
+   "Pimentón dulce y picante — al gusto",
+   "AOVE — 12 ml",
+   "Sal gruesa"
+  ],
+  "elaboracion": [
+   "Si el pulpo es crudo: congélalo antes, «asústalo» 3 veces en agua hirviendo y cuécelo 20–25 min por kg.",
+   "Cuece las patatas en el agua del pulpo.",
+   "Corta el pulpo con tijera sobre las patatas y aliña con sal gruesa, pimentón y aceite."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Caro: ocasional. Con pulpo ya cocido son 20 min; crudo, unos 60.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (45)"
+  ]
+ },
+ {
+  "fila_hoja": 31,
+  "entra": "Sí",
+  "plato": "Calamares en su tinta con arroz blanco",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Calamar limpio — 150 g",
+   "Cebolla — 80 g (1 pequeña)",
+   "Tomate — 50 g (½)",
+   "Ajo — 1 diente",
+   "Vino blanco — 30 ml",
+   "Tinta — 1 sobre",
+   "Arroz — 60 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla y el ajo 12 min; añade el tomate.",
+   "Echa el calamar en anillas y el vino; 5 min.",
+   "Disuelve la tinta en un poco de agua, añádela y cuece tapado 25 min.",
+   "Sirve con arroz blanco."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (7)"
+  ]
+ },
+ {
+  "fila_hoja": 32,
+  "entra": "Sí",
+  "plato": "Sepia guisada con patatas",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Sepia (choco) limpia — 150 g",
+   "Patata — 200 g (2 pequeñas)",
+   "Cebolla — 60 g (½)",
+   "Pimiento verde — 40 g (¼)",
+   "Tomate — 50 g (½)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "Vino blanco — 30 ml",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el ajo; añade el tomate y el pimentón.",
+   "Echa la sepia en trozos y el vino; 5 min.",
+   "Cubre de agua con el laurel y cuece 25 min.",
+   "Añade la patata chascada y cuece 20 min más."
+  ],
+  "tiempo_min": 55,
+  "ancla": "—",
+  "encaje_reglas": "Algunas versiones llevan guisantes: si se ponen, cuentan como legumbre.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (chocos guisados)",
+   "Cunqueiro (55)"
+  ]
+ },
+ {
+  "fila_hoja": 33,
+  "entra": "Sí",
+  "plato": "Sopa de pescado",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Primero (o plato único con más pescado)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pescado blanco (merluza o rape) — 100 g",
+   "Gambas — 40 g",
+   "Cebolla — 40 g",
+   "Tomate — 50 g",
+   "Pimiento verde — 30 g",
+   "Ajo — 1 diente",
+   "Pan del día anterior — 20 g (o fideos 20 g)",
+   "Fumet de pescado — 350 ml",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el ajo; añade el tomate.",
+   "Echa el fumet y el pan (o los fideos); 10 min.",
+   "Añade el pescado en tacos y las gambas; 4 min más."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Una sopa, no una crema: ayuda con el exceso de cremas que viste en la Preview.",
+  "sin_gluten": "Adaptable (sin pan ni fideos)",
+  "fuente": [
+   "Menús",
+   "Rosiña",
+   "Cunqueiro (130)"
+  ]
+ },
+ {
+  "fila_hoja": 34,
+  "entra": "Sí",
+  "plato": "Calamares a la romana con ensalada",
+  "momento": "Comida o cena",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (frito)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Calamar en anillas — 150 g",
+   "Harina — 20 g",
+   "Huevo — ½",
+   "AOVE para freír — absorbe unos 15 ml",
+   "Limón — ¼",
+   "Ensalada — 150 g",
+   "Pan — 30 g"
+  ],
+  "elaboracion": [
+   "Seca bien las anillas.",
+   "Pásalas por harina y huevo batido.",
+   "Fríelas en aceite muy caliente 1–2 min y escúrrelas.",
+   "Sirve con limón y ensalada."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Frito ocasional.",
+  "sin_gluten": "Adaptable (harina sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 35,
+  "entra": "Sí",
+  "plato": "Ensalada de patata y mejillones",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Patata — 200 g (2 pequeñas)",
+   "Mejillones cocidos sin concha — 100 g (unos 500 g con concha)",
+   "Cebolleta — 30 g",
+   "Pimiento rojo — 40 g (¼)",
+   "Perejil — al gusto",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Abre los mejillones al vapor y quítales la concha.",
+   "Cuece las patatas, pélalas y córtalas en dados.",
+   "Mezcla con la cebolleta y el pimiento picados y aliña."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Mejillón barato y con buena proteína.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (19)"
+  ]
+ },
+ {
+  "fila_hoja": 36,
+  "entra": "Sí",
+  "plato": "Sopa de verduras",
+  "momento": "Cena",
+  "familia": "vegetal",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Puerro — 60 g",
+   "Zanahoria — 60 g",
+   "Apio — 30 g",
+   "Judía verde — 50 g",
+   "Calabacín — 60 g",
+   "Patata — 60 g",
+   "Fideos finos — 15 g (opcional)",
+   "Caldo de pollo o de verduras — 350 ml",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Pica todas las verduras en dados pequeños.",
+   "Rehógalas 5 min en el aceite.",
+   "Cubre con el caldo y cuece 20 min; los fideos, los últimos 4 min."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Sopa con tropezones, no crema. El libro de menús la usa de primero de cena casi a diario, seguida de huevo o pescado ligero.",
+  "sin_gluten": "Adaptable (sin fideos)",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (121)"
+  ]
+ },
+ {
+  "fila_hoja": 37,
+  "entra": "Sí",
+  "plato": "Sopa de puerros y patata",
+  "momento": "Cena",
+  "familia": "vegetal",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Puerro — 150 g (1 grande)",
+   "Patata — 100 g (1 pequeña)",
+   "Caldo — 250 ml",
+   "Leche semidesnatada — 80 ml (opcional)",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Pocha el puerro en rodajas 8 min.",
+   "Añade la patata chascada y el caldo; 20 min.",
+   "Al final, la leche, sin que hierva. No se tritura: se sirve en trozos."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 38,
+  "entra": "Sí",
+  "plato": "Judías verdes con tomate",
+  "momento": "Comida o cena",
+  "familia": "vegetal",
+  "papel": "Primero o guarnición",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo (en el catálogo, la judía verde solo sale de guarnición)",
+  "ingredientes_por_racion_crudo": [
+   "Judía verde — 200 g",
+   "Tomate triturado — 100 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Ajo — 1 diente",
+   "Jamón serrano — 15 g (opcional)",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Cuece las judías troceadas 10–12 min.",
+   "Sofríe la cebolla y el ajo, añade el tomate y cuece 10 min.",
+   "Junta las judías con la salsa (y el jamón) 3 min."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (161–163)",
+   "Menús",
+   "Rosiña (judías verdes con jamón)"
+  ]
+ },
+ {
+  "fila_hoja": 39,
+  "entra": "Sí",
+  "plato": "Acelgas con patata y pimentón",
+  "momento": "Comida o cena",
+  "familia": "vegetal",
+  "papel": "Primero o guarnición",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Acelgas — 250 g",
+   "Patata — 100 g (1 pequeña)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece la patata en trozos 10 min; añade las acelgas troceadas 6 min más; escurre.",
+   "Dora el ajo laminado, aparta y añade el pimentón.",
+   "Riega la verdura con la ajada."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Lleva ajada (ajo y pimentón), pero el nombre visible no menciona el ajo, según D-105.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (141)",
+   "Menús (acelgas rehogadas)"
+  ]
+ },
+ {
+  "fila_hoja": 40,
+  "entra": "Sí",
+  "plato": "Patatas guisadas con almejas",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Patata — 250 g (2 medianas)",
+   "Almejas o chirlas — 100 g con concha",
+   "Cebolla — 40 g (½ pequeña)",
+   "Pimiento verde — 30 g (¼)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el ajo; añade el pimentón.",
+   "Echa la patata chascada, el laurel y agua que cubra; 20 min.",
+   "Añade las almejas, tapa y retira cuando se abran."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Poca proteína: es un primero de cuchara que pide un segundo (tortilla, filete a la plancha). Es de los platos que más se repiten en el libro de menús.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 41,
+  "entra": "Sí",
+  "plato": "Coliflor al horno con pimentón",
+  "momento": "Cena",
+  "familia": "vegetal",
+  "papel": "Primero o guarnición",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Coliflor — 250 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "Queso rallado — 10 g (opcional)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece los ramilletes 6 min o ásalos 20 min a 200 °C.",
+   "Prepara la ajada (ajo dorado y pimentón fuera del fuego).",
+   "Riega la coliflor, pon el queso y gratina 5 min."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "El libro de menús la hace con bechamel; esta es la versión gallega, más ligera.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (150–153)",
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 42,
+  "entra": "Sí",
+  "plato": "Macarrones con chorizo y tomate",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Macarrones — 80 g",
+   "Chorizo — 25 g",
+   "Tomate triturado — 150 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Queso rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Cuece la pasta.",
+   "Sofríe la cebolla y el chorizo en rodajas finas; añade el tomate y cuece 10 min.",
+   "Mezcla con la pasta, pon el queso y gratina si quieres."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Poca proteína (unos 18 g): el motor tendría que añadir atún o carne picada. Ocasional por el chorizo. El mismo libro trae una versión con atún.",
+  "sin_gluten": "Adaptable (pasta sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 43,
+  "entra": "Sí",
+  "plato": "Canelones de carne",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (bechamel)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Placas de canelón — 4 (unos 30 g)",
+   "Carne picada — 100 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Tomate frito — 40 g",
+   "Leche semidesnatada — 120 ml (bechamel)",
+   "Harina — 10 g",
+   "AOVE — 5 ml",
+   "Queso rallado — 10 g"
+  ],
+  "elaboracion": [
+   "Cuece las placas según el paquete.",
+   "Haz el relleno: cebolla pochada, carne y tomate, 10 min.",
+   "Haz una bechamel ligera con el aceite, la harina y la leche.",
+   "Rellena, cubre con la bechamel y el queso y gratina 15 min."
+  ],
+  "tiempo_min": 50,
+  "ancla": "Aprovecha carne de un asado o guiso",
+  "encaje_reglas": "Bechamel: ocasional. Tradicionalmente se hacían con los restos del asado o del cocido.",
+  "sin_gluten": "Adaptable (placas y harina sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 44,
+  "entra": "Sí",
+  "plato": "Lomo de cerdo asado con manzanas",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Segundo (con guarnición)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Cinta de lomo de cerdo — 130 g por ración (pieza entera)",
+   "Manzana reineta — 1 (150 g)",
+   "Cebolla — 50 g (½)",
+   "Vino blanco — 30 ml",
+   "Patata — 120 g (opcional)",
+   "Tomillo — 1 pizca",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la pieza entera en una sartén.",
+   "En una bandeja pon la cebolla en juliana, la manzana en gajos y la patata en rodajas finas.",
+   "Coloca el lomo encima, riega con el vino y hornea a 180 °C 35–40 min.",
+   "Deja reposar 5 min y filetea."
+  ],
+  "tiempo_min": 50,
+  "ancla": "Cerdo (la pieza da para otro día)",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (455)",
+   "Menús (cinta de cerdo asada)"
+  ]
+ },
+ {
+  "fila_hoja": 45,
+  "entra": "Sí",
+  "plato": "Conejo guisado con almendras y patatas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Conejo troceado — 200 g con hueso",
+   "Almendras tostadas — 10 g (8–10)",
+   "Ajo — 1 diente",
+   "Cebolla — 50 g (½)",
+   "Tomate — 50 g (½)",
+   "Vino blanco — 40 ml",
+   "Aceitunas verdes — 15 g (6)",
+   "Patata — 150 g (1 mediana)",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el conejo salpimentado y apártalo.",
+   "Sofríe la cebolla y el tomate; vuelve el conejo y añade el vino.",
+   "Maja las almendras con el ajo y un poco de agua; échalo con agua que cubra y el laurel.",
+   "Cuece 35 min; añade la patata y las aceitunas los últimos 20 min."
+  ],
+  "tiempo_min": 55,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña (conejo en vino tinto)",
+   "Cunqueiro (356–358)"
+  ]
+ },
+ {
+  "fila_hoja": 46,
+  "entra": "Sí",
+  "plato": "Pollo asado al limón con patatas",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Muslo de pollo — 200 g con hueso",
+   "Limón — ½",
+   "Patata — 150 g (1 mediana)",
+   "Cebolla — 50 g (½)",
+   "Romero o tomillo — 1 pizca",
+   "Vino blanco — 30 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Marina el pollo con el zumo de limón, las hierbas y sal 15 min.",
+   "Pon en la bandeja la patata y la cebolla en rodajas, y el pollo encima.",
+   "Riega con el vino y hornea a 200 °C 45 min, regando a mitad."
+  ],
+  "tiempo_min": 55,
+  "ancla": "Pollo (asar más piezas para ensalada o bowl)",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (445, 447)"
+  ]
+ },
+ {
+  "fila_hoja": 47,
+  "entra": "Sí",
+  "plato": "Paella de pollo y verduras",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (fin de semana)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Arroz bomba — 80 g",
+   "Muslo de pollo troceado — 120 g",
+   "Judía verde plana — 50 g",
+   "Pimiento rojo — 40 g (¼)",
+   "Tomate rallado — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "Azafrán — unas hebras",
+   "Caldo — 250 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo en la paellera; añade la judía y el pimiento.",
+   "Sofríe el tomate y el pimentón.",
+   "Echa el caldo caliente con el azafrán; cuando hierva, reparte el arroz.",
+   "10 min a fuego fuerte y 8 a fuego suave, sin remover. Reposa 5 min."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "Si se añade garrofón, cuenta como legumbre.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 48,
+  "entra": "Sí",
+  "plato": "Merluza a la gallega con cachelos",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Merluza (rodajas o lomo) — 160 g",
+   "Patata — 200 g (2 pequeñas)",
+   "Cebolla — 40 g (½ pequeña)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 12 ml"
+  ],
+  "elaboracion": [
+   "Cuece la patata en rodajas gruesas con la cebolla y el laurel, 15 min.",
+   "Añade la merluza y cuece 5–6 min más; escurre.",
+   "Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón (la ajada).",
+   "Riega el pescado y las patatas con la ajada."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Sustituto natural de las merluzas de plantilla. Mismo esquema que la caldeirada, que se deja fuera para no duplicar.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (252, 260–262; ajada 487)"
+  ]
+ },
+ {
+  "fila_hoja": 49,
+  "entra": "Sí",
+  "plato": "Espaguetis con almejas y guisantes",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Espaguetis — 80 g",
+   "Almejas — 120 g con concha",
+   "Guisantes — 40 g",
+   "Ajo — 1 diente",
+   "Vino blanco — 30 ml",
+   "Perejil — al gusto",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece la pasta.",
+   "Dora el ajo, echa las almejas y el vino y tapa hasta que se abran.",
+   "Añade los guisantes 3 min y luego la pasta escurrida con un poco de su agua; saltea 1 min con el perejil."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Poca proteína (unos 10 g de las almejas): el motor tendría que reforzarla (más almejas, gambas o atún). Los guisantes cuentan como legumbre.",
+  "sin_gluten": "Adaptable (pasta sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 50,
+  "entra": "Sí",
+  "plato": "Pollo en salsa de champiñones con arroz",
+  "momento": "Comida o cena",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo (la pechuga salteada con champiñones del catálogo es en seco, sin salsa)",
+  "ingredientes_por_racion_crudo": [
+   "Pechuga de pollo — 140 g",
+   "Champiñones — 150 g",
+   "Cebolla — 40 g (½ pequeña)",
+   "Vino blanco — 30 ml",
+   "Caldo — 60 ml",
+   "Leche evaporada — 20 ml (opcional)",
+   "Arroz — 50 g",
+   "Perejil — al gusto",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la pechuga en tacos y apártala.",
+   "Saltea la cebolla y los champiñones laminados 8 min.",
+   "Echa el vino, el caldo y la leche; vuelve el pollo y cuece 8 min.",
+   "Sirve con arroz y perejil."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Pollo",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 51,
+  "entra": "Sí",
+  "plato": "Lentejas estofadas con verduras",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Lentejas con pimentón con zanahoria»",
+  "ingredientes_por_racion_crudo": [
+   "Lentejas pardinas — 80 g (un puñado grande)",
+   "Patata — 100 g (1 pequeña)",
+   "Zanahoria — 60 g (1 pequeña)",
+   "Cebolla — 50 g (½)",
+   "Pimiento verde — 30 g (¼)",
+   "Tomate maduro — 50 g (½)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el ajo picados en el aceite, 8 min.",
+   "Añade el tomate rallado y el pimentón; 2 min.",
+   "Echa las lentejas lavadas, la zanahoria en rodajas, el laurel y agua fría que las cubra el doble; 25 min a fuego suave.",
+   "Añade la patata chascada y cuece 15 min más, hasta que espese el caldo."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "Solo comida (legumbre). El original suele llevar chorizo: se deja sin él para que valga a más perfiles. Si se aprueba, podría sustituir a las variantes de plantilla.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña",
+   "Cunqueiro (165, 166)"
+  ]
+ },
+ {
+  "fila_hoja": 52,
+  "entra": "Sí",
+  "plato": "Alubias blancas estofadas con verduras",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Alubias blancas al ajillo con pimientos»",
+  "ingredientes_por_racion_crudo": [
+   "Alubias blancas — 80 g en seco o 220 g cocidas",
+   "Zanahoria — 50 g (½)",
+   "Puerro — 50 g (½)",
+   "Pimiento rojo — 40 g (¼)",
+   "Cebolla — 40 g (½ pequeña)",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Deja las alubias en remojo 12 h.",
+   "Ponlas en agua fría con las verduras en trozos grandes y el laurel; cuece 60–90 min a fuego suave (20 min en olla rápida), cortando el hervor con un chorrito de agua fría dos veces.",
+   "Saca las verduras, tritúralas y devuélvelas para espesar.",
+   "Dora el ajo en el aceite, aparta, añade el pimentón y échalo a la olla. Reposa 10 min."
+  ],
+  "tiempo_min": 90,
+  "ancla": "Alubias (si se cuecen en cantidad)",
+  "encaje_reglas": "Responde a tu petición de más variedad de alubias. Con bote, 25 min.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña (pucheiro de judías)",
+   "Cunqueiro (160)"
+  ]
+ },
+ {
+  "fila_hoja": 53,
+  "entra": "Sí",
+  "plato": "Ensalada de garbanzos aliñados",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Ensalada griega con garbanzos y queso feta»",
+  "ingredientes_por_racion_crudo": [
+   "Garbanzos cocidos — 200 g (1 bote pequeño)",
+   "Huevo — 1",
+   "Tomate — 100 g (1 mediano)",
+   "Pimiento verde — 40 g (¼)",
+   "Cebolleta — 30 g (¼)",
+   "Atún al natural — 50 g (1 lata pequeña, opcional)",
+   "Perejil — al gusto",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre de Jerez — 1 cdta"
+  ],
+  "elaboracion": [
+   "Escurre y enjuaga los garbanzos.",
+   "Cuece el huevo 10 min y pícalo.",
+   "Pica el tomate, el pimiento y la cebolleta en dados pequeños.",
+   "Mezcla todo, aliña y deja 15 min en la nevera antes de comer."
+  ],
+  "tiempo_min": 20,
+  "ancla": "Garbanzos (día de aprovechar)",
+  "encaje_reglas": "Buena para el segundo día del ancla de garbanzos. Hay una versión igual con alubias blancas en el mismo libro.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 54,
+  "entra": "Sí",
+  "plato": "Ternera estofada al vino tinto con patatas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Ternera con patata y zanahoria guisado»",
+  "ingredientes_por_racion_crudo": [
+   "Ternera para guisar (aguja o morcillo) — 130 g",
+   "Patata — 150 g (1 mediana)",
+   "Zanahoria — 60 g (1 pequeña)",
+   "Cebolla — 60 g (½)",
+   "Tomate — 40 g (½ pequeño)",
+   "Ajo — 1 diente",
+   "Vino tinto — 50 ml (½ vaso pequeño)",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la carne en tacos y apártala.",
+   "En el mismo aceite pocha la cebolla, el ajo y la zanahoria, 8 min.",
+   "Vuelve la carne, añade el vino y deja reducir; luego el tomate, el laurel y agua que cubra.",
+   "Cuece tapado 75 min (25 en olla rápida); añade la patata en trozos los últimos 20 min."
+  ],
+  "tiempo_min": 100,
+  "ancla": "Ternera (se puede guisar el doble)",
+  "encaje_reglas": "Cuenta para el tope de ternera en guiso (2 por semana). Es la versión casera del guiso que ya hay.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Rosiña (ternera a la aldeana)",
+   "Cunqueiro (378, 473)"
+  ]
+ },
+ {
+  "fila_hoja": 55,
+  "entra": "Sí",
+  "plato": "Croquetas de pollo con ensalada",
+  "momento": "Cena",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (frito)",
+  "relacion": "Variante de «Croquetas caseras de jamón al airfryer con ensalada»",
+  "ingredientes_por_racion_crudo": [
+   "Pollo cocido desmigado — 60 g",
+   "Leche semidesnatada — 120 ml",
+   "Harina — 15 g",
+   "AOVE o mantequilla — 10 g",
+   "Cebolla — 20 g",
+   "Huevo — ½ y pan rallado 15 g (para rebozar)",
+   "Ensalada — 150 g"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla, añade la harina y tuéstala 2 min.",
+   "Echa la leche poco a poco hasta tener una masa espesa; añade el pollo.",
+   "Enfría la masa en la nevera al menos 2 h.",
+   "Forma las croquetas, pásalas por huevo y pan rallado y fríelas o hazlas en freidora de aire a 200 °C 10 min."
+  ],
+  "tiempo_min": 40,
+  "ancla": "Aprovecha pollo o gallina del caldo",
+  "encaje_reglas": "Frito ocasional. El libro de menús las repite muchísimo de cena.",
+  "sin_gluten": "Adaptable (harina y pan sin gluten)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 56,
+  "entra": "Sí",
+  "plato": "Huevos escalfados con espárragos trigueros",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (primavera)",
+  "relacion": "Variante de «Huevos a la plancha con ajo, perejil y guindilla con espárragos»",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Espárragos trigueros — 150 g (1 manojo pequeño)",
+   "Jamón serrano — 15 g (opcional)",
+   "Pan integral — 40 g",
+   "AOVE — 5 ml",
+   "Vinagre — 1 chorrito (para escalfar)"
+  ],
+  "elaboracion": [
+   "Haz los espárragos a la plancha con sal.",
+   "Escalfa los huevos 3 min en agua con vinagre, sin que llegue a hervir fuerte.",
+   "Sirve los huevos sobre los espárragos con el jamón y el pan tostado."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 57,
+  "entra": "Sí",
+  "plato": "Revuelto de espinacas y gambas",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Huevos revuelto con ajo, perejil y guindilla con espinacas»",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Gambas peladas — 60 g",
+   "Espinacas frescas — 150 g",
+   "Ajo — 1 diente",
+   "Pan — 30 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Saltea el ajo y las gambas 1 min.",
+   "Añade las espinacas y deja que reduzcan.",
+   "Echa los huevos batidos y cuaja a fuego suave removiendo."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Lleva gambas: decidir si suma a marisco en la semana.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 58,
+  "entra": "Sí",
+  "plato": "Bacalao con pimientos y tomate",
+  "momento": "Comida o cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Bacalao fresco al horno con ajo, perejil y guindilla con pimientos»",
+  "ingredientes_por_racion_crudo": [
+   "Bacalao desalado — 150 g",
+   "Pimiento rojo — 80 g (½)",
+   "Pimiento verde — 50 g (½)",
+   "Cebolla — 60 g (½)",
+   "Tomate triturado — 150 g",
+   "Ajo — 1 diente",
+   "Patata — 120 g (opcional) o pan 40 g",
+   "AOVE — 12 ml"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla, el ajo y los pimientos en tiras, 15 min.",
+   "Añade el tomate y cuece 10 min.",
+   "Pon el bacalao con la piel hacia arriba y cuece tapado 8 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (244)"
+  ]
+ },
+ {
+  "fila_hoja": 59,
+  "entra": "Sí",
+  "plato": "Sardinas asadas con cachelos",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Sardinas a la plancha con vinagre de Módena y mostaza con pimientos y patata»",
+  "ingredientes_por_racion_crudo": [
+   "Sardinas — 200 g (5–6)",
+   "Patata — 180 g (2 pequeñas)",
+   "Pimiento verde — 60 g (½)",
+   "AOVE — 5 ml",
+   "Sal gruesa"
+  ],
+  "elaboracion": [
+   "Cuece las patatas con piel 20 min.",
+   "Asa las sardinas con sal gruesa en plancha o parrilla, 3 min por lado.",
+   "Asa el pimiento y sirve todo junto."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (322, 323)"
+  ]
+ },
+ {
+  "fila_hoja": 60,
+  "entra": "Sí",
+  "plato": "Empanadillas de atún al horno con ensalada",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Empanada gallega de atún con ensalada»",
+  "ingredientes_por_racion_crudo": [
+   "Obleas de empanadilla — 5 (unos 60 g)",
+   "Atún al natural — 60 g",
+   "Huevo duro — ½",
+   "Tomate frito — 40 g",
+   "Cebolla — 20 g",
+   "Ensalada — 150 g"
+  ],
+  "elaboracion": [
+   "Mezcla el atún, el huevo picado, el tomate y la cebolla pochada.",
+   "Rellena las obleas y ciérralas con un tenedor.",
+   "Hornea a 200 °C 15 min (en el libro van fritas)."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "El original es frito; se propone al horno.",
+  "sin_gluten": "No",
+  "fuente": [
+   "Menús"
+  ]
+ },
+ {
+  "fila_hoja": 61,
+  "entra": "Sí",
+  "plato": "Rollo de carne picada en salsa",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Carne picada de ternera — 120 g",
+   "Huevo — ½",
+   "Pan rallado — 10 g",
+   "Cebolla — 50 g (½)",
+   "Zanahoria — 40 g",
+   "Tomate triturado — 100 g",
+   "Vino blanco — 30 ml",
+   "Pasta corta (coditos) — 50 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Amasa la carne con el huevo, el pan rallado y sal y dale forma de rollo.",
+   "Dóralo entero y apártalo.",
+   "Pocha la cebolla y la zanahoria, añade el vino y el tomate y cuece el rollo en la salsa 30 min, tapado.",
+   "Córtalo en rodajas y sírvelo con la salsa y la pasta cocida."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "Es el «pan de carne» de casa: rinde para dos días.",
+  "sin_gluten": "Adaptable (pan rallado y pasta sin gluten)",
+  "fuente": [
+   "Menús (rollo de carne picada en salsa, rollo asado)",
+   "Cunqueiro (464)"
+  ]
+ },
+ {
+  "fila_hoja": 62,
+  "entra": "Sí",
+  "plato": "Rollo de carne relleno de espinacas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Rollo de carne picada en salsa» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Carne picada de ternera — 120 g",
+   "Espinacas — 100 g",
+   "Huevo — ½",
+   "Pan rallado — 10 g",
+   "Cebolla — 50 g (½)",
+   "Tomate triturado — 100 g",
+   "Patata — 150 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Rehoga las espinacas y escúrrelas bien.",
+   "Extiende la carne amasada con el huevo y el pan sobre papel de horno, cubre con las espinacas y enróllala.",
+   "Hornea a 190 °C 35 min con la cebolla y el tomate alrededor.",
+   "Sirve en rodajas con patata asada o cocida."
+  ],
+  "tiempo_min": 55,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (pan rallado sin gluten)",
+  "fuente": [
+   "Rosiña (rollo con espinacas, rollo de carne con espinacas)"
+  ]
+ },
+ {
+  "fila_hoja": 63,
+  "entra": "Sí",
+  "plato": "Ropa vieja con pimientos",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Ternera de un guiso o asado anterior — 120 g",
+   "Pimiento rojo — 80 g (½)",
+   "Pimiento verde — 50 g (½)",
+   "Cebolla — 60 g (½)",
+   "Tomate triturado — 100 g",
+   "Patata — 120 g (o arroz 50 g)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Desmiga la carne con dos tenedores.",
+   "Pocha la cebolla y los pimientos en tiras 12 min; añade el tomate 5 min.",
+   "Incorpora la carne y calienta 5 min. Sirve con patata cocida o arroz."
+  ],
+  "tiempo_min": 25,
+  "ancla": "Aprovecha ternera del redondo, el asado o el guiso",
+  "encaje_reglas": "Plato de aprovechamiento: encaja con tu regla de que la carne del segundo día vaya en un plato que la acepte ya cocinada.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (resto de redondo en ropa vieja, carne en ropa vieja con pimientos)"
+  ]
+ },
+ {
+  "fila_hoja": 64,
+  "entra": "Sí",
+  "plato": "Asado de ternera con patatas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pieza de ternera para asar (babilla o redondo) — 140 g por ración",
+   "Patata — 150 g",
+   "Cebolla — 50 g (½)",
+   "Ajo — 1 diente",
+   "Vino blanco — 30 ml",
+   "Romero — 1 ramita",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Unta la pieza con aceite, sal y romero y dórala entera.",
+   "Ponla en una bandeja sobre la patata y la cebolla en rodajas, riega con el vino.",
+   "Hornea a 180 °C 40–50 min y deja reposar 10 min antes de cortar."
+  ],
+  "tiempo_min": 60,
+  "ancla": "Genera ternera para ropa vieja o asado frío con ensalada",
+  "encaje_reglas": "El libro de menús lo repite con coles de Bruselas, puré o ensalada: cambia la guarnición.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (asado de vaca, asado de ternera, lomo de vaca asado)",
+   "Cunqueiro (351, 470)"
+  ]
+ },
+ {
+  "fila_hoja": 65,
+  "entra": "Sí",
+  "plato": "Ternera en leche",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Redondo de ternera en su salsa con arroz blanco» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Redondo de ternera — 140 g por ración (pieza entera)",
+   "Leche semidesnatada — 150 ml",
+   "Cebolla — 40 g",
+   "Laurel — 1 hoja",
+   "Patata — 150 g (puré)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la pieza entera.",
+   "Cúbrela con la leche, la cebolla y el laurel y cuece tapado 60 min a fuego muy suave.",
+   "Tritura la salsa, filetea la carne y sírvela con puré."
+  ],
+  "tiempo_min": 75,
+  "ancla": "Ternera (la pieza da para otro día)",
+  "encaje_reglas": "Plato gallego clásico; la leche hace una salsa suave sin nata.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (474)"
+  ]
+ },
+ {
+  "fila_hoja": 66,
+  "entra": "Sí",
+  "plato": "Ternera guisada con cerveza",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Ternera con patata y zanahoria guisado»",
+  "ingredientes_por_racion_crudo": [
+   "Ternera para guisar — 130 g",
+   "Cebolla — 100 g (1)",
+   "Zanahoria — 50 g",
+   "Cerveza — 100 ml",
+   "Laurel — 1 hoja",
+   "Patata — 150 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la carne en tacos.",
+   "Pocha la cebolla en juliana y la zanahoria 10 min.",
+   "Echa la cerveza, deja reducir y cubre con agua; 75 min (25 en olla rápida).",
+   "Añade la patata los últimos 20 min."
+  ],
+  "tiempo_min": 100,
+  "ancla": "Ternera",
+  "encaje_reglas": "Cuenta para el tope de ternera en guiso (2 por semana).",
+  "sin_gluten": "Adaptable (cerveza sin gluten)",
+  "fuente": [
+   "Menús (filetes guisados con cerveza, filetes en cerveza)"
+  ]
+ },
+ {
+  "fila_hoja": 67,
+  "entra": "Sí",
+  "plato": "Ragú de ternera con guisantes y zanahorias",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Ternera con patata y zanahoria guisado»",
+  "ingredientes_por_racion_crudo": [
+   "Ternera para guisar — 130 g",
+   "Cebolletas pequeñas — 60 g",
+   "Zanahoria — 60 g",
+   "Guisantes — 50 g",
+   "Tomate — 40 g",
+   "Vino blanco — 30 ml",
+   "Patata — 120 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la carne.",
+   "Añade las cebolletas enteras y la zanahoria en rodajas; vino y tomate.",
+   "Cubre de agua y cuece 70 min; los guisantes y la patata, los últimos 15 min."
+  ],
+  "tiempo_min": 95,
+  "ancla": "Ternera",
+  "encaje_reglas": "Los guisantes cuentan como legumbre. Tope de ternera en guiso.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (carne en ragoût con cebollitas, guisantes y zanahorias)"
+  ]
+ },
+ {
+  "fila_hoja": 68,
+  "entra": "Sí",
+  "plato": "Espaguetis a la boloñesa",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Pasta integral al pomodoro con ternera magra»",
+  "ingredientes_por_racion_crudo": [
+   "Espaguetis — 80 g",
+   "Carne picada de ternera — 100 g",
+   "Cebolla — 40 g",
+   "Zanahoria — 30 g",
+   "Tomate triturado — 150 g",
+   "Queso rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla y la zanahoria picadas.",
+   "Añade la carne y dórala; luego el tomate y cuece 20 min.",
+   "Mezcla con la pasta cocida y pon el queso."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (pasta sin gluten)",
+  "fuente": [
+   "Menús (spaghettis a la italiana)"
+  ]
+ },
+ {
+  "fila_hoja": 69,
+  "entra": "Sí",
+  "plato": "Tomates rellenos de carne",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Pimientos rellenos de carne y arroz» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Tomates grandes — 2 (400 g)",
+   "Carne picada — 100 g",
+   "Cebolla — 30 g",
+   "Arroz cocido — 40 g",
+   "Queso rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Vacía los tomates y pica la pulpa.",
+   "Sofríe la cebolla, la carne y la pulpa; mezcla con el arroz.",
+   "Rellena, pon el queso y hornea a 180 °C 25 min."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (tomates rellenos de carne)"
+  ]
+ },
+ {
+  "fila_hoja": 70,
+  "entra": "Sí",
+  "plato": "Calabacines rellenos de carne",
+  "momento": "Comida o cena",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Pimientos rellenos de carne y arroz» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Calabacín — 1 grande (300 g)",
+   "Carne picada — 100 g",
+   "Cebolla — 40 g",
+   "Tomate triturado — 60 g",
+   "Queso rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Parte el calabacín a lo largo y vacíalo.",
+   "Sofríe la cebolla, la pulpa picada, la carne y el tomate 10 min.",
+   "Rellena, pon el queso y hornea a 190 °C 25 min."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "En el catálogo solo hay calabacines rellenos vegetarianos.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (149)"
+  ]
+ },
+ {
+  "fila_hoja": 71,
+  "entra": "Sí",
+  "plato": "Cerdo guisado con pimientos",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Magro de cerdo (aguja o lomo) — 130 g",
+   "Pimiento rojo — 80 g",
+   "Pimiento verde — 60 g",
+   "Cebolla — 50 g",
+   "Tomate — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "Patata — 150 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el cerdo en tacos.",
+   "Añade la cebolla y los pimientos en tiras, 10 min; luego el tomate y el pimentón.",
+   "Cubre a medias de agua y cuece 30 min con la patata."
+  ],
+  "tiempo_min": 50,
+  "ancla": "Cerdo",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (352)"
+  ]
+ },
+ {
+  "fila_hoja": 72,
+  "entra": "Sí",
+  "plato": "Lomo de cerdo con leche",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Lomo de cerdo asado con manzanas» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Cinta de lomo — 130 g por ración (pieza)",
+   "Leche semidesnatada — 120 ml",
+   "Cebolla — 40 g",
+   "Ajo — 1 diente",
+   "Patata — 150 g",
+   "Escarola o lechuga — 80 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la pieza.",
+   "Cúbrela con la leche, la cebolla y el ajo y cuece tapado 35 min a fuego suave.",
+   "Tritura la salsa, filetea y sirve con patata y escarola."
+  ],
+  "tiempo_min": 50,
+  "ancla": "Cerdo",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (454)",
+   "Menús (cinta de cerdo con leche y escarola)"
+  ]
+ },
+ {
+  "fila_hoja": 73,
+  "entra": "Sí",
+  "plato": "Lomo de cerdo con repollo",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Variante de «Lomo de cerdo asado con manzanas» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Cinta de lomo — 130 g",
+   "Repollo — 200 g",
+   "Patata — 120 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece el repollo en tiras y la patata 15 min; escurre.",
+   "Haz el lomo en filetes a la plancha.",
+   "Rehoga el repollo con el ajo y el pimentón y sírvelo con el lomo."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Cerdo",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (456)"
+  ]
+ },
+ {
+  "fila_hoja": 74,
+  "entra": "Sí",
+  "plato": "Costillas de cerdo guisadas con patatas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Costilla de cerdo troceada — 180 g con hueso",
+   "Patata — 180 g",
+   "Cebolla — 50 g",
+   "Pimiento verde — 40 g",
+   "Tomate — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora la costilla.",
+   "Sofríe la cebolla, el pimiento y el tomate con el pimentón.",
+   "Cubre de agua con el laurel y cuece 40 min; la patata, los últimos 20 min."
+  ],
+  "tiempo_min": 60,
+  "ancla": "—",
+  "encaje_reglas": "Graso: ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (363, 388)"
+  ]
+ },
+ {
+  "fila_hoja": 75,
+  "entra": "Sí",
+  "plato": "Cerdo con castañas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (otoño)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Magro de cerdo — 130 g",
+   "Castañas peladas — 80 g",
+   "Cebolla — 50 g",
+   "Vino blanco — 40 ml",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el cerdo en tacos.",
+   "Añade la cebolla, luego el vino y las castañas.",
+   "Cubre a medias de agua y cuece 35 min hasta que las castañas estén tiernas."
+  ],
+  "tiempo_min": 50,
+  "ancla": "Cerdo",
+  "encaje_reglas": "Las castañas hacen de hidrato: no hace falta patata.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (362)"
+  ]
+ },
+ {
+  "fila_hoja": 76,
+  "entra": "Sí",
+  "plato": "Conejo encebollado",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Conejo guisado con almendras y patatas» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Conejo troceado — 200 g con hueso",
+   "Cebolla — 150 g (1 grande)",
+   "Vino blanco — 40 ml",
+   "Laurel — 1 hoja",
+   "Patata — 150 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el conejo.",
+   "Añade la cebolla en juliana y póchala 15 min.",
+   "Echa el vino y un poco de agua y cuece 30 min con la patata."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (357)"
+  ]
+ },
+ {
+  "fila_hoja": 77,
+  "entra": "Sí",
+  "plato": "Cordero estofado con patatas",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Cordero para guisar — 150 g",
+   "Patata — 150 g",
+   "Cebolla — 50 g",
+   "Pimiento rojo — 40 g",
+   "Tomate — 50 g",
+   "Vino blanco — 40 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el cordero.",
+   "Sofríe la cebolla, el pimiento y el tomate; añade el vino.",
+   "Cubre de agua y cuece 50 min; la patata los últimos 20."
+  ],
+  "tiempo_min": 70,
+  "ancla": "—",
+  "encaje_reglas": "Cordero graso y caro: ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (carne de cordero estofada)",
+   "Cunqueiro (441)"
+  ]
+ },
+ {
+  "fila_hoja": 78,
+  "entra": "Sí",
+  "plato": "Pollo estofado con patatas y zanahoria",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Pollo guisado con cerveza y cebolla» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo — 150 g",
+   "Patata — 150 g",
+   "Zanahoria — 60 g",
+   "Cebolla — 50 g",
+   "Tomate — 40 g",
+   "Vino blanco — 30 ml",
+   "Laurel — 1 hoja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo.",
+   "Sofríe la cebolla, la zanahoria y el tomate; añade el vino.",
+   "Cubre de agua y cuece 25 min con la patata."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (448, 449)"
+  ]
+ },
+ {
+  "fila_hoja": 79,
+  "entra": "Sí",
+  "plato": "Pollo al vino tinto",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Pollo guisado con cerveza y cebolla» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo — 150 g",
+   "Vino tinto — 80 ml",
+   "Champiñones — 80 g",
+   "Cebolla — 50 g",
+   "Zanahoria — 40 g",
+   "Arroz — 50 g (o patata 150 g)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo.",
+   "Añade la cebolla, la zanahoria y los champiñones.",
+   "Echa el vino, deja reducir y cuece tapado 30 min. Sirve con arroz."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (385, gallo al vino tinto)"
+  ]
+ },
+ {
+  "fila_hoja": 80,
+  "entra": "Sí",
+  "plato": "Pollo guisado con vino dulce y pasas",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Pollo guisado con cerveza y cebolla» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Contramuslo de pollo — 150 g",
+   "Vino moscatel — 50 ml",
+   "Pasas — 15 g",
+   "Cebolla — 60 g",
+   "Patata — 150 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el pollo y pocha la cebolla.",
+   "Echa el vino y las pasas y cuece tapado 30 min con la patata."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "Algo dulce: ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (pollo guisado con vino moscatel y pasas)"
+  ]
+ },
+ {
+  "fila_hoja": 81,
+  "entra": "Sí",
+  "plato": "Pechugas de pollo rellenas de jamón y queso",
+  "momento": "Comida o cena",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pechuga de pollo — 140 g (abierta en libro)",
+   "Jamón cocido — 20 g",
+   "Queso en loncha — 15 g",
+   "Ensalada — 150 g",
+   "Patata — 120 g (opcional)",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Rellena la pechuga con el jamón y el queso y ciérrala con un palillo.",
+   "Hazla en la sartén o al horno a 200 °C 20 min.",
+   "Sirve con ensalada (y patata asada si hace falta hidrato)."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Pollo",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (421)",
+   "Menús (pechugas de pollo rellenas)"
+  ]
+ },
+ {
+  "fila_hoja": 82,
+  "entra": "Sí",
+  "plato": "Pollo asado frío con ensalada",
+  "momento": "Comida o cena",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Pechuga de pollo en ensalada»",
+  "ingredientes_por_racion_crudo": [
+   "Pollo asado del día anterior — 130 g",
+   "Lechuga — 80 g",
+   "Tomate — 100 g",
+   "Cebolleta — 20 g",
+   "Patata cocida — 100 g (opcional)",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Desmiga el pollo frío.",
+   "Monta la ensalada con la lechuga, el tomate y la cebolleta.",
+   "Pon el pollo encima y aliña."
+  ],
+  "tiempo_min": 10,
+  "ancla": "Aprovecha el pollo asado",
+  "encaje_reglas": "Plato de aprovechamiento del ancla de pollo.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (pollo asado frío con ensalada)"
+  ]
+ },
+ {
+  "fila_hoja": 83,
+  "entra": "Sí",
+  "plato": "Huevos pasados por agua con picatostes",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Pan — 40 g (en dados)",
+   "Ensalada de tomate — 150 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Cuece los huevos 4 min desde que hierva el agua.",
+   "Tuesta el pan en dados en la sartén con unas gotas de aceite.",
+   "Sirve los huevos con los picatostes para mojar y la ensalada."
+  ],
+  "tiempo_min": 10,
+  "ancla": "—",
+  "encaje_reglas": "Cena muy rápida y ligera.",
+  "sin_gluten": "Adaptable (pan sin gluten)",
+  "fuente": [
+   "Menús (huevos pasados por agua con picatostes)"
+  ]
+ },
+ {
+  "fila_hoja": 84,
+  "entra": "Sí",
+  "plato": "Tortilla de espárragos trigueros",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (primavera)",
+  "relacion": "Variante de «Huevos en tortilla con pimentón ahumado y ajo con calabacín»",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Espárragos trigueros — 120 g",
+   "Cebolleta — 20 g",
+   "Pan — 30 g",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Trocea los espárragos y saltéalos con la cebolleta 6 min.",
+   "Mézclalos con los huevos batidos.",
+   "Cuaja la tortilla por los dos lados."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús (tortilla de espárragos trigueros)"
+  ]
+ },
+ {
+  "fila_hoja": 85,
+  "entra": "Sí",
+  "plato": "Tortilla de champiñones",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Tortilla de setas» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Champiñones — 150 g",
+   "Cebolla — 30 g",
+   "Ensalada — 100 g",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Saltea la cebolla y los champiñones laminados 6 min.",
+   "Mézclalos con los huevos.",
+   "Cuaja la tortilla y sírvela con la ensalada."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Versión de todo el año de la tortilla de setas.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (tortillas con champiñones)"
+  ]
+ },
+ {
+  "fila_hoja": 86,
+  "entra": "Sí",
+  "plato": "Tortilla de patatas guisada",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Tortilla de patatas completa con ensalada»",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Patata — 150 g",
+   "Cebolla — 40 g",
+   "Caldo — 150 ml",
+   "Ajo y perejil — al gusto",
+   "AOVE — 15 ml"
+  ],
+  "elaboracion": [
+   "Haz una tortilla de patatas pequeña y jugosa.",
+   "En una cazuela, dora el ajo, añade el perejil y el caldo.",
+   "Mete la tortilla en el caldo y cuece 5 min por cada lado."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Plato de aprovechamiento de una tortilla del día anterior.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús",
+   "Cunqueiro (138)"
+  ]
+ },
+ {
+  "fila_hoja": 87,
+  "entra": "Sí",
+  "plato": "Tortilla de mejillones",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Tortilla de atún en escabeche con ensalada de tomate» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Mejillones cocidos sin concha — 60 g (o de lata al natural)",
+   "Cebolla — 30 g",
+   "Ensalada — 100 g",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Pocha la cebolla.",
+   "Añade los mejillones picados y mézclalo con los huevos.",
+   "Cuaja la tortilla y sírvela con la ensalada."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Lleva marisco: decidir si suma en la semana.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (137)"
+  ]
+ },
+ {
+  "fila_hoja": 88,
+  "entra": "Sí",
+  "plato": "Huevos revueltos con espárragos trigueros",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (primavera)",
+  "relacion": "Variante de «Huevos a la plancha con ajo, perejil y guindilla con espárragos»",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Espárragos trigueros — 150 g",
+   "Jamón serrano — 15 g (opcional)",
+   "Pan — 30 g",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Saltea los espárragos troceados 6 min.",
+   "Añade el jamón y los huevos batidos y remueve a fuego suave hasta que cuajen."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús (huevos revueltos con espárragos trigueros)"
+  ]
+ },
+ {
+  "fila_hoja": 89,
+  "entra": "Sí",
+  "plato": "Huevos fritos con patatas y pimientos",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional (frito)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Huevos — 2",
+   "Patata — 150 g",
+   "Pimiento verde — 60 g",
+   "AOVE — 15 ml (o freidora de aire para la patata)"
+  ],
+  "elaboracion": [
+   "Haz la patata en dados en la freidora de aire o al horno 25 min.",
+   "Fríe los pimientos en tiras en poco aceite.",
+   "Fríe los huevos y sírvelos sobre la patata y los pimientos."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Frito ocasional; con la patata al horno pesa bastante menos.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (174)",
+   "Menús (huevos fritos con patatas fritas)"
+  ]
+ },
+ {
+  "fila_hoja": 90,
+  "entra": "Sí",
+  "plato": "Pimientos asados con huevo duro",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pimientos rojos — 2 (300 g)",
+   "Huevos — 2",
+   "Ajo — 1 diente",
+   "Pan — 30 g",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Asa los pimientos a 200 °C 40 min, tápalos 10 min y pélalos.",
+   "Cuece los huevos 10 min.",
+   "Sirve los pimientos en tiras aliñados con aceite, ajo y vinagre, con el huevo duro en cuartos."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "Los pimientos asados aguantan 4–5 días en la nevera.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús (pimientos rojos con huevos duros)",
+   "Cunqueiro (183)"
+  ]
+ },
+ {
+  "fila_hoja": 91,
+  "entra": "Sí",
+  "plato": "Albóndigas de pescado en salsa",
+  "momento": "Comida o cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Merluza o pescado blanco picado — 140 g",
+   "Huevo — ½",
+   "Pan rallado — 15 g",
+   "Ajo y perejil — al gusto",
+   "Cebolla — 40 g",
+   "Tomate triturado — 100 g",
+   "Arroz — 50 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Mezcla el pescado picado con el huevo, el pan, el ajo y el perejil; forma bolitas.",
+   "Dóralas poco.",
+   "Haz una salsa de cebolla y tomate y cuécelas en ella 10 min. Sirve con arroz."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Buena forma de que el pescado entre a quien no le gusta.",
+  "sin_gluten": "Adaptable (pan sin gluten)",
+  "fuente": [
+   "Menús (albóndigas de pescado)"
+  ]
+ },
+ {
+  "fila_hoja": 92,
+  "entra": "Sí",
+  "plato": "Pastel de pescado",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pescado blanco cocido — 120 g",
+   "Huevos — 1",
+   "Tomate frito — 40 g",
+   "Leche semidesnatada — 40 ml",
+   "Ensalada — 150 g"
+  ],
+  "elaboracion": [
+   "Desmiga el pescado y mézclalo con el huevo batido, la leche y el tomate.",
+   "Hornea en un molde al baño maría a 180 °C 30 min.",
+   "Sírvelo frío o templado con ensalada."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "Se puede hacer con bonito. El libro de menús lo saca de cena varias veces.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (budín de pescado, pastel de bonito frío, budín fino de pescado)"
+  ]
+ },
+ {
+  "fila_hoja": 93,
+  "entra": "Sí",
+  "plato": "Bacalao con grelos y cachelos",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Variante de «Merluza a la gallega con cachelos» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Bacalao desalado — 150 g",
+   "Grelos — 150 g",
+   "Patata — 180 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "AOVE — 12 ml"
+  ],
+  "elaboracion": [
+   "Cuece las patatas 15 min y añade los grelos 8 min.",
+   "Echa el bacalao los últimos 6 min.",
+   "Riega con una ajada (ajo dorado y pimentón fuera del fuego)."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña",
+   "Cunqueiro (252)"
+  ]
+ },
+ {
+  "fila_hoja": 94,
+  "entra": "Sí",
+  "plato": "Caldeirada de pescado",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Merluza a la gallega con cachelos» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Pescado variado (merluza, rape o raya) — 160 g",
+   "Patata — 200 g",
+   "Cebolla — 40 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "Laurel — 1 hoja",
+   "AOVE — 12 ml"
+  ],
+  "elaboracion": [
+   "Cuece las patatas con la cebolla y el laurel 15 min.",
+   "Añade el pescado en trozos 6 min.",
+   "Sirve con la ajada por encima."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Mismo esquema que la merluza a la gallega, con pescado variado.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (caldeirada, caldeirada a la gallega)",
+   "Cunqueiro (260–262)"
+  ]
+ },
+ {
+  "fila_hoja": 95,
+  "entra": "Sí",
+  "plato": "Dorada al horno con patatas panaderas",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Dorada al horno con limón, orégano y ajo con calabacín y patata»",
+  "ingredientes_por_racion_crudo": [
+   "Dorada o besugo — 1 pieza de 300 g (unos 160 g limpios)",
+   "Patata — 180 g",
+   "Cebolla — 50 g",
+   "Tomate — 80 g",
+   "Vino blanco — 40 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Hornea la patata, la cebolla y el tomate en rodajas a 200 °C 20 min.",
+   "Pon el pescado encima, riega con el vino y hornea 18 min más."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "El libro de menús la hace con besugo, tomate, cebolla y champiñones.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (besugo al horno)",
+   "Rosiña (besugo al horno)",
+   "Cunqueiro (255)"
+  ]
+ },
+ {
+  "fila_hoja": 96,
+  "entra": "Sí",
+  "plato": "Palometa al horno",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Palometa (castañola) en filetes — 160 g",
+   "Patata — 120 g",
+   "Pimiento verde — 50 g",
+   "Vino blanco — 30 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Hornea la patata en láminas con el pimiento a 200 °C 15 min.",
+   "Pon los filetes encima, riega con el vino y hornea 10 min."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Pescado barato: ayuda con el precio.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (filetes de castañola al horno)",
+   "Cunqueiro (296)"
+  ]
+ },
+ {
+  "fila_hoja": 97,
+  "entra": "Sí",
+  "plato": "Caballa a la plancha con ensalada",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Caballa abierta — 160 g limpia",
+   "Ensalada de tomate y cebolla — 200 g",
+   "Patata cocida — 100 g (opcional)",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Haz la caballa abierta a la plancha, primero por la piel, 3 + 2 min.",
+   "Sírvela con la ensalada aliñada."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Pescado azul barato; alternativa a sardinas y salmón.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (337, xardas lañadas)"
+  ]
+ },
+ {
+  "fila_hoja": 98,
+  "entra": "Sí",
+  "plato": "Jurel al horno con patatas",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Jurel (chicharro) — 1 pieza de 300 g (unos 160 g limpios)",
+   "Patata — 180 g",
+   "Cebolla — 50 g",
+   "Ajo — 1 diente",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Hornea la patata y la cebolla en rodajas a 200 °C 20 min.",
+   "Pon el jurel encima con el ajo laminado y hornea 15 min."
+  ],
+  "tiempo_min": 40,
+  "ancla": "—",
+  "encaje_reglas": "Pescado barato.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (296)"
+  ]
+ },
+ {
+  "fila_hoja": 99,
+  "entra": "Sí",
+  "plato": "Bacalao cocido con patata, zanahoria y alcachofas",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Bacalao desalado — 150 g",
+   "Patata — 150 g",
+   "Zanahoria — 60 g",
+   "Alcachofas — 2",
+   "Alioli casero — 15 g (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece la patata, la zanahoria y las alcachofas 15 min.",
+   "Añade el bacalao los últimos 6 min.",
+   "Sirve todo con una cucharada de alioli."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Se sirve con alioli; según D-105, el nombre visible no menciona el ajo. Ocasional por la grasa del alioli.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (alioli: patatas, zanahorias, alcachofas y bacalao cocido)"
+  ]
+ },
+ {
+  "fila_hoja": 100,
+  "entra": "Sí",
+  "plato": "Salmón guisado con patatas",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Salmón al horno con limón, orégano y ajo con espinacas y patata»",
+  "ingredientes_por_racion_crudo": [
+   "Salmón en tacos — 140 g",
+   "Patata — 180 g",
+   "Cebolla — 40 g",
+   "Pimiento rojo — 40 g",
+   "Tomate — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el tomate con el pimentón.",
+   "Añade la patata chascada y agua que cubra; 20 min.",
+   "Echa el salmón los últimos 4 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Un salmón de cuchara, distinto de los de horno y plancha.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (pucheiro de salmón)"
+  ]
+ },
+ {
+  "fila_hoja": 101,
+  "entra": "Sí",
+  "plato": "Pez espada a la plancha con ensalada",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pez espada (emperador) — 150 g",
+   "Ensalada — 200 g",
+   "Limón — ¼",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Haz el pez espada a la plancha 2–3 min por lado.",
+   "Sírvelo con limón y la ensalada."
+  ],
+  "tiempo_min": 10,
+  "ancla": "—",
+  "encaje_reglas": "Por el mercurio, no para embarazadas ni niños pequeños; ocasional para el resto.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (pez espada a la parrilla)"
+  ]
+ },
+ {
+  "fila_hoja": 102,
+  "entra": "Sí",
+  "plato": "Tomates rellenos de sardinas",
+  "momento": "Cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Tomates grandes — 2 (400 g)",
+   "Sardinas en aceite escurridas — 80 g (1 lata)",
+   "Pimiento verde — 30 g",
+   "Aceitunas — 15 g",
+   "Huevo duro — 1",
+   "Pan — 30 g"
+  ],
+  "elaboracion": [
+   "Vacía los tomates.",
+   "Mezcla las sardinas desmigadas con el pimiento, las aceitunas, el huevo picado y un poco de la pulpa.",
+   "Rellena y sirve frío."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Cena fría de verano sin cocinar; vale con atún.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Menús (tomates rellenos de sardinas, pimientos verdes y aceitunas)"
+  ]
+ },
+ {
+  "fila_hoja": 103,
+  "entra": "Sí",
+  "plato": "Calamares rellenos en su salsa",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Calamares medianos — 180 g",
+   "Cebolla — 60 g",
+   "Huevo duro — ½",
+   "Pan rallado — 10 g",
+   "Tomate triturado — 100 g",
+   "Vino blanco — 30 ml",
+   "Arroz — 50 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Pica las aletas y patas y sofríelas con la mitad de la cebolla; mezcla con el huevo y el pan.",
+   "Rellena los calamares y ciérralos con un palillo.",
+   "Dóralos y cuécelos 30 min en una salsa de cebolla, tomate y vino. Sirve con arroz."
+  ],
+  "tiempo_min": 50,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (pan sin gluten)",
+  "fuente": [
+   "Menús (calamares rellenos)",
+   "Cunqueiro (9)"
+  ]
+ },
+ {
+  "fila_hoja": 104,
+  "entra": "Sí",
+  "plato": "Mejillones guisados con tomate",
+  "momento": "Cena",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Mejillones en salsa verde con pan de pueblo»",
+  "ingredientes_por_racion_crudo": [
+   "Mejillones — 500 g con concha (unos 100 g de carne)",
+   "Cebolla — 40 g",
+   "Tomate triturado — 120 g",
+   "Vino blanco — 30 ml",
+   "Pan — 40 g",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Abre los mejillones al vapor con el vino.",
+   "Haz un sofrito de cebolla y tomate con un poco del caldo de abrirlos.",
+   "Echa los mejillones en la salsa 3 min y sirve con pan."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Marisco barato con buena proteína.",
+  "sin_gluten": "Adaptable (sin pan)",
+  "fuente": [
+   "Cunqueiro (20, 36)"
+  ]
+ },
+ {
+  "fila_hoja": 105,
+  "entra": "Sí",
+  "plato": "Arroz con almejas",
+  "momento": "Comida",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Paella de gambas y verduras»",
+  "ingredientes_por_racion_crudo": [
+   "Arroz — 80 g",
+   "Almejas — 150 g con concha",
+   "Pimiento verde — 40 g",
+   "Cebolla — 40 g",
+   "Tomate — 50 g",
+   "Caldo de pescado — 250 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el tomate.",
+   "Añade el arroz y el caldo caliente; 15 min.",
+   "Pon las almejas encima los últimos 4 min, tapado."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Poca proteína (unos 12 g): puede reforzarse con gambas o calamar.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Cunqueiro (3)",
+   "Rosiña (arroz con mariscos)"
+  ]
+ },
+ {
+  "fila_hoja": 106,
+  "entra": "Sí",
+  "plato": "Brochetas de langostinos con verduras",
+  "momento": "Cena",
+  "familia": "marisco",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Langostinos pelados — 150 g",
+   "Pimiento rojo y verde — 80 g",
+   "Cebolla — 40 g",
+   "Calabacín — 80 g",
+   "Limón — ¼",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Ensarta los langostinos alternando con las verduras en trozos.",
+   "Hazlas a la plancha 4–5 min dándoles la vuelta.",
+   "Sirve con limón."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Más caro: ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (brochetas de langostinos)"
+  ]
+ },
+ {
+  "fila_hoja": 107,
+  "entra": "Sí",
+  "plato": "Garbanzos con acelgas",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Garbanzos con pimentón con espinacas»",
+  "ingredientes_por_racion_crudo": [
+   "Garbanzos cocidos — 200 g",
+   "Acelgas — 200 g",
+   "Patata — 80 g",
+   "Cebolla — 40 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — 1 cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla y el ajo con el pimentón.",
+   "Añade la patata chascada, las acelgas en tiras y agua que cubra; 15 min.",
+   "Echa los garbanzos y cuece 5 min más."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Garbanzos",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (potaje con acelgas)"
+  ]
+ },
+ {
+  "fila_hoja": 108,
+  "entra": "Sí",
+  "plato": "Garbanzos con chorizo",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Garbanzos con pimientos guisado»",
+  "ingredientes_por_racion_crudo": [
+   "Garbanzos cocidos — 200 g",
+   "Chorizo — 25 g",
+   "Cebolla — 40 g",
+   "Pimiento rojo — 40 g",
+   "Tomate — 50 g",
+   "Patata — 80 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Sofríe la cebolla, el pimiento y el chorizo en rodajas.",
+   "Añade el tomate, la patata y agua; 15 min.",
+   "Echa los garbanzos 5 min más."
+  ],
+  "tiempo_min": 30,
+  "ancla": "Garbanzos",
+  "encaje_reglas": "Chorizo: ocasional y no para todos los perfiles.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (garbanzos con chorizo)"
+  ]
+ },
+ {
+  "fila_hoja": 109,
+  "entra": "Sí",
+  "plato": "Ensalada de alubias blancas",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Ensalada de garbanzos aliñados» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Alubias blancas cocidas — 200 g",
+   "Tomate — 100 g",
+   "Pimiento rojo — 40 g",
+   "Cebolleta — 30 g",
+   "Huevo duro — 1",
+   "Atún — 50 g (opcional)",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Enjuaga las alubias.",
+   "Pica las verduras y el huevo.",
+   "Mezcla, aliña y deja en la nevera 15 min."
+  ],
+  "tiempo_min": 15,
+  "ancla": "Alubias (día de aprovechar)",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (judías blancas en ensalada)"
+  ]
+ },
+ {
+  "fila_hoja": 110,
+  "entra": "Sí",
+  "plato": "Lentejas con chorizo",
+  "momento": "Comida",
+  "familia": "legumbre",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Variante de «Lentejas estofadas con verduras» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Lentejas pardinas — 80 g",
+   "Chorizo — 25 g",
+   "Patata — 100 g",
+   "Zanahoria — 50 g",
+   "Cebolla — 40 g",
+   "Pimentón dulce — ½ cdta",
+   "Laurel — 1 hoja"
+  ],
+  "elaboracion": [
+   "Pon las lentejas en agua fría con todo troceado y el laurel.",
+   "Cuece 40 min a fuego suave hasta que espese."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "La versión de toda la vida; el chorizo la deja como ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (lentejas simples con tocino y salchichas)",
+   "Rosiña (lentejas guisadas)"
+  ]
+ },
+ {
+  "fila_hoja": 111,
+  "entra": "Sí",
+  "plato": "Calabacines gratinados con queso",
+  "momento": "Cena",
+  "familia": "vegetal",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Calabacín — 250 g",
+   "Tomate frito — 60 g",
+   "Queso rallado — 20 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Corta el calabacín en rodajas y hornéalo a 200 °C 15 min.",
+   "Cubre con el tomate y el queso y gratina 8 min."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Primero de cena: pide un segundo (tortilla, pescado a la plancha).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (calabacines gratinados con queso)"
+  ]
+ },
+ {
+  "fila_hoja": 112,
+  "entra": "Sí",
+  "plato": "Berenjenas gratinadas con tomate",
+  "momento": "Cena",
+  "familia": "vegetal",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Berenjena — 250 g",
+   "Tomate triturado — 120 g",
+   "Cebolla — 30 g",
+   "Queso rallado — 20 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Asa la berenjena en rodajas a 200 °C 15 min.",
+   "Haz una salsa rápida de cebolla y tomate.",
+   "Monta capas de berenjena y salsa, pon el queso y gratina 10 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (berenjenas gratinadas con tomate)"
+  ]
+ },
+ {
+  "fila_hoja": 113,
+  "entra": "Sí",
+  "plato": "Alcachofas en salsa",
+  "momento": "Comida o cena",
+  "familia": "vegetal",
+  "papel": "Primero o guarnición",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Alcachofas — 4 (250 g limpias)",
+   "Cebolla — 30 g",
+   "Ajo — 1 diente",
+   "Vino blanco — 30 ml",
+   "Harina — 5 g",
+   "Jamón serrano — 15 g (opcional)",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Limpia las alcachofas y cuécelas 15 min.",
+   "Sofríe la cebolla y el ajo, añade la harina, el vino y un poco del agua de cocerlas.",
+   "Echa las alcachofas y el jamón en la salsa 5 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Adaptable (sin harina)",
+  "fuente": [
+   "Menús (alcachofitas en salsa, alcachofas en salsa)"
+  ]
+ },
+ {
+  "fila_hoja": 114,
+  "entra": "Sí",
+  "plato": "Repollo con patatas",
+  "momento": "Comida o cena",
+  "familia": "vegetal",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Repollo — 250 g",
+   "Patata — 150 g",
+   "Ajo — 1 diente",
+   "Pimentón dulce — ½ cdta",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece el repollo en tiras y la patata en trozos 20 min; escurre.",
+   "Rehoga con el ajo y el pimentón."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (repollo con patatas)"
+  ]
+ },
+ {
+  "fila_hoja": 115,
+  "entra": "Sí",
+  "plato": "Judías verdes con jamón",
+  "momento": "Comida o cena",
+  "familia": "vegetal",
+  "papel": "Primero o guarnición",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Judías verdes con tomate» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Judía verde — 200 g",
+   "Jamón serrano en taquitos — 25 g",
+   "Cebolla — 30 g",
+   "Patata — 80 g (opcional)",
+   "AOVE — 8 ml"
+  ],
+  "elaboracion": [
+   "Cuece las judías (y la patata) 12 min.",
+   "Sofríe la cebolla y el jamón.",
+   "Saltea las judías en el sofrito 2 min."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "—",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Rosiña (judías verdes con jamón)",
+   "Cunqueiro (162)"
+  ]
+ },
+ {
+  "fila_hoja": 116,
+  "entra": "Sí",
+  "plato": "Caldo de gallina con fideos",
+  "momento": "Cena",
+  "familia": "ave",
+  "papel": "Primero (pide segundo)",
+  "frecuencia": "Semanal (invierno)",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Caldo de gallina o pollo casero — 350 ml",
+   "Fideos finos — 20 g",
+   "Pollo desmigado del caldo — 40 g",
+   "Huevo duro — ½ (opcional)"
+  ],
+  "elaboracion": [
+   "Cuece el caldo con huesos de pollo, puerro y zanahoria 1 h (o usa caldo hecho).",
+   "Cuece los fideos en el caldo 4 min.",
+   "Sirve con el pollo desmigado y el huevo picado."
+  ],
+  "tiempo_min": 15,
+  "ancla": "Aprovecha el caldo y el pollo cocido",
+  "encaje_reglas": "Sopa, no crema. Se puede guardar el caldo y la carne para croquetas.",
+  "sin_gluten": "Adaptable (fideos sin gluten)",
+  "fuente": [
+   "Rosiña (caldo de gallina)",
+   "Cunqueiro (72)"
+  ]
+ },
+ {
+  "fila_hoja": 117,
+  "entra": "Sí",
+  "plato": "Ensalada de arroz con atún",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Ensalada de pasta con atún, huevo y tomate»",
+  "ingredientes_por_racion_crudo": [
+   "Arroz — 60 g",
+   "Atún al natural — 60 g",
+   "Pimiento rojo — 40 g",
+   "Tomate — 80 g",
+   "Maíz o guisantes — 30 g",
+   "Huevo duro — 1",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre — 1 cdta"
+  ],
+  "elaboracion": [
+   "Cuece el arroz y enfríalo.",
+   "Pica las verduras y el huevo.",
+   "Mezcla todo con el atún y aliña."
+  ],
+  "tiempo_min": 25,
+  "ancla": "Arroz",
+  "encaje_reglas": "Si lleva guisantes, cuentan como legumbre.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (arroz blanco frío con verduras y vinagreta, arroz blanco con mayonesa y atún, ensalada fría de arroz)"
+  ]
+ },
+ {
+  "fila_hoja": 118,
+  "entra": "Sí",
+  "plato": "Macarrones con atún y tomate",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Macarrones con chorizo y tomate» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Macarrones — 80 g",
+   "Atún al natural — 70 g",
+   "Tomate triturado — 150 g",
+   "Cebolla — 40 g",
+   "Queso rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Cuece la pasta.",
+   "Pocha la cebolla, añade el tomate y cuece 10 min; luego el atún.",
+   "Mezcla con la pasta y pon el queso."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Más proteína que la versión con chorizo.",
+  "sin_gluten": "Adaptable (pasta sin gluten)",
+  "fuente": [
+   "Menús (macarrones con atún de lata)"
+  ]
+ },
+ {
+  "fila_hoja": 119,
+  "entra": "Sí",
+  "plato": "Arroz a la cubana",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Arroz — 70 g",
+   "Huevos — 2",
+   "Tomate frito casero — 100 g",
+   "Plátano — ½ (opcional)",
+   "AOVE — 10 ml"
+  ],
+  "elaboracion": [
+   "Cuece el arroz y moldéalo.",
+   "Fríe los huevos en poco aceite.",
+   "Sirve el arroz con el tomate caliente y los huevos (y el plátano a la plancha)."
+  ],
+  "tiempo_min": 25,
+  "ancla": "Arroz",
+  "encaje_reglas": "Plato sencillo de casa; frito ocasional.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Menús (arroz blanco con huevos fritos; arroz blanco con salsa de tomate, judías verdes y tortilla)"
+  ]
+ },
+ {
+  "fila_hoja": 120,
+  "entra": "Sí",
+  "plato": "Arroz salteado con verduras y pavo a la plancha",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Wok de verduras con pollo y arroz»",
+  "ingredientes_por_racion_crudo": [
+   "Arroz — 70 g",
+   "Pechuga de pavo — 140 g",
+   "Zanahoria — 60 g",
+   "Pimiento verde — 60 g",
+   "Brócoli (solo los ramilletes) — 70 g",
+   "Salsa de soja — 1 cda",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece el arroz y déjalo enfriar.",
+   "Saltea la zanahoria, el pimiento y el brócoli a fuego fuerte 5 min.",
+   "Añade el arroz y la salsa de soja y saltea 3 min.",
+   "Sirve con el pavo a la plancha."
+  ],
+  "tiempo_min": 25,
+  "ancla": "Pavo o arroz",
+  "encaje_reglas": "Apto SIBO tal cual (la salsa de soja está permitida en la guía).",
+  "sin_gluten": "Adaptable (salsa de soja sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 121,
+  "entra": "Sí",
+  "plato": "Salmón con ensalada de rúcula y naranja",
+  "momento": "Comida o cena",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Salmón en ensalada»",
+  "ingredientes_por_racion_crudo": [
+   "Salmón — 140 g",
+   "Rúcula — 60 g",
+   "Naranja — 1 (130 g)",
+   "Aceitunas negras — 15 g",
+   "Patata cocida — 120 g (opcional)",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre de vino — 1 cdta"
+  ],
+  "elaboracion": [
+   "Haz el salmón a la plancha 3 min por lado.",
+   "Pela la naranja a lo vivo y córtala en gajos.",
+   "Monta la rúcula con la naranja y las aceitunas, aliña y pon el salmón encima."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO. Vinagre de vino, no balsámico (la guía quita el de Módena).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 122,
+  "entra": "Sí",
+  "plato": "Ensalada de patata con atún, huevo y aceitunas",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Ensaladilla proteica (atún, huevo y pollo)»",
+  "ingredientes_por_racion_crudo": [
+   "Patata — 200 g",
+   "Atún al natural — 70 g",
+   "Huevo — 1",
+   "Zanahoria — 50 g",
+   "Tomate — 50 g",
+   "Aceitunas — 15 g",
+   "AOVE — 10 ml (1 cda)",
+   "Vinagre de vino — 1 cdta"
+  ],
+  "elaboracion": [
+   "Cuece la patata y el huevo; enfría.",
+   "Ralla la zanahoria y trocea la patata, el tomate y el huevo.",
+   "Mezcla con el atún y las aceitunas y aliña."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO. Tomate dentro del límite de la guía (50 g).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 123,
+  "entra": "Sí",
+  "plato": "Bistec de ternera con arroz y acelgas con jamón",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Ternera magra a la plancha con ajo, perejil y guindilla con champiñones y arroz blanco»",
+  "ingredientes_por_racion_crudo": [
+   "Bistec de ternera — 140 g",
+   "Arroz — 60 g",
+   "Acelgas — 150 g",
+   "Jamón serrano en taquitos — 20 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece el arroz.",
+   "Cuece las acelgas 6 min, escúrrelas y saltéalas con el jamón.",
+   "Haz el bistec a la plancha y sirve todo junto."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO: las acelgas están permitidas sin límite en la guía.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 124,
+  "entra": "Sí",
+  "plato": "Fideos a la cazuela con magro de cerdo",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Fideos gruesos sin gluten — 70 g",
+   "Magro de cerdo — 120 g",
+   "Pimiento rojo — 30 g",
+   "Tomate rallado — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "Caldo casero (sin cebolla ni ajo) — 300 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el cerdo en tacos.",
+   "Añade el pimiento y el tomate con el pimentón; 5 min.",
+   "Echa el caldo caliente y, al hervir, los fideos; 10–12 min hasta que estén tiernos y caldosos."
+  ],
+  "tiempo_min": 35,
+  "ancla": "Cerdo",
+  "encaje_reglas": "Apto SIBO con fideos sin gluten (o de espelta de masa madre, que la guía permite) y caldo casero.",
+  "sin_gluten": "Sí (con fideos sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 125,
+  "entra": "Sí",
+  "plato": "Arroz con conejo",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (fin de semana)",
+  "relacion": "Variante de «Paella de pollo y verduras» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Arroz bomba — 80 g",
+   "Conejo troceado — 180 g con hueso",
+   "Judía verde plana — 60 g",
+   "Pimiento rojo — 30 g",
+   "Tomate rallado — 50 g",
+   "Azafrán — unas hebras",
+   "Caldo casero — 250 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Dora el conejo y añade la judía y el pimiento.",
+   "Sofríe el tomate.",
+   "Echa el caldo con el azafrán y, al hervir, el arroz: 18 min sin remover. Reposa 5 min."
+  ],
+  "tiempo_min": 45,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 126,
+  "entra": "Sí",
+  "plato": "Ensalada César con pollo",
+  "momento": "Comida o cena",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Pechuga de pollo — 130 g",
+   "Lechuga romana — 80 g",
+   "Pan sin gluten en dados — 30 g",
+   "Parmesano en lascas — 15 g",
+   "Mayonesa sin ajo — 1 cda",
+   "Zumo de limón — 1 cdta",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Haz el pollo a la plancha y córtalo en tiras.",
+   "Tuesta los dados de pan en la sartén.",
+   "Mezcla la mayonesa con el limón, aliña la lechuga y pon el pollo, el pan y el parmesano."
+  ],
+  "tiempo_min": 20,
+  "ancla": "Pollo",
+  "encaje_reglas": "Apto SIBO con mayonesa sin ajo y pan sin gluten (o de espelta de masa madre). Lechuga romana: hasta 75 g en la guía.",
+  "sin_gluten": "Sí (con pan sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 127,
+  "entra": "Sí",
+  "plato": "Berenjena al horno con tortilla francesa",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Berenjena — 1 pequeña (150 g en bruto, unos 75 g asada)",
+   "Huevos — 2",
+   "Pan de espelta de masa madre o sin gluten — 40 g",
+   "Orégano — 1 pizca",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Corta la berenjena en rodajas, píntalas con aceite y hornéalas a 200 °C 20 min con orégano.",
+   "Haz la tortilla francesa.",
+   "Sirve con el pan."
+  ],
+  "tiempo_min": 25,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO; la berenjena va hasta 75 g en la guía.",
+  "sin_gluten": "Sí (con pan sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 128,
+  "entra": "Sí",
+  "plato": "Espinacas a la crema con huevo",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Espinacas — 75 g",
+   "Acelgas — 100 g",
+   "Leche sin lactosa — 80 ml",
+   "Maicena — 5 g",
+   "Huevos — 2",
+   "Parmesano rallado — 10 g",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Cuece las espinacas y las acelgas 5 min y escúrrelas.",
+   "Haz una crema rápida con la leche y la maicena, añade la verdura picada y el parmesano.",
+   "Sirve con los huevos escalfados, fritos en poco aceite o en tortilla."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO; espinacas dentro del límite (75 g).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 129,
+  "entra": "Sí",
+  "plato": "Wok de fideos de arroz con pollo y verduras",
+  "momento": "Comida",
+  "familia": "ave",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Wok de verduras con pollo y arroz»",
+  "ingredientes_por_racion_crudo": [
+   "Fideos de arroz — 70 g",
+   "Pechuga de pollo en tiras — 130 g",
+   "Zanahoria — 60 g",
+   "Calabacín — 75 g",
+   "Brotes de soja — 40 g",
+   "Cebolleta (solo la parte verde) — 1 tallo",
+   "Salsa de soja — 1 cda",
+   "Jengibre — 1 rodaja",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Hidrata los fideos según el paquete.",
+   "Saltea el pollo, luego las verduras y el jengibre 4 min.",
+   "Añade los fideos y la soja y saltea 2 min; termina con la parte verde de la cebolleta."
+  ],
+  "tiempo_min": 20,
+  "ancla": "Pollo",
+  "encaje_reglas": "Apto SIBO.",
+  "sin_gluten": "Adaptable (salsa de soja sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 130,
+  "entra": "Sí",
+  "plato": "Bacalao en papillote con calabacín, zanahoria y boniato",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Bacalao fresco — 150 g",
+   "Calabacín — 75 g",
+   "Zanahoria — 60 g",
+   "Boniato — 75 g",
+   "Limón — ¼",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Asa el boniato en dados a 200 °C 20 min.",
+   "Pon el bacalao sobre el calabacín y la zanahoria en tiras en papel de horno, con limón y aceite, y ciérralo.",
+   "Hornea 12 min y sirve con el boniato."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO; boniato dentro del límite (75 g).",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 131,
+  "entra": "Sí",
+  "plato": "Polenta con boloñesa de ternera",
+  "momento": "Comida",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Espaguetis a la boloñesa» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Polenta (sémola de maíz) — 60 g",
+   "Carne picada de ternera — 110 g",
+   "Zanahoria — 40 g",
+   "Tomate triturado — 100 g",
+   "Parmesano rallado — 10 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Haz una boloñesa con la zanahoria picada, la carne y el tomate; 20 min.",
+   "Cuece la polenta en agua con sal, removiendo, 5–8 min.",
+   "Sirve la polenta con la boloñesa y el parmesano."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO y sin gluten. Sin cebolla ni ajo en el sofrito.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 132,
+  "entra": "Sí",
+  "plato": "Espaguetis al pesto de avellanas con pavo",
+  "momento": "Cena",
+  "familia": "cereal",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Espaguetis sin gluten o de trigo sarraceno — 70 g",
+   "Albahaca fresca — 1 puñado",
+   "Avellanas — 15 g",
+   "Parmesano — 15 g",
+   "AOVE — 15 ml",
+   "Pechuga de pavo — 120 g"
+  ],
+  "elaboracion": [
+   "Tritura la albahaca, las avellanas, el parmesano y el aceite (sin ajo).",
+   "Cuece la pasta y mézclala con el pesto.",
+   "Sirve con el pavo a la plancha."
+  ],
+  "tiempo_min": 20,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO (las avellanas están permitidas, los piñones solo 10 g). Algo graso: ocasional.",
+  "sin_gluten": "Sí (con pasta sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 133,
+  "entra": "Sí",
+  "plato": "Poke de arroz con atún y edamame",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Bowl proteico de atún en conserva con arroz blanco»",
+  "ingredientes_por_racion_crudo": [
+   "Arroz basmati — 70 g",
+   "Atún al natural — 80 g",
+   "Edamame — 50 g",
+   "Tomates cherry — 5",
+   "Brotes de soja — 40 g",
+   "Cebollino — al gusto",
+   "Salsa de soja — 1 cda",
+   "AOVE — 5 ml"
+  ],
+  "elaboracion": [
+   "Cuece el arroz y enfríalo.",
+   "Monta el cuenco con el arroz, el atún, el edamame, los tomates y los brotes.",
+   "Aliña con soja y aceite y pon el cebollino."
+  ],
+  "tiempo_min": 20,
+  "ancla": "Arroz",
+  "encaje_reglas": "Apto SIBO: la guía permite el edamame hasta 75 g, aunque el resto de legumbres no. El edamame cuenta como legumbre para el resto de perfiles.",
+  "sin_gluten": "Adaptable (salsa de soja sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 134,
+  "entra": "Sí",
+  "plato": "Estofado de pescado blanco con patata y judías verdes",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Variante de «Caldeirada de pescado» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Rape o merluza — 160 g",
+   "Patata — 180 g",
+   "Zanahoria — 60 g",
+   "Judía verde — 75 g",
+   "Tomate rallado — 50 g",
+   "Pimentón dulce — ½ cdta",
+   "Caldo casero — 300 ml",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Sofríe el tomate con el pimentón.",
+   "Añade la patata chascada, la zanahoria, la judía y el caldo; 18 min.",
+   "Echa el pescado en trozos los últimos 5 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 135,
+  "entra": "Sí",
+  "plato": "Hamburguesa de conejo con boniato y kale",
+  "momento": "Comida",
+  "familia": "carne",
+  "papel": "Plato único",
+  "frecuencia": "Ocasional",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Conejo picado (o pavo picado) — 130 g",
+   "Boniato — 75 g",
+   "Kale — 60 g",
+   "Huevo — ½ (para ligar)",
+   "Pan rallado sin gluten — 10 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Amasa la carne con el huevo, el pan rallado y sal y forma la hamburguesa.",
+   "Asa el boniato en gajos a 200 °C 25 min.",
+   "Haz la hamburguesa a la plancha y saltea la kale 3 min."
+  ],
+  "tiempo_min": 35,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO. El conejo picado hay que pedirlo en la carnicería: con pavo sale igual.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 136,
+  "entra": "Sí",
+  "plato": "Ensalada de espinacas con huevo duro y parmesano",
+  "momento": "Cena",
+  "familia": "huevo",
+  "papel": "Plato único",
+  "frecuencia": "Semanal",
+  "relacion": "Nuevo",
+  "ingredientes_por_racion_crudo": [
+   "Espinacas baby — 75 g",
+   "Huevos — 2",
+   "Parmesano en lascas — 15 g",
+   "Nueces — 10 g",
+   "Pan de espelta de masa madre o sin gluten — 40 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Cuece los huevos 10 min y córtalos en cuartos.",
+   "Monta las espinacas con el huevo, el parmesano y las nueces.",
+   "Aliña y acompaña con el pan."
+  ],
+  "tiempo_min": 15,
+  "ancla": "—",
+  "encaje_reglas": "Cena fría muy rápida. Apto SIBO.",
+  "sin_gluten": "Sí (con pan sin gluten)",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ },
+ {
+  "fila_hoja": 137,
+  "entra": "Sí",
+  "plato": "Sardinas al horno con ensalada de arroz",
+  "momento": "Comida",
+  "familia": "pescado",
+  "papel": "Plato único",
+  "frecuencia": "Semanal (verano)",
+  "relacion": "Variante de «Sardinas asadas con cachelos» (de esta hoja)",
+  "ingredientes_por_racion_crudo": [
+   "Sardinas — 200 g (5–6)",
+   "Arroz — 60 g",
+   "Aceitunas — 15 g",
+   "Alcaparras — 1 cdta",
+   "Rabanitos — 3",
+   "Brotes verdes — 30 g",
+   "AOVE — 10 ml (1 cda)"
+  ],
+  "elaboracion": [
+   "Hornea las sardinas a 200 °C 10–12 min.",
+   "Cuece el arroz, enfríalo y mézclalo con las aceitunas, las alcaparras, los rabanitos en láminas y los brotes.",
+   "Aliña y sirve con las sardinas."
+  ],
+  "tiempo_min": 30,
+  "ancla": "—",
+  "encaje_reglas": "Apto SIBO.",
+  "sin_gluten": "Sí",
+  "fuente": [
+   "Guía AEG baja en FODMAP"
+  ]
+ }
+]

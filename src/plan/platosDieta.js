@@ -10,6 +10,7 @@
 import { PLATOS_DIETA } from '../data/PLATOS_DIETA.js';
 import { validateDish } from '../engine2/dishes/schema.js';
 import { dietaDe } from '../engine2/nutrientes/dietas.js';
+import { GRUPO_DE_PLATO_EXISTENTE } from '../data/GRUPOS_VARIANTES.js';
 
 const SIRVE_A = Object.freeze({
   vegetariana: new Set(['vegetariana', 'vegana']),
@@ -20,7 +21,8 @@ let fichas = null;
 function todasLasFichas() {
   if (!fichas) {
     fichas = PLATOS_DIETA.map((p) => {
-      const ficha = Object.freeze({ id: p.identity.id, nombre: p.identity.title, ...p.engine2, momento: Object.freeze([...p.engine2.momento]), dieta: p.dieta });
+      const grupo = GRUPO_DE_PLATO_EXISTENTE[p.identity.id];
+      const ficha = Object.freeze({ id: p.identity.id, nombre: p.identity.title, ...p.engine2, momento: Object.freeze([...p.engine2.momento]), dieta: p.dieta, ...(grupo ? { grupo } : {}) });
       validateDish(ficha);
       return { ficha, reserva: !!p.reserva };
     });

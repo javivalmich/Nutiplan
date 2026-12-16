@@ -87,6 +87,9 @@ const LIMPIEZA = [
   [/\by\s*(·|,|$)/gi, '$1'],
   [/^\s*[·,]\s*/g, ''],
   [/\s*[·,]\s*$/g, ''],
+  // Otra vez tras quitar la «y» suelta («el azafrán y, al hervir» → «el azafrán, al hervir»):
+  // sin esto quedaba «azafrán , al hervir» y adaptar dos veces no daba lo mismo.
+  [/\s+([,.)])/g, '$1'],
 ];
 
 // Conserva la mayúscula inicial de lo sustituido («Pasta integral» → «Pasta sin gluten»).
@@ -183,7 +186,7 @@ function textoCoherente(texto, sustituido, conAromatizado) {
   return t;
 }
 
-const RESTANTE = /lenteja|garbanzo|alubia|jud[ií]as? (blanca|pinta|roja|negra)|fabes|frijol|habichuela|guisante|hummus|falafel|\bhab(as?|itas?)\b|edamame|cusc[uú]s|bulgur|seit[aá]n|centeno|cebada|coliflor|champi[ñn]ones(?! en conserva)|champi[ñn][oó]n\b|\bsetas?\b|shiitake|esp[aá]rrago|alcachofa|aguacate|guacamole|anacardo|pistacho|manzana|\bperas?\b|mango|sand[ií]a|melocot[oó]n|ciruela|cereza|\bajo\b|ajillo|\bcebolla\b|sopa de cebolla|crema de puerro|inulina|agave/i;
+const RESTANTE = /lenteja|garbanzo|alubia|jud[ií]as? (blanca|pinta|roja|negra)|fabes|frijol|habichuela|guisante|hummus|falafel|\bhab(as?|itas?)\b|edamame|cusc[uú]s|bulgur|seit[aá]n|centeno|cebada|coliflor|champi[ñn]ones(?! en conserva)|champi[ñn][oó]n\b|\bsetas?\b|shiitake|esp[aá]rrago|alcachofa|aguacate|guacamole|anacardo|pistacho|manzana|\bperas?\b|mango|sand[ií]a|melocot[oó]n|ciruela|cereza|\bajo\b|ajillo|\bcebolla\b|sopa de cebolla|crema de puerro|inulina|agave|\bpasas\b|\buvas? pasas?\b|vino dulce|moscatel|oporto|pedro xim[eé]nez|\bapio\b/i;
 
 /** Lo alto en FODMAP que queda tras adaptar (null si nada). */
 export function fodmapRestante(texto) {

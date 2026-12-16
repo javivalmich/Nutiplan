@@ -16,7 +16,7 @@ const R = (s) => new RegExp(s, 'i');
 
 export const ALERGENOS = Object.freeze({
   gluten: {
-    si: R('\\bpan\\b|pan de|pan integral|pan rallado|baguette|brioche|pita|tortilla (integral|de trigo)|wrap|pasta|espagueti|macarr|tallar|lasa[ñn]a|fideo|fideu|harina|cusc[uú]s|bulgur|seit[aá]n|cebada|centeno|espelta|trigo|avena|muesli|granola|cereal|galleta|bizcocho|\\bmasas?\\b|empanad|hojaldre|croqueta|rebozad|empanizad|gyoza|ramen|udon|cerveza|salsa de soja|soja baja|teriyaki|ponzu|tostada|picatoste|gnocchi|[ñn]oqui|bechamel|tempura|panko'),
+    si: R('\\bpan\\b|pan de|pan integral|pan rallado|baguette|brioche|pita|tortilla (integral|de trigo)|wrap|pasta|espagueti|macarr|tallar|lasa[ñn]a|fideo|fideu|harina|cusc[uú]s|bulgur|seit[aá]n|cebada|centeno|espelta|trigo|avena|muesli|granola|cereal|galleta|bizcocho|\\bmasas?\\b|empanad|hojaldre|croqueta|rebozad|empanizad|gyoza|ramen|udon|cerveza|salsa de soja|soja baja|teriyaki|ponzu|tostada|picatoste|gnocchi|[ñn]oqui|bechamel|tempura|panko|canel[oó]n|canelones|placas de (canel|lasa)'),
     no: R('(\\S+ )?(de |integral )?sin gluten|(cancha|ma[ií]z|almendras?|semillas?|s[eé]samo|pipas?|cacahuetes?|frutos secos) tostad[ao]s?|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas)|fideos de arroz|harina de (ma[ií]z|arroz|garbanzo)|tortillas? de ma[ií]z|pan de ma[ií]z|tamari'),
   },
   lactosa: {
@@ -32,11 +32,11 @@ export const ALERGENOS = Object.freeze({
     no: R('nuez moscada'),
   },
   mariscos: {
-    si: R('gamba|langostino|cigala|bogavante|langosta|cangrejo|n[eé]cora|calamar|chipir[oó]n|sepia|pulpo|mejill[oó]n|almeja|berberecho|navaja|vieira|\\bostras?\\b|marisco|fideu[aá]|surimi|paella de marisco'),
+    si: R('gamba|langostino|cigala|bogavante|langosta|cangrejo|n[eé]cora|calamar|chipir[oó]n|sepia|pulpo|mejill[oó]n|almeja|berberecho|navaja|vieira|\\bostras?\\b|marisco|fideu[aá]|surimi|paella de marisco|tinta de (calamar|sepia|choco|chipir[oó]n)|\\ben su tinta\\b'),
     no: null,
   },
   pescado: {
-    si: R('pescado|salm[oó]n|merluza|bacalao|dorada|lubina|corvina|sardina|at[uú]n|bonito|caballa|boquer[oó]n|anchoa|rape|lenguado|trucha|rodaballo|pez espada|emperador|marmitako|fumet|dashi|katsuobushi|salsa de pescado|surimi|panga|abadejo|salmonete|jurel'),
+    si: R('pescado|salm[oó]n|merluza|bacalao|dorada|lubina|corvina|sardina|at[uú]n|bonito|caballa|boquer[oó]n|anchoa|rape|lenguado|trucha|rodaballo|pez espada|emperador|marmitako|fumet|dashi|katsuobushi|salsa de pescado|surimi|panga|abadejo|salmonete|jurel|palometa|casta[ñn]ola|besugo|\\brayas?\\b|chicharro'),
     no: null,
   },
   soja: {

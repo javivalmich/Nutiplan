@@ -35,11 +35,11 @@ export const ANIMAL = Object.freeze({
     no: R('carne de pimiento|(hamburguesas?|alb[oó]ndigas?) (vegetal(es)?|veganas?|de (lentejas|garbanzos?|alubias|tofu|soja|seit[aá]n|tempeh|quinoa|setas|verduras|avena))|carne (vegetal|de soja)|chorizo vegetal|bacon vegetal|manteca de (cacahuete|cacao|karit[eé])|lomo de (salm[oó]n|at[uú]n|bacalao)'),
   },
   pescado: {
-    si: R('pescado|salm[oó]n|merluza|bacalao|(?<![a-záéíóúñ] )\\bdorada\\b|filetes? de dorada|lubina|corvina|sardina|at[uú]n|bonito|caballa|boquer[oó]n|anchoa|rape|lenguado|trucha|rodaballo|pez espada|emperador|marmitako|fumet|dashi|katsuobushi|surimi|panga|abadejo|salmonete|jurel|ceviche|leche de tigre|huevas|caviar|colatura'),
+    si: R('pescado|salm[oó]n|merluza|bacalao|(?<![a-záéíóúñ] )\\bdorada\\b|filetes? de dorada|lubina|corvina|sardina|at[uú]n|bonito|caballa|boquer[oó]n|anchoa|rape|lenguado|trucha|rodaballo|pez espada|emperador|marmitako|fumet|dashi|katsuobushi|surimi|panga|abadejo|salmonete|jurel|ceviche|leche de tigre|huevas|caviar|colatura|palometa|casta[ñn]ola|besugo|\\brayas?\\b|chicharro'),
     no: R('caldo de kombu|dashi de kombu'),
   },
   marisco: {
-    si: R('gamba|langostino|cigala|bogavante|langosta|cangrejo|n[eé]cora|calamar|chipir[oó]n|sepia|pulpo|mejill[oó]n|almeja|berberecho|navaja|vieira|\\bostras?\\b|marisco|fideu[aá]|surimi'),
+    si: R('gamba|langostino|cigala|bogavante|langosta|cangrejo|n[eé]cora|calamar|chipir[oó]n|sepia|pulpo|mejill[oó]n|almeja|berberecho|navaja|vieira|\\bostras?\\b|marisco|fideu[aá]|surimi|tinta de (calamar|sepia|choco|chipir[oó]n)|\\ben su tinta\\b'),
     no: null,
   },
   huevo: {

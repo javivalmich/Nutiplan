@@ -8,10 +8,11 @@
 
 import { FREEFORM_COMBOS } from '../../data/FREEFORM_COMBOS.js';
 import { PLATOS_DIETA } from '../../data/PLATOS_DIETA.js';
+import { RECETARIOS_COMBOS } from '../../data/RECETARIOS_COMBOS.js';
 import { leerComida } from '../medidor/leerComida.js';
 import { escribirCompuesto, gramosDePartida, clavesDe, pasoAprovechar, pasoCocinarDeMas, huecoDeBase, PROTEINAS } from './compuestos.js';
 
-const libres = new Map([...FREEFORM_COMBOS, ...PLATOS_DIETA].filter((f) => f && f.identity).map((f) => [f.identity.id, f]));
+const libres = new Map([...FREEFORM_COMBOS, ...PLATOS_DIETA, ...RECETARIOS_COMBOS].filter((f) => f && f.identity).map((f) => [f.identity.id, f]));
 
 /** Tupla de un plato compuesto, o null si es un plato libre. */
 export function tuplaDe(dishId) {

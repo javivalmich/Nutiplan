@@ -117,34 +117,98 @@ describe('D-122: el texto de los dos días y el medidor', () => {
   });
 });
 
-describe('D-122: en semanas reales', { timeout: 300000 }, () => {
+// Semanas reales con el catálogo actual y con el de antes de los platos de los recetarios (2026-12-16). La regla
+// general (dos cremas del mismo vegetal: a 2 o 3 días, de plantilla y escritas como pareja) se comprueba con los
+// dos. Con el catálogo actual, en estas 120 semanas ninguna crema se repite: que haya parejas y el caso de
+// cambiar una comida de la pareja se miran con el de antes, y aparte se fuerza una pareja con el actual.
+const SIN_RECETARIOS = catalogoApp().filter((d) => !d.id.startsWith('rec_'));
+const cremas = (plan) => plan.days.flatMap((d, i) => d.meals.filter((m) => m && (m.time === 'Comida' || m.time === 'Cena') && !m.sugerencia && m._dishId && vegetalDeCrema((porId.get(m._dishId) || {}).nombre)).map((m) => ({ i, m, v: vegetalDeCrema(porId.get(m._dishId).nombre) })));
+/** Comprueba la regla en cada pareja de cremas del mismo vegetal y devuelve cuántas hay. */
+function comprobarParejas(planes) {
+  let parejas = 0;
+  for (const plan of planes) {
+    const cs = cremas(plan);
+    for (let a = 0; a < cs.length; a++) for (let b = a + 1; b < cs.length; b++) {
+      if (cs[a].v !== cs[b].v) continue;
+      if ((plan.decisionLog || []).some((e) => e.causa === 'crema_repetida_sin_aplicar')) continue;
+      parejas++;
+      expect([2, 3]).toContain(cs[b].i - cs[a].i);
+      expect(cs[a].m._dishId.startsWith('[') && cs[b].m._dishId.startsWith('[')).toBe(true);
+      expect(cs[a].m.recipe.some((x) => /^Haz el doble de crema y guarda la mitad en un táper para el /.test(x))).toBe(true);
+      expect(cs[b].m.recipe.some((x) => /^Calienta la crema de .* que hiciste el /.test(x))).toBe(true);
+    }
+  }
+  return parejas;
+}
+function semanasReales(catalogo) {
   const semanas = [];
   for (const id of ['omni-1434', 'omni-2174', 'celiaco-2400']) {
     const p = PERFILES.find((x) => x.id === id);
     let ant = null;
     for (let w = 60; w < 100; w++) {
-      const plan = generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w) });
+      const plan = generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w), catalogo });
       semanas.push({ id, w, p, plan });
       ant = plan;
     }
   }
-  const cremas = (plan) => plan.days.flatMap((d, i) => d.meals.filter((m) => m && (m.time === 'Comida' || m.time === 'Cena') && !m.sugerencia && m._dishId && vegetalDeCrema((porId.get(m._dishId) || {}).nombre)).map((m) => ({ i, m, v: vegetalDeCrema(porId.get(m._dishId).nombre) })));
+  return semanas;
+}
 
+describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () => {
   it('dos cremas del mismo vegetal solo a 2 o 3 días, entre plantillas, y escritas como pareja', () => {
-    let parejas = 0;
-    for (const { plan } of semanas) {
-      const cs = cremas(plan);
-      for (let a = 0; a < cs.length; a++) for (let b = a + 1; b < cs.length; b++) {
-        if (cs[a].v !== cs[b].v) continue;
-        if ((plan.decisionLog || []).some((e) => e.causa === 'crema_repetida_sin_aplicar')) continue;
-        parejas++;
-        expect([2, 3]).toContain(cs[b].i - cs[a].i);
-        expect(cs[a].m._dishId.startsWith('[') && cs[b].m._dishId.startsWith('[')).toBe(true);
-        expect(cs[a].m.recipe.some((x) => /^Haz el doble de crema y guarda la mitad en un táper para el /.test(x))).toBe(true);
-        expect(cs[b].m.recipe.some((x) => /^Calienta la crema de .* que hiciste el /.test(x))).toBe(true);
+    comprobarParejas(semanasReales(catalogoApp()).map((x) => x.plan));
+  });
+
+  it('pareja forzada: con solo cremas para cenar, la pareja se forma y se escribe como tal', () => {
+    // Todos los platos de cena que no son crema, como si se hubieran comido la semana anterior (filtro de recientes).
+    const cat = catalogoApp();
+    const recientes = cat.filter((d) => !vegetalDeCrema(d.nombre) && d.momento.includes('cena')).map((d) => d.nombre);
+    const p = PERFILES.find((x) => x.id === 'omni-2174');
+    const planes = [60, 61, 62, 63].map((w) => generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'crema-forzada', saveMealMemory: () => {}, platosRecientes: recientes, catalogo: cat }));
+    // Cada semana lleva su pareja: el mismo vegetal, a 2 o 3 días, de plantilla y escrita como pareja. (Con tan
+    // pocas cenas, alguna otra crema se repite fuera de la ventana con su causa, crema_repetida_sin_aplicar.)
+    for (const plan of planes) {
+      const conCrema = plan.days.flatMap((d, i) => d.meals.filter((m) => m && m._crema).map((m) => ({ i, m })));
+      const cocinar = conCrema.filter((x) => x.m._crema.rol === 'cocinar');
+      const aprovechar = conCrema.filter((x) => x.m._crema.rol === 'aprovechar');
+      expect(cocinar.length).toBeGreaterThan(0);
+      expect(aprovechar.length).toBe(cocinar.length);
+      const veg = (x) => vegetalDeCrema(porId.get(x.m._dishId).nombre);
+      for (const c of cocinar) {
+        const a2 = aprovechar.find((x) => veg(x) === veg(c) && x.i > c.i);
+        expect(a2).toBeTruthy();
+        expect([2, 3]).toContain(a2.i - c.i);
+        expect(c.m._dishId.startsWith('[') && a2.m._dishId.startsWith('[')).toBe(true);
+        expect(c.m.recipe.some((x) => /^Haz el doble de crema y guarda la mitad en un táper para el /.test(x))).toBe(true);
+        expect(a2.m.recipe.some((x) => /^Calienta la crema de .* que hiciste el /.test(x))).toBe(true);
       }
     }
-    expect(parejas).toBeGreaterThan(0);
+    // Cambiar la comida que cocina la pareja deja la otra como una crema normal, también con el catálogo actual. Se
+    // prueba en la primera semana en que la alternativa encuentra plato: como todas las cenas que no son crema
+    // cuentan como recientes, en alguna semana (la 60) no hay ninguna y la comida no cambia.
+    let n = null;
+    let m = null;
+    for (const [k, plan] of planes.entries()) {
+      const i = plan.days.findIndex((d) => d.meals.some((x) => x && x._crema && x._crema.rol === 'cocinar'));
+      m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
+      n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: 60 + k, userId: 'crema-forzada', saveMealMemory: () => {}, catalogo: cat });
+      if (n && !n.alternativaSinCambio) break;
+    }
+    expect(n && !n.alternativaSinCambio).toBe(true);
+    const vegCocinar = vegetalDeCrema(porId.get(m._dishId).nombre);
+    const resto = n.days.flatMap((d) => d.meals.filter(Boolean));
+    expect(resto.some((x) => x._crema && vegetalDeCrema((porId.get(x._dishId) || {}).nombre) === vegCocinar)).toBe(false);
+    expect(resto.some((x) => (x.recipe || []).some((r) => new RegExp(`crema de ${vegCocinar} que hiciste el `).test(r)))).toBe(false);
+    // Es el catálogo actual: también salen platos de los recetarios esas semanas.
+    expect(planes.some((plan) => plan.days.some((d) => d.meals.some((m) => m && String(m._dishId || '').startsWith('rec_'))))).toBe(true);
+  });
+});
+
+describe('D-122: en semanas reales, catálogo sin recetarios', { timeout: 300000 }, () => {
+  const semanas = semanasReales(SIN_RECETARIOS);
+
+  it('dos cremas del mismo vegetal solo a 2 o 3 días, entre plantillas, y escritas como pareja (y hay parejas)', () => {
+    expect(comprobarParejas(semanas.map((x) => x.plan))).toBeGreaterThan(0);
   });
 
   it('cambiar una comida de la pareja deja la otra como una crema normal', () => {
@@ -153,7 +217,7 @@ describe('D-122: en semanas reales', { timeout: 300000 }, () => {
     const { plan, p, w, id } = caso;
     const i = plan.days.findIndex((d) => d.meals.some((m) => m && m._crema && m._crema.rol === 'cocinar'));
     const m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
-    const n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {} });
+    const n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: `banco-${id}`, saveMealMemory: () => {}, catalogo: SIN_RECETARIOS });
     const resto = n.days.flatMap((d) => d.meals.filter(Boolean));
     expect(resto.some((x) => x._crema)).toBe(false);
     expect(resto.some((x) => (x.recipe || []).some((r) => /que hiciste el /.test(r)))).toBe(false);

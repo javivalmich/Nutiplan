@@ -5080,3 +5080,81 @@ Banco sin diferencias con la línea base.
 
 Estado resultante
 Implementado en `src/plan` y en la app.
+
+## D-124 — [2026-12-16] Platos de los recetarios, lote 1: 59 platos, grupos de variantes y filtros
+
+Decide: Javi. Rama `datos/platos-recetarios` desde `main` `ee3e213`. Sin merge hasta su OK.
+
+Contexto
+La hoja de los recetarios (`scripts/recetarios/platos-nuevos.json`, 136 platos) se mete en el catálogo de engine2 en dos lotes. El lote 1 son los platos únicos cuyas líneas reconoce la tabla de composición, con los alias aprobados: cinta de lomo → lomo de cerdo; macarrones y espaguetis → pasta; judía verde. El magro y la costilla de cerdo no se asimilan al lomo y van al lote 2. Revisión y tabla: `scripts/recetarios/revision-lote1.md`.
+
+Decisión
+1. **Filtros, antes de los platos (solo se añaden detecciones).** Palometa o castañola, besugo, raya y chicharro son pescado, también sueltos; «castaña» no. La tinta de calamar o sepia y «en su tinta» son marisco. Las placas de canelón y los canelones llevan gluten. Pasas, vino dulce (moscatel, oporto, Pedro Ximénez) y apio son altos en FODMAP. Ningún plato que ya estaba cambia de resultado en las 11 intolerancias ni en las dos dietas (`scripts/recetarios/filtroPorPerfil.mjs`).
+2. **Especies.** Lubina, trucha, caballa, jurel, palometa, pulpo, sepia, almejas y langostinos entran en `ESPECIES_PESCADO_MARISCO`, en `PROTEINA_INTOLERANCIA` y en los conjuntos de memoria. La lubina es especie propia y su composición sigue saliendo de la entrada «corvina». El pez espada queda fuera.
+3. **Grupos de variantes.** Una variante es el mismo plato hecho de otra forma. El grupo se calcula sobre los 136 platos siguiendo «Variante de» hasta la raíz y se guarda como id estable (`grupo_<raíz>`) en `src/data/GRUPOS_VARIANTES.js` (38 grupos). Los 27 platos que ya estaban y son raíz lo reciben al cargarse, sin tocar `dishes.json`. Es un filtro semanal en los huecos de comida y cena, el capricho, el segundo de la comida doble y la alternativa. Si deja un hueco sin candidatos, se admite una variante antes que repetir el plato exacto (`grupo_variante_admitida`). Entre semanas las variantes rotan.
+4. **Platos.** `src/data/RECETARIOS_COMBOS.js` (59), generado por `scripts/recetarios/generar.mjs`, con la forma de `FREEFORM_COMBOS` v3.2 más el bloque `engine2`, como `PLATOS_DIETA`. Entran en `catalogoApp`, en el resolvedor de composición y en los textos.
+   - Compra de una ración, con una sola cantidad, en el mismo estado (crudo, seco o cocido) que la entrada de la tabla. La otra forma de comprarlo y lo opcional pasan a la receta.
+   - «Pan sin gluten» solo en platos marcados «Sí» en los que todos los ingredientes lo cumplen. Fuera las frases «sin ajo». «Merluza, rodajas» (sin «o lomo», que el filtro leía como cerdo).
+   - Verdura añadida (Javi, 2026-12-17) a cuatro platos que no llevaban y, como solo van a la comida, el paso 4 descartaba siempre. La nutrición está recalculada con la tabla.
+     - «Pollo asado al limón con patatas y verduras»: pimiento rojo 60 g y calabacín 80 g en la bandeja.
+     - «Asado de ternera con patatas»: zanahoria 60 g y pimiento rojo 60 g con las patatas.
+     - «Merluza a la gallega con cachelos y judías verdes»: judías verdes 100 g cocidas con los cachelos.
+     - «Caldeirada de pescado»: pimiento verde 50 g sofrito en el aceite. La ajada va en frase aparte, como en la merluza, para que la adaptación a SIBO cambie el ajo y deje el pimiento.
+     - El pimiento verde se calcula con la entrada del pimiento rojo, la única que hay en la tabla, como el resto de la app.
+     - Los ids siguen siendo los del nombre de la hoja.
+     - Los huevos a la flamenca, sin tocar.
+   - Ficha: rol rotativo. energiaCocina por el tiempo (≤30 min bajo, ≤75 medio, más alto). leftoverQuality y shelfLifeDays, los más bajos de los platos con el mismo plateType y la misma proteína. batchable, solo si la hoja dice que deja comida para otro día y hay un precedente así batchable. Sin precedente: baja, 1 día y no batchable, marcados como provisionales en la ficha.
+   - claveP: la proteína que más aporta según la tabla. Si otra se queda a menos del 10 %, manda el ingrediente que define el plato, el que el nombre dice primero (Javi, 2026-12-17). Solo pasa en el potaje de garbanzos con espinacas y bacalao (bacalao 14,6 g, garbanzos 14,4 g): claveP garbanzos, legumbre. Sigue fuera para quien no toma pescado y para vegetarianos, porque el filtro lee el bacalao del texto, y no va a la cena. La tortilla de atún (11 %) y el revuelto de gambas (18 %) quedan por encima del 10 % y salen huevo.
+   - tempFeel explícito.
+   - satietyScore, digestiveLoad y energyDensity son provisionales: engine2 no los lee para decidir.
+5. **No entran ahora.** Los 15 ocasionales del lote 1: el capricho no se activa, y quedan pendientes, no como rotativos. También quedan fuera cinco platos que piden un ingrediente en un estado que la tabla no tiene:
+   - redondo frío y ropa vieja: ternera ya guisada;
+   - tortilla de grelos: grelos cocidos;
+   - tomates rellenos de carne: arroz blanco cocido;
+   - tomates rellenos de sardinas: sardinas en lata.
+
+   Pasan al lote 2.
+6. **Sin cambios:** D-111 (huevos), el tope de ternera (2 por semana por proteína) y el motor viejo.
+
+Código: `src/engine2/nutrientes/{alergenos,dietas,fodmap}.js`, `src/plan/engine2App.js`, `src/engine2/dishes/bases.js`, `src/engine2/walk/{runWalk,legumbre,alternativa}.js`, `src/plan/{catalogo,platosDieta}.js`, `src/engine2/dishes/compositionResolver.js`, `src/plan/textos/componer.js`, `src/data/{GRUPOS_VARIANTES,RECETARIOS_COMBOS}.js`. `checkDuplicates` (`FREEFORM_COMBOS.js`) ya no cuenta como duplicado dos variantes del mismo grupo.
+
+De paso, un arreglo en la adaptación a SIBO (`fodmap.js`, limpieza final): con «el azafrán y, al hervir» quedaba «azafrán , al hervir», y adaptar dos veces no daba lo mismo.
+
+Tests: `filtrosRecetarios.test.js`, `especiesRecetarios.test.js`, `runWalk.grupoVariantes.test.js`, `gruposVariantes.test.js`, `recetariosCombos.test.js`. Las reglas generales se prueban con el catálogo actual; el de antes se conserva solo para semanas concretas:
+- `cremaVentana.test.js`: la regla de D-122 en semanas reales, con los dos catálogos. Con el actual, en esas 120 semanas ninguna crema se repite, así que se añade un caso que fuerza la pareja (todas las cenas que no son crema, como recientes) y comprueba la pareja y el cambio de una de sus comidas.
+- `textosEngine2.test.js`: los tres tests del plan, con los dos catálogos.
+- `racionesDoble.test.js`: el caso con nombre de omni-1434 cambia de semana con el catálogo (118 en `main`, 103 ahora). El test pide que haya algún domingo y la regla general no cambia.
+- `guarnicionSemana.test.js`: la muestra de sin-pescado pasa de 12 a 15 semanas, para que el tope de 3 legumbres actúe (en la 74).
+- `gruposVariantes.test.js`: los grupos de los platos que ya estaban, sin los `rec_`.
+
+Efecto (banco, línea base regenerada; medición de 100 semanas por perfil en `scripts/recetarios/medicion-100.md`)
+- Los menús cambian en todos los perfiles que pueden comer algún plato nuevo.
+- Platos nuevos que puede recibir cada perfil: estándar 59, sin gluten 40, SIBO 47, sin pescado 36, vegetariano 9 y vegano 4.
+- Ninguna repetición dentro de la semana ni de la anterior. Ninguna pareja de variantes en la misma semana. Ternera: 2 por semana como máximo, con 1 guiso como máximo.
+- Pescado, semanas con 4: estándar 0 %; sin gluten 8 % → 5 %; SIBO 8 % → 10 %. Nunca 5.
+  - En todas, el cuarto es la cena del domingo y actúa la vuelta atrás que ya existía (`tope_pescado_semana_cede_d099`).
+  - El cuarto nunca es un plato nuevo; los nuevos solo están entre los tres primeros (en 4 de 5 semanas de sin gluten y 4 de 10 de SIBO).
+  - **Aceptado (Javi, 2026-12-17):** la cuarta ración de pescado, ocasional, en la cena del domingo. D-099.3 sigue por delante del tope (decisión del 2026-11-16); no se implementa la propuesta de mantener el tope y relajar la separación por proteína.
+- Solo el poke no sale nunca en ningún perfil. Los cuatro platos con verdura añadida ya salen.
+- Huevo secundario que sube de 1 a 2 (en 100 semanas): estándar 29 → 34, sin gluten 0 → 15, SIBO 0 → 1. Antes era la sopa castellana; ahora también las ensaladas de patata con atún, de arroz con atún y de garbanzos aliñados.
+- Usuarios actuales: la semana en curso está guardada y no se recalcula al abrir la app; el catálogo nuevo entra en la semana siguiente o cuando el usuario cambia una comida, regenera, hace el check-in o cambia el perfil.
+
+Pendiente (PR aparte; este PR, el del lote 1, se fusiona tal cual cuando Javi pase `pdb.characterization`)
+- Los 77 platos que no han entrado, con su motivo y la propuesta para cada grupo: `scripts/recetarios/fuera-lote1.md`. Incluye la frecuencia ocasional con filtros y semilla, sin implementar, y qué hacer con los primeros.
+- **Adaptación a SIBO que borra más que el ajo** (ya estaba antes de este lote; `fodmap.js`, las reglas de «dora / sofríe / saltea el ajo…» y «añade el ajo…»). Cambian la frase entera hasta el punto por «Calienta aceite aromatizado con ajo» o «añade 1 cda de aceite aromatizado con ajo», y se pierde lo demás.
+  - Pasa en 13 platos, 11 de ellos disponibles para SIBO.
+  - El pimentón, que la guía AEG permite, se pierde en 3: merluza a la gallega, caldeirada y alubias blancas estofadas (esta, fuera para SIBO por la legumbre).
+  - En 4 guisos de plantilla se pierden también el perejil, la guindilla, la cebolla, el agua y el tiempo de cocción: ternera (2), conejo y crema de zanahoria con bacalao.
+  - Otros: las gambas del pad thai y del revuelto de gambas, el tomate y la albahaca de los gnocchi, el pimiento de la paella y el jengibre del wok.
+- Lote 2, con `bedca.json` en solo lectura: tabla de entradas propuestas por ingrediente y redacción de los diez «Ensalada — 150 g».
+- Los 16 primeros y guarniciones, el pez espada, los 29 ocasionales (15 del lote 1 y 14 del lote 2) y los cinco platos del punto 5.
+- Activar el capricho. Ese hueco tendrá que respetar el tope de pescado y la separación por proteína.
+- La alternativa que cambia una comida de una pareja de cremas puede traer otra crema del mismo vegetal fuera de la ventana (ya estaba pendiente en D-122).
+- `pdb.characterization` pasa con valores ficticios de localhost en la línea de comandos (37/37, igual que en `main`); falta pasarlo en un entorno con `.env.local` o en CI (el repo no tiene CI).
+- Falsos positivos de los filtros:
+  - champiñones → frutos secos; repollo → carne; «lomo» en los pescados → cerdo; «cocido» → cerdo y legumbres. Ya estaban.
+  - Con los platos nuevos: «Albóndigas de pescado» sale como carne.
+- Lo opcional que pasa a la receta sigue contando para los filtros: el jamón de los huevos escalfados y de los revueltos con espárragos deja esos platos fuera para vegetarianos.
+
+Estado resultante
+Implementado en la rama, sin merge.

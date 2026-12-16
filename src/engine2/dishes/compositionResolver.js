@@ -58,6 +58,7 @@
 
 import { FREEFORM_COMBOS } from '../../data/FREEFORM_COMBOS.js';
 import { PLATOS_DIETA } from '../../data/PLATOS_DIETA.js';
+import { RECETARIOS_COMBOS } from '../../data/RECETARIOS_COMBOS.js';
 import { LUNCH_COMBOS_RAW, DINNER_COMBOS_RAW, TRAINING_DINNERS_RAW } from './legacyCombos.data.js';
 import { groupCombosByIdentity } from './identity.js';
 
@@ -102,7 +103,8 @@ export class UnresolvableOriginError extends Error {}
 // D-107: los platos vegetarianos y veganos (PLATOS_DIETA.js) tienen la misma
 // forma que los freeform y se resuelven igual. Sus ids empiezan por «dieta_»
 // y no chocan con los de FREEFORM_COMBOS.
-const freeformById = new Map([...FREEFORM_COMBOS, ...PLATOS_DIETA].map((combo) => [combo.identity.id, combo]));
+// Los platos de los recetarios (RECETARIOS_COMBOS.js, 2026-12-16), igual; sus ids empiezan por «rec_».
+const freeformById = new Map([...FREEFORM_COMBOS, ...PLATOS_DIETA, ...RECETARIOS_COMBOS].map((combo) => [combo.identity.id, combo]));
 
 // Mismo mecanismo de join que CP2 (anchors.js): agrupar por
 // comboIdentityKey y usar esa clave como indice. dish.id de un plato

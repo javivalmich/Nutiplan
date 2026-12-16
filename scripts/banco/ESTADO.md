@@ -1,4 +1,4 @@
-# Estado del proyecto (al día: 2026-11-25)
+# Estado del proyecto (al día: 2026-12-16)
 
 **Desde el 2026-11-25 este archivo vive en `main`.** La rama `motor/i0-banco-cantidades` queda solo como histórico: los hashes que citan `DECISIONS.md` y las secciones de abajo son de sus commits. Al empezar cada sesión se lee este archivo en `main` (CLAUDE.md, «Trabajo desde varios ordenadores»).
 
@@ -17,7 +17,14 @@
 - **El PR #28 fue un merge normal, no «Squash and merge»:** `d261df2` tiene dos padres (`9522e92` y `899766d`). Los 9 `.json` de `db9a2fd` (26,6 MB) están en la historia de `main`, aunque no en el árbol. **Decidido (Javi, 2026-11-25): no se reescribe la historia**, porque solo son datos sintéticos del banco. `PLAN-limpieza-historia.md` queda sin efecto.
 - Investigación del cuestionario → motor, esfuerzo de cocina, «Regenerar» y pescado: `medicion/investigacion-cuestionario.md` (con `medicion/pasosReceta.mjs`), traída a `main` desde `investigacion/cuestionario-motor` (`1c2f72b`).
 
-## Pendientes (2026-11-25)
+## Rama `datos/platos-recetarios` (2026-12-16, sin merge)
+
+Platos de los recetarios, lote 1 (D-124): 59 platos en `src/data/RECETARIOS_COMBOS.js`, grupos de variantes, filtros y especies nuevas. Revisión: `scripts/recetarios/revision-lote1.md`. Pendiente del OK de Javi para el merge. Pendientes del encargo:
+- Lote 2 (40 platos más los 5 que piden un ingrediente en un estado que la tabla no tiene), con `bedca.json` de OneDrive en solo lectura, nunca en el repo.
+- Los 16 primeros y guarniciones; el pez espada; los 29 ocasionales.
+- Activar el capricho (respetando el tope de pescado y la separación por proteína).
+- Falsos positivos de los filtros: champiñones, repollo, «lomo» en pescados, «cocido», «albóndigas de pescado».
+
 
 - **Gusto por cocinar y tiempo disponible:** hoy no influyen en comidas ni cenas de engine2. Falta etiquetar los platos como cotidianos o de fin de semana (propuesta sin pesos en `medicion/investigacion-cuestionario.md`, punto 2).
 - **`cocinarEnCantidad` y `trainingDays`:** ninguna pantalla los fija; el motor los lee, pero el usuario no puede elegirlos.

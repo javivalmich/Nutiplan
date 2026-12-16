@@ -248,7 +248,9 @@ describe('aceite de la comida doble y segundo que crece (D-116.6, modificado)', 
 // del 95 % (omni-1434, omni-2174 y sin-lactosa-2000); (b) en todos los perfiles del banco, ninguna por encima del
 // 105 %, salvo el caso con nombre: omni-1434, en un día en que el reparto del resto le bajó el objetivo (otras
 // comidas del día no bajan de sus mínimos), y entonces nunca por encima del 105 % de su objetivo sin el reparto
-// (domingos con crepes de avena en el desayuno; semana 118, entre otras). Casos conocidos de (a) antes del
+// (domingos con crepes de avena en el desayuno). La semana cambia con el catálogo: era la 118 hasta los platos de los
+// recetarios y es la 103 con la verdura añadida a cuatro de ellos (2026-12-17); el test pide que haya algún domingo.
+// Casos conocidos de (a) antes del
 // arreglo: omni-2174 semana 159 y sin-lactosa-2000 semana 97 (el proteico del segundo en su mínimo, sin crecer).
 // El objetivo sin el reparto se calcula con el reparto del día de raciones.js (REPARTO), no con una copia.
 describe('límite de la comida doble frente al objetivo de su comida', { timeout: 600000 }, () => {
@@ -298,7 +300,7 @@ describe('límite de la comida doble frente al objetivo de su comida', { timeout
       expect([f.id, f.w, f.dia, f.resto < 0]).toEqual([CASO_CON_NOMBRE, f.w, f.dia, true]);
       expect(f.kcal).toBeLessThanOrEqual(1.05 * f.sinReparto);
     }
-    expect(encima.some((f) => f.w === 118 && f.dia === 'Domingo')).toBe(true);
+    expect(encima.some((f) => f.dia === 'Domingo')).toBe(true);
   });
 });
 

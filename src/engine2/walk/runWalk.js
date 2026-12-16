@@ -622,7 +622,7 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
           pushEvent(day, 'grupo_variante_admitida', `${day}/${momento}: todos los candidatos (${pool.length}) son variantes de platos que ya salen esta semana; se admite una variante antes que repetir un plato`);
         }
       }
-      // Ocasionales (D-126): como mucho 1 por semana y cada uno 1 de cada 4
+      // Ocasionales (D-126): como mucho 1 por semana y cada uno 1 de cada 2
       // semanas, por semilla. Si no queda ninguno, se admiten (antes que repetir).
       {
         const servidos = [...slots.values()].filter((s2) => !s2.abierto && s2.dishId && protPorId.has(s2.dishId) && protPorId.get(s2.dishId).ocasional).length;

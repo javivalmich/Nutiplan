@@ -164,9 +164,10 @@ describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () =
     const cat = catalogoApp();
     const recientes = cat.filter((d) => !vegetalDeCrema(d.nombre) && d.momento.includes('cena')).map((d) => d.nombre);
     const p = PERFILES.find((x) => x.id === 'omni-2174');
-    // Con el catálogo del lote 2 (D-126), la semana 60 deja la regla sin aplicar (crema_repetida_sin_aplicar) y no
-    // forma pareja: el caso se prueba en la 61-64.
-    const planes = [61, 62, 63, 64].map((w) => generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'crema-forzada', saveMealMemory: () => {}, platosRecientes: recientes, catalogo: cat }));
+    // Con el catálogo del lote 2 (D-126, ocasionales 1 de cada 2), las semanas 60 y 62 dejan la regla sin aplicar
+    // (crema_repetida_sin_aplicar) y no forman pareja: el caso se prueba en la 63-66.
+    const SEMANAS = [63, 64, 65, 66];
+    const planes = SEMANAS.map((w) => generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'crema-forzada', saveMealMemory: () => {}, platosRecientes: recientes, catalogo: cat }));
     // Cada semana lleva su pareja: el mismo vegetal, a 2 o 3 días, de plantilla y escrita como pareja. (Con tan
     // pocas cenas, alguna otra crema se repite fuera de la ventana con su causa, crema_repetida_sin_aplicar.)
     for (const plan of planes) {
@@ -193,7 +194,7 @@ describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () =
     for (const [k, plan] of planes.entries()) {
       const i = plan.days.findIndex((d) => d.meals.some((x) => x && x._crema && x._crema.rol === 'cocinar'));
       m = plan.days[i].meals.find((x) => x && x._crema && x._crema.rol === 'cocinar');
-      n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: 60 + k, userId: 'crema-forzada', saveMealMemory: () => {}, catalogo: cat });
+      n = regenerarComida(clonar(plan), i, m.time, 'diferente', clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: SEMANAS[k], userId: 'crema-forzada', saveMealMemory: () => {}, catalogo: cat });
       if (n && !n.alternativaSinCambio) break;
     }
     expect(n && !n.alternativaSinCambio).toBe(true);

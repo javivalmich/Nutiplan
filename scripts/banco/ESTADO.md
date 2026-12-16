@@ -27,7 +27,7 @@ D-125, fusionado con squash en `e0ea1d9`.
 
 ## Rama `datos/platos-recetarios-lote2` (2026-12-17, sin merge)
 
-Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 4 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
+Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
 
 
 - **Gusto por cocinar y tiempo disponible:** hoy no influyen en comidas ni cenas de engine2. Falta etiquetar los platos como cotidianos o de fin de semana (propuesta sin pesos en `medicion/investigacion-cuestionario.md`, punto 2).

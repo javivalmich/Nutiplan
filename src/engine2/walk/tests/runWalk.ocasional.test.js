@@ -1,6 +1,6 @@
 // Platos ocasionales (D-126, decisión de Javi del 2026-12-17): como mucho 1
 // ocasional por semana entre comidas y cenas, y cada ocasional solo en 1 de
-// cada 4 semanas, por semilla (hash(usuario + semana + id) % 4 === 0). Es un
+// cada 2 semanas, por semilla (hash(usuario + semana + id) % 2 === 0). Es un
 // filtro con vuelta atrás: si deja un hueco sin candidatos, se admite un
 // ocasional antes que repetir un plato, y el log lo dice (ocasional_admitido).
 import { describe, it, expect } from 'vitest';

@@ -3,9 +3,9 @@
 // «Ocasional») sale poco, pero no nunca. Solo filtros y semilla, sin pesos:
 //   1. Como mucho OCASIONAL_MAX_SEMANA (1) ocasional por semana, entre comidas
 //      y cenas: cuando ya sale uno, los demás salen del pool.
-//   2. Cada ocasional solo puede salir 1 de cada OCASIONAL_CADA_SEMANAS (4)
+//   2. Cada ocasional solo puede salir 1 de cada OCASIONAL_CADA_SEMANAS (2)
 //      semanas. Su semana la decide la semilla: es elegible si
-//      hash(seed + id) % 4 === 0. La seed ya es hash(usuario + semana), así que
+//      hash(seed + id) % 2 === 0. La seed ya es hash(usuario + semana), así que
 //      es hash(usuario + semana + id). Rota sin memoria de semanas anteriores.
 //      Regenerar la semana no cambia qué ocasionales son de esa semana: el
 //      sufijo «:regenN» de la seed (engine2App, semillaDe) no cuenta.
@@ -16,7 +16,7 @@
 import { seedFromString } from '../skeleton/rng.js';
 
 export const OCASIONAL_MAX_SEMANA = 1;
-export const OCASIONAL_CADA_SEMANAS = 4;
+export const OCASIONAL_CADA_SEMANAS = 2; // D-126: Javi lo sube de 4 a 2 tras medir
 
 /** ¿Puede salir esta semana? Un plato que no es ocasional, siempre. */
 export function ocasionalElegible(dish, seed) {

@@ -6,6 +6,11 @@
 
 import platos from '../../scripts/phaseB2/output/dishes.json';
 import { validateDish } from '../engine2/dishes/schema.js';
+import { GRUPO_DE_PLATO_EXISTENTE } from '../data/GRUPOS_VARIANTES.js';
+
+// Grupo de variantes (2026-12-16): los platos del catálogo que son raíz de un
+// grupo lo llevan en su ficha, sin tocar dishes.json.
+const conGrupo = (d) => (GRUPO_DE_PLATO_EXISTENTE[d.id] ? { ...d, grupo: GRUPO_DE_PLATO_EXISTENTE[d.id] } : d);
 
 let cache = null;
 
@@ -17,6 +22,6 @@ export function catalogoApp() {
     if (ids.has(d.id)) throw new Error(`catalogo: id duplicado ${d.id}`);
     ids.add(d.id);
   }
-  cache = Object.freeze(platos.map((d) => Object.freeze({ ...d, momento: Object.freeze([...d.momento]) })));
+  cache = Object.freeze(platos.map((d) => Object.freeze({ ...conGrupo(d), momento: Object.freeze([...d.momento]) })));
   return cache;
 }

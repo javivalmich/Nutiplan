@@ -6,6 +6,8 @@
 //   1. Universo: platos del momento (comida/cena), no vetados por las
 //      intolerancias, que no salen ya esta semana ni salieron la anterior
 //      (por nombre visible), y distintos del plato que se quita.
+//   1b. Grupo de variantes (2026-12-16): no una variante de un plato que ya
+//      sale esta semana ni del que se quita; si no queda ninguno, se admite.
 //   1a. Con sinLegumbreCompuesta, el plato nuevo no puede ser un compuesto de
 //      legumbre, que quedaría como plato único (D-116.1). Lo pide la app al
 //      cambiar una comida con primero y segundo (decisión de Javi del
@@ -86,10 +88,17 @@ export function elegirAlternativa(input) {
 
   const posibles = catalog.filter((d) => d.rol !== 'capricho' && d.momento.includes(momento) && !vetoedIds.has(d.id)
     && !usados.has(d.nombre || d.id) && !recientes.has(d.nombre || d.id));
+  // 1b. Grupo de variantes (2026-12-16): no una variante de un plato que ya sale
+  // esta semana ni del que se quita. Si no queda ninguno, se admite.
+  const gruposUsados = new Set([...otros.map((s) => (porId.get(s.dishId) || {}).grupo), actual && actual.grupo].filter(Boolean));
+  const sinVariante = posibles.filter((d) => !(d.grupo && gruposUsados.has(d.grupo)));
+  const conGrupo = sinVariante.length ? sinVariante : posibles;
   // 1a. El plato nuevo va solo, así que no puede ser un compuesto de legumbre (D-116.1).
-  const universo = sinLegumbreCompuesta ? posibles.filter((d) => !esCompuestoLegumbre(d)) : posibles;
+  const universo = sinLegumbreCompuesta ? conGrupo.filter((d) => !esCompuestoLegumbre(d)) : conGrupo;
   if (!universo.length) throw new Error(`elegirAlternativa: sin platos posibles para ${day}/${momento}`);
   nota('alternativa_universo', `${universo.length} platos de ${momento}, sin repetir la semana ni la anterior${vetoedIds.size ? `, sin ${vetoedIds.size} vetados` : ''}`);
+  if (sinVariante.length && sinVariante.length < posibles.length) nota('alternativa_grupo_variante', `descarta ${posibles.length - sinVariante.length} variantes de platos que ya salen esta semana o del que se quita`);
+  else if (!sinVariante.length && posibles.length) nota('alternativa_grupo_variante_admitida', 'todos los platos posibles son variantes de platos de la semana; se admite una');
   if (sinLegumbreCompuesta) nota('alternativa_sin_legumbre_compuesta', `el plato nuevo va solo: fuera ${posibles.length - universo.length} compuestos de legumbre, que no se sirven como plato único (D-116.1)`);
 
   // 2. Tope y separación de proteína (como runWalk).

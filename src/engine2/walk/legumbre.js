@@ -116,12 +116,18 @@ export const claveSegundo = (day) => `${day}::comida::segundo`;
  * @returns {object|null} el plato elegido, o null si la legumbre va como plato unico
  */
 export function elegirSegundo({
-  rng, primero, day, i, slots, catalog, usedIds, usedNames, recientes, vetoedIds, sinFamilia, uso,
+  rng, primero, day, i, slots, catalog, usedIds, usedNames, usedGrupos = new Set(), recientes, vetoedIds, sinFamilia, uso,
   proteinaDe, familiaDe, alinoDe, topeProteina, topeAjillo, esSegundo, nivelIdentidad, decisionLog, registrar,
 }) {
   const nombrePrimero = primero.nombre || primero.id;
   let pool = catalog.filter((d) => d.rol === 'rotativo' && esSegundo(d) && !usedIds.has(d.id) && !usedNames.has(d.nombre || d.id)
     && !vetoedIds.has(d.id) && !recientes.has(d.nombre || d.id));
+  // Grupo de variantes (2026-12-16): como en el resto de la semana, con vuelta atras.
+  const sinVariante = pool.filter((d) => !(d.grupo && usedGrupos.has(d.grupo)));
+  if (sinVariante.length && sinVariante.length < pool.length) {
+    registrar(day, 'segundo_grupo_variante', `segundo: descarta ${pool.length - sinVariante.length} candidatos, variantes de platos que ya salen esta semana`);
+    pool = sinVariante;
+  }
   if (!pool.length) {
     registrar(day, 'segundo_sin_candidato', `«${nombrePrimero}» se queda sin segundo: ningun plato de proteina con verdura disponible (sin usar en la semana ni en la anterior)`);
     return null;
@@ -173,6 +179,7 @@ export function elegirSegundo({
   });
   usedIds.add(elegido.id);
   usedNames.add(elegido.nombre || elegido.id);
+  if (elegido.grupo) usedGrupos.add(elegido.grupo);
   decisionLog.push({
     decisionId: `walk-select-${decisionLog.length}`,
     day,

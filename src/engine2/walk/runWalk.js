@@ -379,9 +379,16 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
   const slots = new Map();
   for (const slot of p1aSlots) slots.set(slotKey(slot.day, slot.momento), { ...slot });
 
+  // Grupo de variantes (decision de Javi, 2026-12-16): dos variantes del mismo
+  // plato (ficha.grupo) no salen la misma semana. Es un filtro, como no repetir
+  // plato; si deja el hueco sin candidatos se admite la variante antes que
+  // repetir el plato exacto.
+  const usedGrupos = new Set();
+  const grupoDe = (id) => (protPorId.has(id) ? protPorId.get(id).grupo || null : null);
+  const marcarGrupo = (id) => { const g = grupoDe(id); if (g) usedGrupos.add(g); };
   const usedIds = new Set();
   for (const slot of slots.values()) {
-    if (!slot.abierto && slot.dishId) { usedIds.add(slot.dishId); usedNames.add(nombrePorId.get(slot.dishId)); }
+    if (!slot.abierto && slot.dishId) { usedIds.add(slot.dishId); usedNames.add(nombrePorId.get(slot.dishId)); marcarGrupo(slot.dishId); }
   }
 
   const decisionLog = p1aRawLog.map(reshapeP1aEntry);
@@ -428,6 +435,7 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
     slots.set(key, { ...slots.get(key), dishId, abierto: false });
     usedIds.add(dishId);
     usedNames.add(nombrePorId.get(dishId));
+    marcarGrupo(dishId);
     const dish = findDish(catalog, dishId);
     decisionLog.push({
       decisionId: `walk-select-${decisionLog.length}`,
@@ -501,7 +509,7 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
     const primero = protPorId.get(primeroId);
     if (!primero || !esCompuestoLegumbre(primero)) return;
     const elegido = elegirSegundo({
-      rng: legumbre.rng, primero, day, i, slots, catalog, usedIds, usedNames, recientes, vetoedIds, sinFamilia, uso,
+      rng: legumbre.rng, primero, day, i, slots, catalog, usedIds, usedNames, usedGrupos, recientes, vetoedIds, sinFamilia, uso,
       proteinaDe: proteinaCache,
       familiaDe: familiaCache,
       alinoDe: (id) => (protPorId.has(id) ? alinoDe(protPorId.get(id)) : null),
@@ -541,7 +549,8 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
   const caprichoSlot = [...slots.values()].find((s) => s.slotRole === 'capricho');
   if (caprichoSlot) {
     const caprichoDay = caprichoSlot.day;
-    const caprichoPool = catalog.filter((d) => d.rol === 'capricho' && !usedIds.has(d.id) && !usedNames.has(d.nombre || d.id) && !vetoedIds.has(d.id) && !recientes.has(d.nombre || d.id));
+    const caprichoPool = catalog.filter((d) => d.rol === 'capricho' && !usedIds.has(d.id) && !usedNames.has(d.nombre || d.id) && !vetoedIds.has(d.id) && !recientes.has(d.nombre || d.id)
+      && !(d.grupo && usedGrupos.has(d.grupo)));
 
     if (caprichoPool.length === 0) {
       pushEvent(
@@ -599,6 +608,19 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
       const esSugerencia = slot.fixedRole === 'libre' && momento === 'comida';
 
       let pool = catalog.filter((d) => d.rol === 'rotativo' && d.momento.includes(momento) && !usedIds.has(d.id) && !usedNames.has(d.nombre || d.id) && !vetoedIds.has(d.id) && !recientes.has(d.nombre || d.id));
+      // Grupo de variantes (2026-12-16): fuera las variantes de un plato que ya
+      // sale esta semana. Si no queda ninguno, se admiten (antes que repetir).
+      let notaGrupo = '';
+      {
+        const sinVariante = pool.filter((d) => !(d.grupo && usedGrupos.has(d.grupo)));
+        if (sinVariante.length && sinVariante.length < pool.length) {
+          const grupos = [...new Set(pool.filter((d) => !sinVariante.includes(d)).map((d) => d.grupo))];
+          notaGrupo = `grupo de variantes: descarta ${pool.length - sinVariante.length} candidatos, variantes de platos que ya salen esta semana (${grupos.join(', ')}); `;
+          pool = sinVariante;
+        } else if (!sinVariante.length && pool.length) {
+          pushEvent(day, 'grupo_variante_admitida', `${day}/${momento}: todos los candidatos (${pool.length}) son variantes de platos que ya salen esta semana; se admite una variante antes que repetir un plato`);
+        }
+      }
       // D-107: con un catálogo muy corto (dieta vegana y sin soja, p. ej.) la
       // app puede pedir que un plato se repita en la semana, hasta
       // maxRepeticiones veces y nunca dos veces el mismo día. Solo si no
@@ -913,7 +935,7 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
         momento,
         chosen.id,
         causa,
-        `${notaTope}${notaSeparada}${notaFamilia}${notaHuevo}${notaAlino}${notaA}; ${notaB}${notaSugerencia}${notaFreq ? `; ${notaFreq}` : ''}${notaIdentidad ? `; ${notaIdentidad}` : ''}${notaRng}`,
+        `${notaGrupo}${notaTope}${notaSeparada}${notaFamilia}${notaHuevo}${notaAlino}${notaA}; ${notaB}${notaSugerencia}${notaFreq ? `; ${notaFreq}` : ''}${notaIdentidad ? `; ${notaIdentidad}` : ''}${notaRng}`,
         alternativas,
       );
       if (!esSugerencia) registerConsumption(freqState, chosen, day, undefined, fuenteEditorial);

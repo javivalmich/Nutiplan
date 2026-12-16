@@ -38,6 +38,7 @@
 // Ninguna puntuación; cada paso deja su causa.
 
 import { DAYS_ORDER } from '../skeleton/days.js';
+import { filtrarOcasional } from './ocasional.js';
 import { mulberry32, seedFromString } from '../skeleton/rng.js';
 import { computeVetoUniverse } from './vetoes.js';
 import { proteinaPrincipal, familiaProteica, TOPE_PROTEINA_SEMANA, llevaBase, esCompuestoLegumbre, ESPECIES_PESCADO_MARISCO } from '../dishes/bases.js';
@@ -92,13 +93,20 @@ export function elegirAlternativa(input) {
   // esta semana ni del que se quita. Si no queda ninguno, se admite.
   const gruposUsados = new Set([...otros.map((s) => (porId.get(s.dishId) || {}).grupo), actual && actual.grupo].filter(Boolean));
   const sinVariante = posibles.filter((d) => !(d.grupo && gruposUsados.has(d.grupo)));
-  const conGrupo = sinVariante.length ? sinVariante : posibles;
+  const conGrupo0 = sinVariante.length ? sinVariante : posibles;
+  // 1c. Ocasionales (D-126): como mucho 1 en la semana (sin contar el que se
+  // quita) y solo en su semana, por semilla. Si no queda ninguno, se admiten.
+  const servidosOc = otros.filter((s) => (porId.get(s.dishId) || {}).ocasional).length;
+  const oc = filtrarOcasional(conGrupo0, { seed, servidos: servidosOc });
+  const conGrupo = oc.pool;
   // 1a. El plato nuevo va solo, así que no puede ser un compuesto de legumbre (D-116.1).
   const universo = sinLegumbreCompuesta ? conGrupo.filter((d) => !esCompuestoLegumbre(d)) : conGrupo;
   if (!universo.length) throw new Error(`elegirAlternativa: sin platos posibles para ${day}/${momento}`);
   nota('alternativa_universo', `${universo.length} platos de ${momento}, sin repetir la semana ni la anterior${vetoedIds.size ? `, sin ${vetoedIds.size} vetados` : ''}`);
   if (sinVariante.length && sinVariante.length < posibles.length) nota('alternativa_grupo_variante', `descarta ${posibles.length - sinVariante.length} variantes de platos que ya salen esta semana o del que se quita`);
   else if (!sinVariante.length && posibles.length) nota('alternativa_grupo_variante_admitida', 'todos los platos posibles son variantes de platos de la semana; se admite una');
+  if (oc.nota) nota('alternativa_ocasional', oc.nota.replace(/; $/, ''));
+  else if (oc.admitido) nota('ocasional_admitido', 'todos los platos posibles son ocasionales que no pueden salir esta semana; se admite uno');
   if (sinLegumbreCompuesta) nota('alternativa_sin_legumbre_compuesta', `el plato nuevo va solo: fuera ${posibles.length - universo.length} compuestos de legumbre, que no se sirven como plato único (D-116.1)`);
 
   // 2. Tope y separación de proteína (como runWalk).

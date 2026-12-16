@@ -121,6 +121,7 @@ import {
   crearGuarnicion, filtrarPoolGuarnicion, hidratoPoolGuarnicion, decidirGuarnicion, redD099Guarnicion,
 } from './guarnicion.js';
 import { filtrarCremas, parejasDeCrema } from './cremas.js';
+import { filtrarOcasional } from './ocasional.js';
 
 /** D-107: cenas de huevo por semana como mucho, con dieta vegetariana (decisión de Javi). */
 export const TOPE_CENAS_HUEVO = 3;
@@ -620,6 +621,14 @@ function walkUnaVez(input, { sinFamilia, uso, sinRegla, apagadaPorInterruptor = 
         } else if (!sinVariante.length && pool.length) {
           pushEvent(day, 'grupo_variante_admitida', `${day}/${momento}: todos los candidatos (${pool.length}) son variantes de platos que ya salen esta semana; se admite una variante antes que repetir un plato`);
         }
+      }
+      // Ocasionales (D-126): como mucho 1 por semana y cada uno 1 de cada 4
+      // semanas, por semilla. Si no queda ninguno, se admiten (antes que repetir).
+      {
+        const servidos = [...slots.values()].filter((s2) => !s2.abierto && s2.dishId && protPorId.has(s2.dishId) && protPorId.get(s2.dishId).ocasional).length;
+        const oc = filtrarOcasional(pool, { seed, servidos });
+        if (oc.admitido) pushEvent(day, 'ocasional_admitido', `${day}/${momento}: todos los candidatos (${pool.length}) son ocasionales que no pueden salir esta semana (tope de 1 o no es su semana); se admite uno antes que repetir un plato`);
+        else if (oc.nota) { notaGrupo += oc.nota; pool = oc.pool; }
       }
       // D-107: con un catálogo muy corto (dieta vegana y sin soja, p. ej.) la
       // app puede pedir que un plato se repita en la semana, hasta

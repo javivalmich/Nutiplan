@@ -31,6 +31,7 @@ import { llevaBase, encajaYaCocinada } from '../dishes/bases.js';
 import { evaluateVeto } from './vetoes.js';
 import { DAYS_ORDER } from '../skeleton/days.js';
 import { mulberry32, seedFromString } from '../skeleton/rng.js';
+import { filtrarOcasional } from './ocasional.js';
 import { MOMENTOS } from '../dishes/schema.js';
 
 function walkRng(seed) {
@@ -168,9 +169,16 @@ export function expandWeekArc({ weekArc, catalog, seed, platosRecientes = [], in
   }
   for (const anchor of weekArc.anchors) {
     if (anchor.base) {
-      const disponibles = catalog.filter((d) => (d.rol === 'rotativo' || d.rol === 'ancla')
+      const todos = catalog.filter((d) => (d.rol === 'rotativo' || d.rol === 'ancla')
         && !recientes.has(d.nombre || d.id) && llevaBase(d, anchor.base)
         && evaluateVeto(d, intolerancias).length === 0);
+      // Ocasionales (D-126): solo los de su semana, y como mucho uno. Si no queda
+      // ningun plato, se admiten.
+      const servidosOc = () => [...slots.values()].filter((s2) => s2.dishId && (catalog.find((d) => d.id === s2.dishId) || {}).ocasional).length;
+      const oc = filtrarOcasional(todos, { seed, servidos: servidosOc() });
+      if (oc.nota) decisionLog.push({ decisionId: `walk-${decisionLog.length}`, cause: 'ancla_base_ocasional', evidence: oc.nota.replace(/; $/, ''), consequence: `ancla de ${anchor.base}: ${oc.pool.length} platos posibles` });
+      if (oc.admitido) decisionLog.push({ decisionId: `walk-${decisionLog.length}`, cause: 'ocasional_admitido', evidence: `todos los platos con ${anchor.base} son ocasionales que no pueden salir esta semana`, consequence: 'se admiten antes que dejar la semana sin ancla' });
+      const disponibles = oc.pool;
       if (!disponibles.length) {
         decisionLog.push({ decisionId: `walk-${decisionLog.length}`, cause: 'ancla_base_sin_platos', evidence: `ningun plato con ${anchor.base} disponible`, consequence: 'semana sin ancla' });
         continue;
@@ -195,6 +203,8 @@ export function expandWeekArc({ weekArc, catalog, seed, platosRecientes = [], in
         let segundos = disponibles.filter((d) => d.nombre !== primero.nombre
           && cabe(d, day)
           && (anchor.tipo !== 'carne' || encajaYaCocinada(d)));
+        const ocSeg = filtrarOcasional(segundos, { seed, servidos: servidosOc() });
+        if (ocSeg.nota) { decisionLog.push({ decisionId: `walk-${decisionLog.length}`, cause: 'ancla_base_ocasional', evidence: ocSeg.nota.replace(/; $/, ''), consequence: `${day}: ${ocSeg.pool.length} platos posibles` }); segundos = ocSeg.pool; }
         const otroTipo = segundos.filter((d) => d.plateType !== primero.plateType);
         if (otroTipo.length) segundos = otroTipo;
         if (!segundos.length) {

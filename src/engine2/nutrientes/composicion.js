@@ -5,11 +5,17 @@ export const COMPOSICION_DATOS = {
  "bedcaSha256": "402956bec217e3438f79c98bb8ce78d9296d4beb1de13fbbccb77c535337f6bb",
  "unidades": "por 100 g de parte comestible, en el estado del ingrediente (crudo, seco, cocido…)",
  "avisos": [
+  "jurel: energía 112 kcal frente a 83 por sus macros (Jurel, crudo)",
+  "palometa: energía 125 kcal frente a 96 por sus macros (Palometa, cruda)",
+  "almejas: energía 48 kcal frente a 57 por sus macros (Almeja)",
   "alubias_negras_cocidas: energía 92 kcal frente a 108 por sus macros (Alubia negra, seca, remojada, hervida)",
   "alubias_rojas_cocidas: energía 92 kcal frente a 108 por sus macros (Alubia negra, seca, remojada, hervida)",
   "alubias_pintas_cocidas: energía 92 kcal frente a 108 por sus macros (Alubia negra, seca, remojada, hervida)",
   "queso_crema: energía 141 kcal frente a 191 por sus macros (Queso para untar, natural, bajo en calorías)",
-  "queso_crema: agua + macros = 105.5 g por 100 g (Queso para untar, natural, bajo en calorías)"
+  "queso_crema: agua + macros = 105.5 g por 100 g (Queso para untar, natural, bajo en calorías)",
+  "cerveza: energía 42 kcal frente a 14 por sus macros (Cerveza con alcohol)",
+  "vino_tinto: energía 70 kcal frente a 2 por sus macros (Vino tinto)",
+  "vino_dulce: energía 131 kcal frente a 60 por sus macros (Vino dulce, tipo oporto)"
  ],
  "ingredientes": {
   "pollo_pechuga": {
@@ -410,6 +416,205 @@ export const COMPOSICION_DATOS = {
    "fuente": {
     "bedca": "2345",
     "nombre": "Mejillon",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "ternera_asada": {
+   "kcal": 221,
+   "proteina": 29.5,
+   "hidratos": 0,
+   "grasa": 11.4,
+   "fibra": 0,
+   "agua": 56.8,
+   "fuente": {
+    "bedca": "989",
+    "nombre": "Ternera, parte s/e, asada",
+    "grupo": "Cárnicos y derivados"
+   }
+  },
+  "ternera_estofada": {
+   "kcal": 196,
+   "proteina": 30,
+   "hidratos": 0,
+   "grasa": 8.3,
+   "fibra": 0,
+   "agua": 60.8,
+   "fuente": {
+    "bedca": "997",
+    "nombre": "Vaca/buey, parte s/e, estofado",
+    "grupo": "Cárnicos y derivados",
+    "nota": "Vaca/buey, parte s/e, estofado (no hay ternera estofada)"
+   }
+  },
+  "cerdo_magro": {
+   "kcal": 137,
+   "proteina": 22.9,
+   "hidratos": 0,
+   "grasa": 5,
+   "fibra": 0,
+   "agua": 71,
+   "fuente": {
+    "bedca": "2697",
+    "nombre": "Carne de cerdo de capa blanca, chuleta, parte magra, cruda",
+    "grupo": "Cárnicos y derivados",
+    "nota": "Carne de cerdo de capa blanca, chuleta, parte magra, cruda: el «magro de cerdo» de los recetarios (decisión de Javi; no se asimila al lomo)"
+   }
+  },
+  "cerdo_costilla": {
+   "kcal": 278,
+   "proteina": 17.1,
+   "hidratos": 0,
+   "grasa": 23.6,
+   "fibra": 0,
+   "agua": 56.9,
+   "fuente": {
+    "bedca": "2258",
+    "nombre": "Cerdo, costilla, crudo",
+    "grupo": "Cárnicos y derivados"
+   }
+  },
+  "cordero": {
+   "kcal": 353,
+   "proteina": 15.6,
+   "hidratos": 0,
+   "grasa": 32.7,
+   "fibra": 0,
+   "agua": 51.7,
+   "fuente": {
+    "bedca": "2267",
+    "nombre": "Cordero, parte sin especificar",
+    "grupo": "Cárnicos y derivados",
+    "nota": "Cordero, parte sin especificar: cordero para guisar"
+   }
+  },
+  "cordero_chuleta": {
+   "kcal": 241,
+   "proteina": 15.6,
+   "hidratos": 0,
+   "grasa": 20.1,
+   "fibra": 0,
+   "agua": 64.1,
+   "fuente": {
+    "bedca": "2266",
+    "nombre": "Cordero, costilla, crudo",
+    "grupo": "Cárnicos y derivados",
+    "nota": "Cordero, costilla, crudo: las chuletillas son costillas"
+   }
+  },
+  "sardina_aceite": {
+   "kcal": 237,
+   "proteina": 23.9,
+   "hidratos": 0,
+   "grasa": 15.8,
+   "fibra": 0,
+   "agua": 58.9,
+   "fuente": {
+    "bedca": "2632",
+    "nombre": "Sardina, enlatada, en aceite, escurrida",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "trucha": {
+   "kcal": 90,
+   "proteina": 15.7,
+   "hidratos": 0,
+   "grasa": 3,
+   "fibra": 0,
+   "agua": 81.3,
+   "fuente": {
+    "bedca": "2636",
+    "nombre": "Trucha",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "caballa": {
+   "kcal": 181,
+   "proteina": 18.7,
+   "hidratos": 0,
+   "grasa": 11.9,
+   "fibra": 0,
+   "agua": 69.4,
+   "fuente": {
+    "bedca": "2319",
+    "nombre": "Caballa, cruda",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "jurel": {
+   "kcal": 112,
+   "proteina": 15.4,
+   "hidratos": 0.8,
+   "grasa": 2,
+   "fibra": 0,
+   "agua": 78.3,
+   "fuente": {
+    "bedca": "818",
+    "nombre": "Jurel, crudo",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "palometa": {
+   "kcal": 125,
+   "proteina": 20,
+   "hidratos": 0,
+   "grasa": 1.8,
+   "fibra": 0,
+   "agua": 75,
+   "fuente": {
+    "bedca": "830",
+    "nombre": "Palometa, cruda",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "almejas": {
+   "kcal": 48,
+   "proteina": 10.7,
+   "hidratos": 0,
+   "grasa": 1.6,
+   "fibra": 0,
+   "agua": 88.8,
+   "fuente": {
+    "bedca": "2640",
+    "nombre": "Almeja",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "pulpo_cocido": {
+   "kcal": 69,
+   "proteina": 13.4,
+   "hidratos": 1.4,
+   "grasa": 1,
+   "fibra": 0,
+   "agua": 86.9,
+   "fuente": {
+    "bedca": "2374",
+    "nombre": "Pulpo, hervido",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "sepia": {
+   "kcal": 80,
+   "proteina": 17.6,
+   "hidratos": 0,
+   "grasa": 1,
+   "fibra": 0,
+   "agua": 80.4,
+   "fuente": {
+    "bedca": "2635",
+    "nombre": "Sepia",
+    "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
+   }
+  },
+  "langostinos": {
+   "kcal": 112,
+   "proteina": 24.3,
+   "hidratos": 1.5,
+   "grasa": 0.8,
+   "fibra": 0,
+   "agua": 73.4,
+   "fuente": {
+    "bedca": "2340",
+    "nombre": "Langostino",
     "grupo": "Pescados, moluscos, reptiles, crustáceos y derivados"
    }
   },
@@ -820,6 +1025,68 @@ export const COMPOSICION_DATOS = {
     "grupo": "Verduras, hortalizas y derivados"
    }
   },
+  "arroz_cocido": {
+   "kcal": 140,
+   "proteina": 2.5,
+   "hidratos": 31.3,
+   "grasa": 0.3,
+   "fibra": 0.1,
+   "agua": null,
+   "fuente": {
+    "receta": [
+     [
+      "arroz_seco",
+      0.363636
+     ],
+     [
+      "agua",
+      0.636364
+     ]
+    ],
+    "nota": "Arroz seco cocido: 100 g dan 275 g. «Arroz, hervido» de BEDCA tiene valores de arroz seco (392 kcal con 4 % de agua)"
+   }
+  },
+  "castana": {
+   "kcal": 179,
+   "proteina": 2.7,
+   "hidratos": 36.5,
+   "grasa": 2.5,
+   "fibra": 6.7,
+   "agua": 52,
+   "fuente": {
+    "bedca": "2187",
+    "nombre": "Castaña, cruda",
+    "grupo": "Legumbres, semillas, frutos secos y derivados"
+   }
+  },
+  "maicena": {
+   "kcal": 372,
+   "proteina": 0.3,
+   "hidratos": 91.3,
+   "grasa": 0,
+   "fibra": 0.9,
+   "agua": 7.5,
+   "fuente": {
+    "bedca": "1012",
+    "nombre": "Almidón de maíz",
+    "grupo": "Cereales y derivados",
+    "nota": "Almidón de maíz"
+   }
+  },
+  "polenta": {
+   "kcal": 328,
+   "proteina": 8.3,
+   "hidratos": 66.3,
+   "grasa": 2.8,
+   "fibra": 9.4,
+   "agua": 13.2,
+   "fuente": {
+    "bedca": "2644",
+    "nombre": "Harina de maíz",
+    "grupo": "Cereales y derivados",
+    "nota": "Harina de maíz"
+   }
+  },
   "boniato": {
    "kcal": 101,
    "proteina": 1.2,
@@ -1203,6 +1470,61 @@ export const COMPOSICION_DATOS = {
     "grupo": "Verduras, hortalizas y derivados"
    }
   },
+  "apio": {
+   "kcal": 11,
+   "proteina": 0.9,
+   "hidratos": 1.5,
+   "grasa": 0.1,
+   "fibra": 2,
+   "agua": 94.4,
+   "fuente": {
+    "bedca": "2366",
+    "nombre": "Apio, crudo",
+    "grupo": "Verduras, hortalizas y derivados"
+   }
+  },
+  "kale": {
+   "kcal": 34,
+   "proteina": 3.4,
+   "hidratos": 1.4,
+   "grasa": 1.6,
+   "fibra": 3.3,
+   "agua": 90.3,
+   "fuente": {
+    "bedca": "852",
+    "nombre": "Col rizada, cruda",
+    "grupo": "Verduras, hortalizas y derivados",
+    "nota": "Col rizada, cruda"
+   }
+  },
+  "rabanito": {
+   "kcal": 16,
+   "proteina": 0.6,
+   "hidratos": 2.6,
+   "grasa": 0.3,
+   "fibra": 1.2,
+   "agua": 94.8,
+   "fuente": {
+    "bedca": "2415",
+    "nombre": "Rábano",
+    "grupo": "Verduras, hortalizas y derivados",
+    "nota": "Rábano"
+   }
+  },
+  "brotes_verdes": {
+   "kcal": 14,
+   "proteina": 1.8,
+   "hidratos": 0.7,
+   "grasa": 0.4,
+   "fibra": 1.5,
+   "agua": 95.6,
+   "fuente": {
+    "bedca": "2379",
+    "nombre": "Canonigos",
+    "grupo": "Verduras, hortalizas y derivados",
+    "nota": "Canónigos (no hay brotes verdes; es lo más parecido)"
+   }
+  },
   "judia_verde": {
    "kcal": 28,
    "proteina": 2.2,
@@ -1396,6 +1718,46 @@ export const COMPOSICION_DATOS = {
     "bedca": "2245",
     "nombre": "Plátano",
     "grupo": "Frutas y derivados"
+   }
+  },
+  "manzana": {
+   "kcal": 50,
+   "proteina": 0.3,
+   "hidratos": 12,
+   "grasa": 0,
+   "fibra": 2,
+   "agua": 85.7,
+   "fuente": {
+    "bedca": "2231",
+    "nombre": "Manzana",
+    "grupo": "Frutas y derivados"
+   }
+  },
+  "naranja": {
+   "kcal": 38,
+   "proteina": 0.8,
+   "hidratos": 8.6,
+   "grasa": 0,
+   "fibra": 2,
+   "agua": 88.6,
+   "fuente": {
+    "bedca": "2235",
+    "nombre": "Naranja",
+    "grupo": "Frutas y derivados"
+   }
+  },
+  "pasas": {
+   "kcal": 296,
+   "proteina": 2.5,
+   "hidratos": 69.3,
+   "grasa": 0.5,
+   "fibra": 6.5,
+   "agua": 21.2,
+   "fuente": {
+    "bedca": "2251",
+    "nombre": "Uva pasa",
+    "grupo": "Frutas y derivados",
+    "nota": "Uva pasa"
    }
   },
   "frutos_rojos": {
@@ -1736,6 +2098,32 @@ export const COMPOSICION_DATOS = {
     "grupo": "Legumbres, semillas, frutos secos y derivados"
    }
   },
+  "avellana": {
+   "kcal": 653,
+   "proteina": 12,
+   "hidratos": 10.5,
+   "grasa": 56.3,
+   "fibra": 8.2,
+   "agua": 5.3,
+   "fuente": {
+    "bedca": "2219",
+    "nombre": "Avellana",
+    "grupo": "Legumbres, semillas, frutos secos y derivados"
+   }
+  },
+  "pinones": {
+   "kcal": 680,
+   "proteina": 14,
+   "hidratos": 4,
+   "grasa": 62.6,
+   "fibra": 1.9,
+   "agua": 11.5,
+   "fuente": {
+    "bedca": "2244",
+    "nombre": "Piñon",
+    "grupo": "Legumbres, semillas, frutos secos y derivados"
+   }
+  },
   "nuez": {
    "kcal": 592,
    "proteina": 14,
@@ -1903,6 +2291,47 @@ export const COMPOSICION_DATOS = {
     "bedca": "2605",
     "nombre": "Ketchup",
     "grupo": "Miscelánea"
+   }
+  },
+  "cerveza": {
+   "kcal": 42,
+   "proteina": 0.5,
+   "hidratos": 3.1,
+   "grasa": 0,
+   "fibra": 0,
+   "agua": 92.4,
+   "fuente": {
+    "bedca": "2437",
+    "nombre": "Cerveza con alcohol",
+    "grupo": "Bebidas (no lácteas)",
+    "nota": "Cerveza con alcohol"
+   }
+  },
+  "vino_tinto": {
+   "kcal": 70,
+   "proteina": 0.2,
+   "hidratos": 0.3,
+   "grasa": 0,
+   "fibra": 0,
+   "agua": 89.7,
+   "fuente": {
+    "bedca": "2465",
+    "nombre": "Vino tinto",
+    "grupo": "Bebidas (no lácteas)"
+   }
+  },
+  "vino_dulce": {
+   "kcal": 131,
+   "proteina": 0.3,
+   "hidratos": 14,
+   "grasa": 0.3,
+   "fibra": 0,
+   "agua": 69,
+   "fuente": {
+    "bedca": "2463",
+    "nombre": "Vino dulce, tipo oporto",
+    "grupo": "Bebidas (no lácteas)",
+    "nota": "Vino dulce, tipo oporto (el moscatel de los recetarios)"
    }
   }
  }

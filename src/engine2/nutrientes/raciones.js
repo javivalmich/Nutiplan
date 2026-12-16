@@ -77,7 +77,9 @@ const RANGO_UD = Object.freeze({
   yogur_natural: [1, 3, 1], yogur_soja: [1, 3, 1], tortitas_arroz: [2, 6, 1],
 });
 // Siempre fijos aunque su grupo se ajuste.
-const SIEMPRE_FIJO = new Set(['levadura_nutricional', 'harina', 'pan_rallado', 'tahini', 'leche_coco', 'coco_rallado', 'algas', 'aceituna', 'pepinillo']);
+const SIEMPRE_FIJO = new Set(['levadura_nutricional', 'harina', 'pan_rallado', 'tahini', 'leche_coco', 'coco_rallado', 'algas', 'aceituna', 'pepinillo',
+  // D-126: la maicena espesa, como la harina; no se escala con la energía.
+  'maicena']);
 
 const r1 = (x) => Math.round(x * 10) / 10;
 const ACEITES = new Set(['aove', 'aceite_semillas']);

@@ -1,11 +1,13 @@
 // generar — escribe src/data/RECETARIOS_COMBOS.js a partir de la hoja de los
-// recetarios (scripts/recetarios/platos-nuevos.json), lote 1 (encargo y
-// decisiones de Javi del 2026-12-16).
+// recetarios (scripts/recetarios/platos-nuevos.json): lote 1 (encargo y
+// decisiones de Javi del 2026-12-16, D-124) y lote 2 (2026-12-17, D-126).
 //
 // Qué entra: platos únicos cuyas líneas reconoce la tabla de composición, con
 // los alias aprobados (cinta de lomo → lomo de cerdo; macarrones y espaguetis →
-// pasta; judía verde), sin los ocasionales (el capricho no se activa) y sin los
-// que piden un ingrediente ya cocinado que la tabla no tiene en ese estado.
+// pasta; judía verde). Desde el lote 2 entran también los ocasionales, con la
+// marca `ocasional` (filtro semanal en el walk, D-126), cuatro primeros como
+// plato único, cuatro primeros con proteína añadida y los cinco que pedían un
+// ingrediente cocinado.
 // Qué sale, plato a plato:
 //   - La compra de UNA ración, con una sola cantidad, en el mismo estado
 //     (crudo, seco o cocido) que la entrada de la tabla. La otra forma de
@@ -37,18 +39,27 @@ const hoja = JSON.parse(fs.readFileSync(path.join(AQUI, 'platos-nuevos.json'), '
 const dishes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'scripts/phaseB2/output/dishes.json'), 'utf8'));
 
 // ─── Qué filas entran ────────────────────────────────────────────────────
-// Lote 1 aprobado (79), menos los 15 ocasionales (capricho no activo) y menos
-// los 4 que piden algo ya cocinado sin entrada en ese estado en la tabla.
+// Lote 1 aprobado (79 filas). Hasta el lote 2 quedaban fuera los 15 ocasionales
+// y los 5 que pedían un ingrediente cocinado; desde el lote 2 entran todos.
 const LOTE1 = [2, 3, 6, 7, 8, 9, 10, 12, 13, 15, 16, 18, 20, 21, 22, 24, 27, 28, 35, 42, 45, 46, 47, 48, 50, 51, 52, 53, 56, 57, 58, 59, 61, 62, 63, 64, 65, 67, 68, 69, 70, 72, 73, 76, 78, 82, 83, 84, 86, 88, 89, 90, 91, 93, 94, 95, 99, 100, 102, 103, 104, 107, 108, 109, 110, 117, 118, 119, 120, 122, 123, 125, 126, 127, 129, 130, 133, 134, 136];
-export const OCASIONALES = [10, 13, 15, 16, 18, 42, 62, 65, 86, 89, 99, 103, 108, 110, 119];
-export const COCINADO_SIN_ENTRADA = {
-  7: 'ternera ya guisada (de la pieza del día del redondo): la tabla solo tiene ternera cruda',
-  22: 'grelos cocidos y escurridos: la tabla solo tiene grelos crudos',
-  63: 'ternera de un guiso o asado anterior: la tabla solo tiene ternera cruda',
-  69: 'arroz blanco cocido: la tabla solo tiene arroz seco (y arroz integral cocido)',
-  102: 'sardinas en aceite, de lata: la tabla solo tiene sardinas frescas',
+// Lote 2 (decisiones de Javi del 2026-12-17): los 40 de scripts/recetarios/fuera-lote1.md, punto 1, menos las
+// empanadillas (60: fuera con los ocasionales; sin hojaldre para las obleas).
+const LOTE2 = [4, 11, 17, 66, 19, 26, 49, 105, 30, 32, 54, 79, 74, 77, 80, 96, 97, 98, 106, 121, 128, 131, 132, 135, 137, 29, 71, 124, 75, 31, 43, 23, 25, 34, 55, 81, 85, 87, 92];
+// Primeros que entran como plato único (lote 2): tal cual o con más proteína (44, 14, 33, 116) y con proteína
+// añadida (38, 115, 39, 114). Fuera: guisantes con jamón (5), los gratinados (111, 112), las sopas sin proteína
+// (36, 37), la coliflor (41), las alcachofas (113) y las patatas con almejas (40).
+const PRIMEROS = [44, 14, 33, 116, 38, 115, 39, 114];
+export const FUERA = {
+  5: 'guisantes con jamón: fuera, con los primeros pendientes (sin cambiar el motor)',
+  60: 'empanadillas de atún: fuera, con los ocasionales (sin hojaldre para las obleas)',
+  101: 'pez espada: fuera hasta que Javi lo decida',
+  36: 'sopa de verduras: sin proteína', 37: 'sopa de puerros y patata: sin proteína', 40: 'patatas con almejas: pide un segundo',
+  41: 'coliflor al horno: guarnición', 111: 'calabacines gratinados: pide un segundo', 112: 'berenjenas gratinadas: pide un segundo',
+  113: 'alcachofas en salsa: guarnición',
 };
-const FILAS = LOTE1.filter((f) => !OCASIONALES.includes(f) && !COCINADO_SIN_ENTRADA[f]);
+const FILAS = [...LOTE1, ...LOTE2, ...PRIMEROS];
+// Ocasionales: los que la hoja marca «Ocasional» (frecuencia). Llevan la marca `ocasional` en la ficha de engine2.
+const esOcasional = (p) => /^Ocasional/.test(p.frecuencia);
 
 // ─── Lo que se decide por fila (de la tabla revisada por Javi) ────────────
 // plateType, tempFeel y emoji. La proteína se calcula (claveP).
@@ -73,6 +84,32 @@ const FICHA = {
   123: ['plancha_verdura', 'caliente', '🥩'], 125: ['arroz_plato', 'caliente', '🥘'], 126: ['ensalada', 'frio', '🥗'],
   127: ['tortilla', 'caliente', '🍆'], 129: ['salteado_wok', 'caliente', '🍜'], 130: ['pescado_horno', 'caliente', '🐟'],
   133: ['bowl', 'frio', '🍣'], 134: ['guiso', 'muy_caliente', '🐟'], 136: ['ensalada', 'frio', '🥗'],
+  // Lote 1, ocasionales y cocinados (entran en el lote 2).
+  7: ['ensalada', 'frio', '🥩'], 10: ['relleno', 'caliente', '🥬'], 13: ['plancha_verdura', 'caliente', '🥩'],
+  15: ['guiso', 'muy_caliente', '🍖'], 16: ['bocado_mano', 'caliente', '🥩'], 18: ['en_salsa', 'caliente', '🍗'],
+  22: ['tortilla', 'caliente', '🍳'], 42: ['pasta', 'caliente', '🍝'], 62: ['asado', 'caliente', '🥩'],
+  63: ['guiso', 'caliente', '🥩'], 65: ['en_salsa', 'caliente', '🥩'], 69: ['relleno', 'caliente', '🍅'],
+  86: ['tortilla', 'caliente', '🍳'], 89: ['huevo_plancha', 'caliente', '🍳'], 99: ['guiso', 'caliente', '🐟'],
+  103: ['relleno', 'caliente', '🦑'], 108: ['legumbre', 'muy_caliente', '🥘'], 110: ['legumbre', 'muy_caliente', '🍲'],
+  119: ['arroz_plato', 'caliente', '🍚'],
+  // Lote 2.
+  4: ['legumbre', 'caliente', '🫛'], 11: ['guiso', 'muy_caliente', '🍖'], 17: ['guiso', 'muy_caliente', '🍗'],
+  66: ['guiso', 'muy_caliente', '🍲'], 19: ['guiso', 'caliente', '🍗'], 26: ['en_salsa', 'caliente', '🐟'],
+  49: ['pasta', 'caliente', '🍝'], 105: ['arroz_plato', 'caliente', '🥘'], 30: ['guiso', 'caliente', '🐙'],
+  32: ['guiso', 'muy_caliente', '🦑'], 54: ['guiso', 'muy_caliente', '🍲'], 79: ['guiso', 'muy_caliente', '🍗'],
+  74: ['guiso', 'muy_caliente', '🍖'], 77: ['guiso', 'muy_caliente', '🍖'], 80: ['guiso', 'muy_caliente', '🍗'],
+  96: ['pescado_horno', 'caliente', '🐟'], 97: ['pescado_plancha', 'caliente', '🐟'], 98: ['pescado_horno', 'caliente', '🐟'],
+  106: ['plancha_verdura', 'caliente', '🍤'], 121: ['ensalada', 'frio', '🥗'], 128: ['huevo_plancha', 'caliente', '🥬'],
+  131: ['pasta', 'caliente', '🍲'], 132: ['pasta', 'caliente', '🍝'], 135: ['plancha_verdura', 'caliente', '🍔'],
+  137: ['pescado_horno', 'caliente', '🐟'], 29: ['pescado_plancha', 'caliente', '🐟'], 71: ['guiso', 'muy_caliente', '🥩'],
+  124: ['pasta', 'muy_caliente', '🍜'], 75: ['guiso', 'muy_caliente', '🌰'], 31: ['en_salsa', 'caliente', '🦑'],
+  43: ['gratinado', 'caliente', '🥘'], 23: ['tortilla', 'caliente', '🍳'], 25: ['huevo_plancha', 'caliente', '🥚'],
+  34: ['bocado_mano', 'caliente', '🦑'], 55: ['bocado_mano', 'caliente', '🍗'], 81: ['relleno', 'caliente', '🍗'],
+  85: ['tortilla', 'caliente', '🍳'], 87: ['tortilla', 'caliente', '🍳'], 92: ['pescado_horno', 'caliente', '🐟'],
+  // Primeros como plato único (lote 2).
+  44: ['asado', 'caliente', '🍎'], 14: ['plancha_verdura', 'caliente', '🍖'], 33: ['sopa_crema', 'muy_caliente', '🍲'],
+  116: ['sopa_crema', 'muy_caliente', '🍜'], 38: ['plancha_verdura', 'caliente', '🫛'], 115: ['plancha_verdura', 'caliente', '🫛'],
+  39: ['plancha_verdura', 'caliente', '🥬'], 114: ['guiso', 'muy_caliente', '🥬'],
 };
 
 // ─── Proteína (claveP) ────────────────────────────────────────────────────
@@ -84,6 +121,12 @@ const PROTEINA = {
   cerdo_lomo: 'cerdo', conejo: 'conejo', pollo_muslo: 'pollo', pollo_pechuga: 'pollo', pollo_cocido: 'pollo',
   pavo_pechuga: 'pavo', huevo: 'huevo', merluza: 'merluza', bacalao: 'bacalao', dorada: 'dorada', corvina: 'corvina',
   sardina: 'sardinas', bonito: 'bonito', atun_conserva: 'atun', salmon: 'salmon', gambas: 'gambas', mejillon: 'mejillones',
+  // Lote 2 (D-126).
+  lentejas_pardinas_cocidas: 'lentejas', lentejas_cocidas: 'lentejas', habitas: 'habas',
+  ternera_asada: 'ternera', ternera_estofada: 'ternera', cerdo_magro: 'cerdo', cerdo_costilla: 'cerdo', chorizo: 'chorizo',
+  jamon_serrano: 'jamon', jamon_cocido: 'jamon', lacon: 'lacon', cordero: 'cordero', cordero_chuleta: 'cordero',
+  sardina_aceite: 'sardinas', trucha: 'trucha', caballa: 'caballa', jurel: 'jurel', palometa: 'palometa',
+  calamar: 'calamares', almejas: 'almejas', pulpo_cocido: 'pulpo', sepia: 'sepia', langostinos: 'langostinos',
 };
 // Cómo nombra el plato a cada proteína (para la regla del 10 %).
 const EN_NOMBRE = {
@@ -91,11 +134,15 @@ const EN_NOMBRE = {
   conejo: /conejo/, pollo: /pollo/, pavo: /pavo/, huevo: /huevo|tortilla|revuelto/, merluza: /merluza|pescado/, bacalao: /bacalao/,
   dorada: /dorada/, corvina: /lubina|corvina/, sardinas: /sardina/, bonito: /bonito/, atun: /at[uú]n/, salmon: /salm[oó]n/,
   gambas: /gamba/, mejillones: /mejill[oó]n/,
+  habas: /habas/, chorizo: /chorizo/, jamon: /jam[oó]n/, lacon: /lac[oó]n/, cordero: /cordero|chuletillas/, trucha: /trucha/, caballa: /caballa/,
+  jurel: /jurel/, palometa: /palometa/, calamares: /calamar/, almejas: /almeja/, pulpo: /pulpo/, sepia: /sepia/, langostinos: /langostino/,
 };
 const TIPO = {
   garbanzos: 'legumbre', alubias: 'legumbre', lentejas: 'legumbre', ternera: 'carne', cerdo: 'carne', conejo: 'carne',
   pollo: 'ave', pavo: 'ave', huevo: 'huevo', merluza: 'pescado', bacalao: 'pescado', dorada: 'pescado', lubina: 'pescado',
   sardinas: 'pescado', bonito: 'pescado', atun: 'pescado', salmon: 'pescado', gambas: 'marisco', mejillones: 'marisco',
+  habas: 'legumbre', chorizo: 'carne', jamon: 'carne', lacon: 'carne', cordero: 'carne', trucha: 'pescado', caballa: 'pescado', jurel: 'pescado',
+  palometa: 'pescado', calamares: 'marisco', almejas: 'marisco', pulpo: 'marisco', sepia: 'marisco', langostinos: 'marisco',
 };
 
 // ─── Redacción de la compra ───────────────────────────────────────────────
@@ -129,6 +176,44 @@ const LINEA = {
   82: { 'Pollo asado del día anterior': { compra: 'Pechuga de pollo cocida o asada (130g)', nota: 'Puede ser pollo asado del día anterior.' } },
   83: { 'Ensalada de tomate': { compra: 'Tomate (150g)', nota: 'Acompaña con el tomate en ensalada.' } },
   127: { Berenjena: { compra: 'Berenjena (150g)' } },
+  // Lote 2 (D-126).
+  7: { 'Redondo de ternera': { compra: 'Redondo de ternera, asado (120g)', nota: 'El redondo es una pieza asada o guisada otro día, que se sirve fría.' } },
+  63: {
+    'Ternera de un guiso o asado anterior': { compra: 'Ternera estofada (120g)', nota: 'La ternera es la de un guiso o un asado de otro día.' },
+    Patata: { compra: 'Patata (120g)', nota: 'En vez de la patata pueden usarse 50 g de arroz.' },
+  },
+  33: { 'Pan del día anterior': { compra: 'Pan (20g)', nota: 'El pan puede ser del día anterior; en vez del pan pueden usarse 20 g de fideos.' } },
+  116: { 'Pollo desmigado del caldo': { compra: 'Pechuga de pollo cocida (100g)', nota: 'El pollo puede ser el desmigado del caldo.' } },
+  16: { 'AOVE para freír': { compra: 'AOVE (10ml)', nota: 'El aceite es el que absorbe la fritura; en la freidora de aire, menos.' } },
+  18: { 'Yema de huevo duro': { compra: 'Yema de huevo duro (17g)' } },
+  65: { 'Redondo de ternera': { compra: 'Redondo de ternera (140g)', nota: 'El redondo se guisa en pieza entera y se sirve en filetes, 140 g por ración.' } },
+  11: {
+    'Jarrete de ternera en rodajas': { compra: 'Jarrete de ternera en rodajas (200g con hueso, unos 130g de carne)' },
+    'Piel de limón': { compra: 'Piel de limón (una tira)' },
+  },
+  17: { Patata: { compra: 'Patata (150g)', nota: 'En vez de la patata pueden usarse 50 g de arroz.' } },
+  19: { Arroz: { compra: 'Arroz (50g)', nota: 'En vez del arroz pueden usarse 150 g de patata.' } },
+  79: { Arroz: { compra: 'Arroz (50g)', nota: 'En vez del arroz pueden usarse 150 g de patata.' } },
+  // Almejas: un 25 % de la concha es carne (la tabla da la parte comestible), como los mejillones.
+  49: { Almejas: { compra: 'Almejas (120g con concha, unos 30g limpias)' } },
+  105: { Almejas: { compra: 'Almejas (150g con concha, unos 40g limpias)' } },
+  32: { 'Sepia (choco) limpia': { compra: 'Sepia o choco, limpia (150g)' } },
+  74: { 'Costilla de cerdo troceada': { compra: 'Costilla de cerdo troceada (180g con hueso, unos 125g de carne)' } },
+  96: { 'Palometa (castañola) en filetes': { compra: 'Palometa o castañola, en filetes (160g)' } },
+  98: { 'Jurel (chicharro)': { compra: 'Jurel o chicharro (1 pieza de 300g, unos 160g limpios)' } },
+  // Platos «Sí» sin gluten (D-126): lo que la hoja pide sin gluten se escribe «X sin gluten», que es lo que lee el
+  // filtro de gluten (alergenos.js), en la compra, la receta y el título.
+  132: { 'Espaguetis sin gluten o de trigo sarraceno': { compra: 'Pasta sin gluten (70g)', nota: 'Sirve cualquier pasta sin gluten; en la receta original, unos espaguetis sin gluten.' } },
+  124: { 'Fideos gruesos sin gluten': { compra: 'Fideos sin gluten, gruesos (70g)' }, 'Caldo casero (sin cebolla ni ajo)': { compra: 'Caldo casero (300ml)' } },
+  135: {
+    'Pan rallado sin gluten': { compra: 'Pan sin gluten, rallado (10g)' },
+    'Conejo picado (o pavo picado)': { compra: 'Conejo picado (130g)', nota: 'En vez del conejo puede usarse pavo picado.' },
+  },
+  31: { Tinta: { compra: 'Tinta de calamar (1 sobre)' } },
+  43: { 'Placas de canelón': { compra: 'Placas de canelón (4, 30g)' } },
+  25: { Huevos: { compra: 'Huevos (2½)', nota: 'El medio huevo de más es para rebozar.' }, 'AOVE para freír': { compra: 'AOVE (15ml)', nota: 'El aceite es el que absorbe la fritura.' } },
+  34: { 'AOVE para freír': { compra: 'AOVE (15ml)', nota: 'El aceite es el que absorbe la fritura.' } },
+  55: { 'Pollo cocido desmigado': { compra: 'Pechuga de pollo cocida (60g)', nota: 'El pollo puede ser cocido o asado de otro día, desmigado.' } },
   // Hierbas de adorno, sin peso: se leen como condimento (forma que ya usa la app para los aliños).
   129: { 'Cebolleta (solo la parte verde)': { compra: 'Cebolleta, solo la parte verde (condimento)' }, Jengibre: { compra: 'Jengibre (condimento)' } },
 };
@@ -160,6 +245,37 @@ const VERDURA_ANADIDA = {
   },
 };
 
+// Lote 2 (D-126). La línea «Ensalada — 150 g» de la hoja, sin ingredientes, se compra como lechuga y tomate (Javi:
+// «Lechuga — 100 g» + «Tomate — 50 g», sin cebolla). La de 100 g, en la misma proporción. «Ensalada verde», solo
+// lechuga. «Ensalada de tomate y cebolla», lo que dice.
+const ENSALADA = [
+  [/^(Ensalada|Lechuga y tomate) — 150 g$/, ['Lechuga — 100 g', 'Tomate — 50 g']],
+  [/^Ensalada — 100 g$/, ['Lechuga — 65 g', 'Tomate — 35 g']],
+  [/^Ensalada verde — 100 g$/, ['Lechuga — 100 g']],
+  [/^Ensalada de tomate y cebolla — 200 g$/, ['Tomate — 150 g', 'Cebolla — 50 g']],
+];
+const ESCALFADO = 'Escalfa el huevo 3 min en agua a punto de hervir con un chorrito de vinagre y sírvelo encima.';
+// Lote 2 (D-126): líneas de la hoja que cambian (nombre de la línea → nuevas líneas), líneas y pasos que se añaden, y
+// título. El id sigue siendo el del nombre de la hoja.
+const REESCRITO = {
+  // Primeros como plato único: la patata, fija; más pescado; más pollo y el huevo, fijo.
+  44: { cambiar: { Patata: ['Patata — 120 g'] } },
+  14: { cambiar: { Patata: ['Patata — 120 g'] }, paso: [['Si quieres hidrato, acompaña con la patata asada.', 'Acompaña con la patata asada.']] },
+  33: { cambiar: { 'Pescado blanco (merluza o rape)': ['Pescado blanco (merluza o rape) — 150 g'] } },
+  116: { cambiar: { 'Pollo desmigado del caldo': ['Pollo desmigado del caldo — 100 g'], 'Huevo duro': ['Huevo duro — ½'] } },
+  // Primeros con proteína añadida.
+  38: { titulo: 'Judías verdes con tomate y huevo duro', anadir: ['Huevo duro — 2'], antes: ['Cuece los huevos 10 min, enfríalos y pélalos.'], despues: ['Sirve con los huevos duros en cuartos.'] },
+  115: { titulo: 'Judías verdes con jamón y huevo escalfado', anadir: ['Huevo — 1'], despues: [ESCALFADO] },
+  39: { titulo: 'Acelgas con patata, pimentón y huevo escalfado', anadir: ['Huevo — 1'], despues: [ESCALFADO] },
+  114: { titulo: 'Repollo con patatas y lacón', anadir: ['Lacón cocido — 80 g'], despues: ['Calienta el lacón en lonchas en el agua de la verdura los últimos 5 min y sírvelo con ella.'] },
+  // Tortilla de grelos: grelos crudos, cocidos en el paso 1 (la tabla solo tiene grelos crudos).
+  55: { cambiar: { Huevo: ['Huevo — ½', 'Pan rallado — 15 g'] } },
+  132: { titulo: 'Espaguetis sin gluten al pesto de avellanas con pavo', sustituir: [[/\bla pasta\b/g, 'la pasta sin gluten']] },
+  124: { titulo: 'Fideos sin gluten a la cazuela con magro de cerdo', sustituir: [[/\blos fideos\b/g, 'los fideos sin gluten']] },
+  135: { sustituir: [[/\bel pan rallado\b/g, 'el pan sin gluten rallado']] },
+  22: { cambiar: { 'Grelos cocidos y escurridos': ['Grelos — 150 g'] }, paso: [['Pica los grelos cocidos y escúrrelos bien.', 'Cuece los grelos 10 min en agua con sal, escúrrelos bien y pícalos.']] },
+};
+
 const UNIDAD = /^(\d+(?:[.,]\d+)?|½|¼)\s*(g|ml)\b/;
 function lineaCompra(fila, linea, notas) {
   const [crudoNombre, q0 = ''] = linea.split(' — ');
@@ -178,7 +294,7 @@ function lineaCompra(fila, linea, notas) {
   if ((m = q.match(/^(\d+|½|¼)\s*\(/))) return `${nombre} (${m[1]})`;
   if ((m = q.match(/^(½|\d+)\s*cdta\b/))) return `${nombre} (${m[1]} cdita)`;
   if ((m = q.match(/^(½|\d+)\s*cdas?\b/))) return `${nombre} (${m[1]} cda)`;
-  if ((m = q.match(/^(\d+ (?:diente|hoja|pizca|ramita|rodaja|chorrito)s?|unas hebras)/))) return `${nombre} (${m[1]})`;
+  if ((m = q.match(/^(\d+ (?:diente|hoja|pizca|ramita|rodaja|chorrito|puñado)s?|unas hebras|unas hojas)/))) return `${nombre} (${m[1]})`;
   throw new Error(`fila ${fila}: no sé redactar «${linea}»`);
 }
 
@@ -198,19 +314,37 @@ const r1 = (x) => Math.round(x);
 const avisos = [];
 const platos = [];
 for (const fila of FILAS) {
+  if (FUERA[fila]) throw new Error(`fila ${fila}: está fuera (${FUERA[fila]})`);
   const p = hoja.find((x) => x.fila_hoja === fila);
   const [plateType, tempFeel, emoji] = FICHA[fila];
   const notas = [];
   const anadida = VERDURA_ANADIDA[fila];
-  const lineasHoja = [...p.ingredientes_por_racion_crudo];
+  const re = REESCRITO[fila] || {};
+  const lineasHoja = p.ingredientes_por_racion_crudo.flatMap((l) => {
+    const nom = l.split(' — ')[0].trim();
+    if (re.cambiar && re.cambiar[nom]) return re.cambiar[nom];
+    const ens = ENSALADA.find(([rx]) => rx.test(l));
+    return ens ? ens[1] : [l];
+  });
+  for (const nom of Object.keys(re.cambiar || {})) if (!p.ingredientes_por_racion_crudo.some((l) => l.split(' — ')[0].trim() === nom)) throw new Error(`fila ${fila}: no encuentro la línea «${nom}»`);
+  if (re.anadir) lineasHoja.splice(lineasHoja.findIndex((l) => /^(AOVE|Aceite)/.test(l)) >>> 0, 0, ...re.anadir);
   if (anadida) {
     const i = lineasHoja.findIndex((l) => /^Patata —/.test(l));
     if (i < 0) throw new Error(`fila ${fila}: sin patata donde añadir la verdura`);
     lineasHoja.splice(i + 1, 0, ...anadida.lineas);
     if (!p.elaboracion.includes(anadida.paso[0])) throw new Error(`fila ${fila}: no encuentro el paso «${anadida.paso[0]}»`);
   }
-  const elaboracion = anadida ? p.elaboracion.flatMap((x) => (x === anadida.paso[0] ? [].concat(anadida.paso[1]) : [x])) : p.elaboracion;
-  const titulo = (anadida && anadida.titulo) || p.plato;
+  let elaboracion = anadida ? p.elaboracion.flatMap((x) => (x === anadida.paso[0] ? [].concat(anadida.paso[1]) : [x])) : p.elaboracion;
+  for (const [viejo, nuevo] of re.paso || []) {
+    if (!elaboracion.includes(viejo)) throw new Error(`fila ${fila}: no encuentro el paso «${viejo}»`);
+    elaboracion = elaboracion.map((x) => (x === viejo ? nuevo : x));
+  }
+  elaboracion = [...(re.antes || []), ...elaboracion, ...(re.despues || [])];
+  for (const [rx, por] of re.sustituir || []) {
+    if (!elaboracion.some((x) => rx.test(x))) throw new Error(`fila ${fila}: no encuentro ${rx} en la receta`);
+    elaboracion = elaboracion.map((x) => x.replace(rx, por));
+  }
+  const titulo = (anadida && anadida.titulo) || re.titulo || p.plato;
   const compra = lineasHoja.map((l) => lineaCompra(fila, l, notas)).filter(Boolean);
   const lectura = leerComida({ shopping: compra, p1: '', p2: '' });
   if (lectura.sinCantidad.length) throw new Error(`fila ${fila}: sin cantidad ${lectura.sinCantidad}`);
@@ -251,7 +385,7 @@ for (const fila of FILAS) {
   // Receta: la de la hoja, sin las frases «sin ajo», más las notas. En un plato
   // sin gluten («Sí») cuya compra lleva pan sin gluten, el pan de la receta es ese.
   const panSG = /^Sí/.test(p.sin_gluten) && compra.some((l) => /^Pan sin gluten/.test(l));
-  const receta = [...elaboracion, ...notas].map((s) => s.replace(/,? sin ajo\b/gi, '').replace(/\s{2,}/g, ' '))
+  const receta = [...elaboracion, ...notas].map((s) => s.replace(/\s*\(sin ajo\)|,? sin ajo\b/gi, '').replace(/\s{2,}/g, ' '))
     .map((s) => (panSG ? s.replace(/\bpan\b(?! sin gluten)/g, 'pan sin gluten') : s));
   // p1: los tres primeros ingredientes con peso; p2: el resto, también con su cantidad (las raciones la reescriben).
   const conPeso = compra.filter((l) => !INGREDIENTES[reconocer(l.replace(/\s*\(.*$/, ''))].despreciable && /\(/.test(l) && !/\(condimento\)/.test(l));
@@ -288,7 +422,7 @@ for (const fila of FILAS) {
       familiar: true,
     },
     content: { p1, p2, shopping: compra, recipe: receta },
-    engine2: { rol: 'rotativo', batchable, leftoverQuality, shelfLifeDays, energiaCocina, momento, tempFeel, plateType },
+    engine2: { rol: 'rotativo', batchable, leftoverQuality, shelfLifeDays, energiaCocina, momento, tempFeel, plateType, ...(esOcasional(p) ? { ocasional: true } : {}) },
   });
   if (orden.length > 1) avisos.push(`fila ${fila} ${p.plato}: claveP ${claveP} (${orden.map(([k, v]) => `${k} ${v.toFixed(1)} g`).join(', ')}; la segunda, a un ${Math.round(100 * (1 - orden[1][1] / orden[0][1]))} % de la primera)`);
 }
@@ -297,14 +431,15 @@ const ids = new Set();
 for (const c of platos) { if (ids.has(c.identity.id)) throw new Error(`id repetido ${c.identity.id}`); ids.add(c.identity.id); }
 
 const cabecera = `/* ────────────────────────────────────────────────────────────────
- * RECETARIOS_COMBOS.js — platos de los recetarios, lote 1 (2026-12-16)
+ * RECETARIOS_COMBOS.js — platos de los recetarios, lotes 1 y 2 (D-124, D-126)
  * ────────────────────────────────────────────────────────────────
  * GENERADO por scripts/recetarios/generar.mjs a partir de
  * scripts/recetarios/platos-nuevos.json. No editar a mano: se cambia el
  * generador o la hoja y se vuelve a generar.
  *
  * Forma de FREEFORM_COMBOS.js v3.2 (lo que la app sabe componer) más:
- *   - engine2: la ficha de engine2 (schema.js), como en PLATOS_DIETA.js.
+ *   - engine2: la ficha de engine2 (schema.js), como en PLATOS_DIETA.js;
+ *     «ocasional: true» en los que la hoja marca «Ocasional» (D-126).
  *   - grupo: grupo de variantes (GRUPOS_VARIANTES.js), si tiene.
  *   - identity.verdura: ejes de verdura (verduraVocabulary.json).
  *   - recetarios: de dónde sale (fila de la hoja, fuente, relación) y qué

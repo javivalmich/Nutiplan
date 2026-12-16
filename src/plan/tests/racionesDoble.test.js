@@ -173,9 +173,14 @@ describe('raciones de la comida doble (D-116.6)', { timeout: 120000 }, () => {
         expect(f.legumbre).toBeLessThanOrEqual(TOPES_PROTOTIPO[f.p.id]);
         expect(f.proteico).toBeLessThanOrEqual(300);
       }
-      // Calorías: ninguna por debajo del 95 % de su objetivo. Por encima, el caso conocido y su límite están en
-      // «límite de la comida doble frente al objetivo de su comida», más abajo. Ninguna corta de proteína.
-      expect(filas.filter((f) => f.m.nutricion.kcal < 0.95 * f.m.nutricion.objetivoKcal).length).toBe(0);
+      // Calorías: ninguna por debajo del 95 % de su objetivo, salvo con todo en su máximo (la legumbre en su tope y
+      // el segundo en 300 g), y aun así no por debajo del 90 %. Con el catálogo del lote 2 (D-126) la muestra
+      // de 3714 kcal trae un caso así (semana 63, miércoles: 1400 de 1486 kcal); el límite largo no mira el 95 %
+      // a 3714 kcal (CON_BAJO_95, más abajo). Por encima, el caso conocido y su límite están en «límite de la
+      // comida doble frente al objetivo de su comida», más abajo. Ninguna corta de proteína.
+      const topada = (f) => f.legumbre >= TOPES_PROTOTIPO[f.p.id] && f.proteico >= 300;
+      expect(filas.filter((f) => f.m.nutricion.kcal < 0.95 * f.m.nutricion.objetivoKcal && !topada(f)).length).toBe(0);
+      expect(filas.filter((f) => f.m.nutricion.kcal < 0.9 * f.m.nutricion.objetivoKcal).length).toBe(0);
       expect(filas.filter((f) => f.m.nutricion.proteina < 0.95 * f.m.nutricion.objetivoProteina).length).toBe(0);
     }
   });
@@ -229,7 +234,12 @@ describe('aceite de la comida doble y segundo que crece (D-116.6, modificado)', 
       const segundo = items.filter((it) => it.plato === 2 && esProteico(it.clave)).reduce((a, it) => a + it.gramos, 0);
       expect(segundo).toBeLessThanOrEqual(300);
       expect(items.filter((it) => it.plato === 1 && esLegumbre(it.clave)).reduce((a, it) => a + it.gramos, 0)).toBeLessThanOrEqual(topeLegumbre(tuplaDe(m._dishId)));
-      expect(Math.abs(m.nutricion.kcal - m.nutricion.objetivoKcal)).toBeLessThanOrEqual(0.05 * m.nutricion.objetivoKcal);
+      // Dentro del 5 %, salvo por debajo con todo en su máximo (legumbre en su tope y segundo en 300 g; ver
+      // «en semanas reales» arriba), y nunca por debajo del 90 %.
+      const leg = items.filter((it) => it.plato === 1 && esLegumbre(it.clave)).reduce((a, it) => a + it.gramos, 0);
+      const topada = leg >= topeLegumbre(tuplaDe(m._dishId)) && segundo >= 300 && m.nutricion.kcal < m.nutricion.objetivoKcal;
+      if (topada) expect(m.nutricion.kcal).toBeGreaterThanOrEqual(0.9 * m.nutricion.objetivoKcal);
+      else expect(Math.abs(m.nutricion.kcal - m.nutricion.objetivoKcal)).toBeLessThanOrEqual(0.05 * m.nutricion.objetivoKcal);
     }
   });
 

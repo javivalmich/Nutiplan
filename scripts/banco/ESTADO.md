@@ -21,9 +21,13 @@
 
 59 platos en `src/data/RECETARIOS_COMBOS.js`, grupos de variantes, filtros y especies nuevas (D-124), fusionado con squash en `c1d7f94`. Los 77 platos que no entraron, con su motivo y lo decidido: `scripts/recetarios/fuera-lote1.md`. Siguen pendientes los falsos positivos de los filtros (champiñones, repollo, «lomo» en pescados, «cocido», «albóndigas de pescado»).
 
-## Rama `motor/fix-fodmap-frase` (2026-12-17, sin merge)
+## SIBO sin ajo (PR #39, en `main` desde el 2026-12-17)
 
-SIBO: el ajo se quita sin sustituto y solo el trozo del ajo (D-125, revierte D-113). Después, y en otro PR, el lote 2 de los recetarios (ocasionales, primeros con proteína, entradas BEDCA nuevas), con `bedca.json` de OneDrive en solo lectura, nunca en el repo.
+D-125, fusionado con squash en `e0ea1d9`.
+
+## Rama `datos/platos-recetarios-lote2` (2026-12-17, sin merge)
+
+Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
 
 
 - **Gusto por cocinar y tiempo disponible:** hoy no influyen en comidas ni cenas de engine2. Falta etiquetar los platos como cotidianos o de fin de semana (propuesta sin pesos en `medicion/investigacion-cuestionario.md`, punto 2).

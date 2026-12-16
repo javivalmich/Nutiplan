@@ -35,14 +35,22 @@ function infracciones(plan) {
   return out;
 }
 
-describe('el tope de pescado cede ante una infracción de D-099.3 (sibo-2000)', { timeout: 300000 }, () => {
+// Con el catálogo del lote 2 (D-126), sibo-2000 tiene variedad de sobra y el tope no llega a ceder en las semanas
+// 60-140: que el mecanismo actúa se prueba con el catálogo sin recetarios; las reglas, con los dos.
+const SIN_RECETARIOS = catalogoApp().filter((d) => !d.id.startsWith('rec_'));
+function semanasDe(catalogo) {
   const semanas = [];
   let ant = null;
   for (let w = 60; w <= 140; w++) {
-    const p = generarPlan(clonar(SIBO), 2000, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'banco-sibo-2000', saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w) });
+    const p = generarPlan(clonar(SIBO), 2000, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'banco-sibo-2000', saveMealMemory: () => {}, platosRecientes: platosRecientesPara(ant, w - 1, w), ...(catalogo ? { catalogo } : {}) });
     semanas.push({ w, p });
     ant = p;
   }
+  return semanas;
+}
+
+describe.each([['catálogo actual', null], ['catálogo sin recetarios', SIN_RECETARIOS]])('el tope de pescado cede ante una infracción de D-099.3 (sibo-2000, %s)', { timeout: 300000 }, (nombre, catalogo) => {
+  const semanas = semanasDe(catalogo);
 
   it('ninguna semana incumple D-099.3 por especie (antes, las semanas 106 y 135)', () => {
     expect(semanas.flatMap(({ w, p }) => infracciones(p).map((x) => `semana ${w}: ${x}`))).toEqual([]);
@@ -50,6 +58,7 @@ describe('el tope de pescado cede ante una infracción de D-099.3 (sibo-2000)', 
 
   it('el tope cede alguna vez, con su causa, y solo entonces la semana pasa de 3 platos de pescado', () => {
     const ceden = semanas.filter(({ p }) => p.decisionLog.some((e) => e.causa === 'tope_pescado_semana_cede_d099'));
+    if (nombre === 'catálogo actual') return expect(semanas.every(({ p }) => especiesPorDia(p).flat().filter((e) => ESPECIES_PESCADO_MARISCO.has(e)).length <= 3 || ceden.some((x) => x.p === p))).toBe(true);
     expect(ceden.length).toBeGreaterThan(0);
     for (const { w, p } of semanas) {
       const pescados = especiesPorDia(p).flat().filter((e) => ESPECIES_PESCADO_MARISCO.has(e)).length;

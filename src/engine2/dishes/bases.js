@@ -43,7 +43,7 @@ function vistaSegura(dish) {
 const NOMBRE = {
   garbanzos: /garbanzo|hummus/i,
   alubias: /alubias blancas|fabada/i,
-  pollo: /pollo/i,
+  pollo: /\bpollo/i, // «repollo» no es pollo (D-126)
   pavo: /pavo/i,
   ternera: /ternera/i,
   cerdo: /cerdo|lomo/i,

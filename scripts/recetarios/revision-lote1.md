@@ -47,7 +47,7 @@ Reglas: energiaCocina por el tiempo (≤30 min bajo, ≤75 medio, más alto). le
 
 | Fila | Plato | Momento | plateType | claveP | tempFeel | batchable | leftoverQuality | shelfLifeDays | energiaCocina | Grupo |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | Potaje de garbanzos con espinacas y bacalao | comida | legumbre | bacalao | muy_caliente | false (prov.) | baja (prov.) | 1 (prov.) | bajo | — |
+| 2 | Potaje de garbanzos con espinacas y bacalao | comida | legumbre | garbanzos | muy_caliente | false (prov.) | baja (prov.) | 1 (prov.) | bajo | — |
 | 3 | Judías pintas con arroz | comida | legumbre | alubias | muy_caliente | false | alta | 3 | alto | — |
 | 6 | Redondo de ternera en su salsa con arroz blanco | comida | en_salsa | ternera | caliente | false (prov.) | baja (prov.) | 1 (prov.) | alto | redondo_de_ternera_en_su_salsa_con_arroz_blanco |
 | 8 | Albóndigas de ternera en salsa con arroz | comida | en_salsa | ternera | caliente | false (prov.) | baja (prov.) | 1 (prov.) | medio | — |

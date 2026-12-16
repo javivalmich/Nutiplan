@@ -9,7 +9,7 @@ import { validateDish, PLATE_TYPES } from '../../engine2/dishes/schema.js';
 import { resolveDishComposition } from '../../engine2/dishes/compositionResolver.js';
 import { leerComida, reconocer } from '../medidor/leerComida.js';
 import { INGREDIENTES } from '../../engine2/nutrientes/ingredientes.js';
-import { intoleranciasDe } from '../engine2App.js';
+import { intoleranciasDe, filtrarCatalogo } from '../engine2App.js';
 import { catalogoApp } from '../catalogo.js';
 import { componerPlato } from '../textos/componer.js';
 import { ajustarDia } from '../racionesApp.js';
@@ -54,10 +54,23 @@ describe('RECETARIOS_COMBOS: forma', () => {
   });
 
   it('claveP: la proteína que más aporta según la tabla, en los platos mixtos', () => {
-    expect(fila(2).identity.protein).toBe('bacalao'); // 14,6 g frente a 14,4 g de los garbanzos
+    // Potaje: bacalao 14,6 g y garbanzos 14,4 g. A menos del 10 %, manda la que define el plato (Javi, 2026-12-17).
+    expect(fila(2).identity.protein).toBe('garbanzos');
+    expect(fila(2).identity.proteinType).toBe('legumbre');
     expect(fila(24).identity.protein).toBe('huevo');
     expect(fila(57).identity.protein).toBe('huevo');
     expect(fila(28).identity.protein).toBe('lubina'); // especie propia; su composición, la de la corvina
+  });
+
+  it('el potaje con bacalao sigue fuera para quien no toma pescado y para vegetarianos, y no va a la cena', () => {
+    const c = fila(2);
+    expect(intoleranciasDe(meal(c), { intolerances: ['pescado'] })).toContain('pescado');
+    expect(intoleranciasDe(meal(c), { intolerances: [], dieta: 'vegetariana' }).length).toBeGreaterThan(0);
+    expect(c.engine2.momento).toEqual(['comida']);
+    const quitado = (perfil) => filtrarCatalogo(catalogoApp(), perfil, 2000, {}).quitados.some((q) => q.id === c.identity.id);
+    expect(quitado({ intolerances: ['pescado'], eliminatedFoods: [] })).toBe(true);
+    expect(quitado({ intolerances: [], eliminatedFoods: [], dieta: 'vegetariana' })).toBe(true);
+    expect(quitado({ intolerances: [], eliminatedFoods: [], dieta: 'vegana' })).toBe(true);
   });
 
   it('checkDuplicates: las variantes declaradas no son duplicado', () => {

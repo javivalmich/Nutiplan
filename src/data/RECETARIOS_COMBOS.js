@@ -29,19 +29,14 @@ export const RECETARIOS_COMBOS = congelar([
       ],
       "relacion": "Nuevo",
       "sinGluten": "Sí",
-      "frecuencia": "Semanal",
-      "provisional": [
-        "leftoverQuality",
-        "shelfLifeDays",
-        "batchable"
-      ]
+      "frecuencia": "Semanal"
     },
     "identity": {
       "id": "rec_potaje_de_garbanzos_con_espinacas_y_bacalao",
       "title": "Potaje de garbanzos con espinacas y bacalao",
       "emoji": "🥘",
-      "protein": "bacalao",
-      "proteinType": "pescado",
+      "protein": "garbanzos",
+      "proteinType": "legumbre",
       "plateType": "legumbre",
       "tags": [
         "recetarios",
@@ -63,7 +58,7 @@ export const RECETARIOS_COMBOS = congelar([
       "energyDensity": "medium"
     },
     "scaling": {
-      "primario": "bacalao",
+      "primario": "garbanzos",
       "secundario": null,
       "noEscalar": [],
       "minScaleFactor": 0.6,
@@ -110,9 +105,9 @@ export const RECETARIOS_COMBOS = congelar([
     },
     "engine2": {
       "rol": "rotativo",
-      "batchable": false,
-      "leftoverQuality": "baja",
-      "shelfLifeDays": 1,
+      "batchable": true,
+      "leftoverQuality": "alta",
+      "shelfLifeDays": 3,
       "energiaCocina": "bajo",
       "momento": [
         "comida"
@@ -1541,10 +1536,10 @@ export const RECETARIOS_COMBOS = congelar([
       "familiar": true
     },
     "content": {
-      "p1": "Merluza, rodajas o lomo (160g) · Patata (200g) · Cebolla (40g)",
+      "p1": "Merluza, rodajas (160g) · Patata (200g) · Cebolla (40g)",
       "p2": "AOVE (12ml)",
       "shopping": [
-        "Merluza, rodajas o lomo (160g)",
+        "Merluza, rodajas (160g)",
         "Patata (200g)",
         "Cebolla (40g)",
         "Ajo (1 diente)",

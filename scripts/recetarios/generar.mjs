@@ -85,6 +85,13 @@ const PROTEINA = {
   pavo_pechuga: 'pavo', huevo: 'huevo', merluza: 'merluza', bacalao: 'bacalao', dorada: 'dorada', corvina: 'corvina',
   sardina: 'sardinas', bonito: 'bonito', atun_conserva: 'atun', salmon: 'salmon', gambas: 'gambas', mejillon: 'mejillones',
 };
+// Cómo nombra el plato a cada proteína (para la regla del 10 %).
+const EN_NOMBRE = {
+  garbanzos: /garbanzo/, alubias: /alubia|jud[ií]as (pintas|blancas)/, lentejas: /lenteja/, ternera: /ternera|carne/, cerdo: /cerdo|lomo/,
+  conejo: /conejo/, pollo: /pollo/, pavo: /pavo/, huevo: /huevo|tortilla|revuelto/, merluza: /merluza|pescado/, bacalao: /bacalao/,
+  dorada: /dorada/, corvina: /lubina|corvina/, sardinas: /sardina/, bonito: /bonito/, atun: /at[uú]n/, salmon: /salm[oó]n/,
+  gambas: /gamba/, mejillones: /mejill[oó]n/,
+};
 const TIPO = {
   garbanzos: 'legumbre', alubias: 'legumbre', lentejas: 'legumbre', ternera: 'carne', cerdo: 'carne', conejo: 'carne',
   pollo: 'ave', pavo: 'ave', huevo: 'huevo', merluza: 'pescado', bacalao: 'pescado', dorada: 'pescado', lubina: 'pescado',
@@ -117,6 +124,7 @@ const LINEA = {
   72: { 'Cinta de lomo': { compra: 'Lomo de cerdo, cinta (130g)', nota: 'La cinta de lomo se hace en pieza y se sirve en filetes, 130 g por ración.' } },
   95: { 'Dorada o besugo': { compra: 'Dorada o besugo (1 pieza de 300g, unos 160g limpios)' } },
   104: { Mejillones: { compra: 'Mejillones (500g con concha, unos 100g limpios)' } },
+  48: { 'Merluza (rodajas o lomo)': { compra: 'Merluza, rodajas (160g)' } },
   64: { 'Pieza de ternera para asar (babilla o redondo)': { compra: 'Ternera para asar, babilla o redondo (140g)', nota: 'La ternera se asa en pieza y se sirve en filetes, 140 g por ración.' } },
   82: { 'Pollo asado del día anterior': { compra: 'Pechuga de pollo cocida o asada (130g)', nota: 'Puede ser pollo asado del día anterior.' } },
   83: { 'Ensalada de tomate': { compra: 'Tomate (150g)', nota: 'Acompaña con el tomate en ensalada.' } },
@@ -179,8 +187,15 @@ for (const fila of FILAS) {
     tot.kcal += c.kcal * f; tot.P += c.proteina * f; tot.F += c.grasa * f; tot.C += c.hidratos * f;
     if (PROTEINA[it.clave]) protPorClave[it.clave] = (protPorClave[it.clave] || 0) + c.proteina * f;
   }
-  const [claveMax] = Object.entries(protPorClave).sort((a, b) => b[1] - a[1])[0];
-  let claveP = PROTEINA[claveMax];
+  // La que más aporta; si otra se queda a menos del 10 % (decisión de Javi del
+  // 2026-12-17), manda la que define el plato: la que el nombre dice primero.
+  const porProteina = {};
+  for (const [k, v] of Object.entries(protPorClave)) porProteina[PROTEINA[k]] = (porProteina[PROTEINA[k]] || 0) + v;
+  const orden = Object.entries(porProteina).sort((x, y) => y[1] - x[1]);
+  const cerca = orden.filter(([, v]) => v >= 0.9 * orden[0][1]).map(([k]) => k);
+  const enNombre = (k) => { const m = p.plato.toLowerCase().match(EN_NOMBRE[k] || /$^/); return m ? m.index : Infinity; };
+  let claveP = cerca.length > 1 ? [...cerca].sort((x, y) => enNombre(x) - enNombre(y))[0] : orden[0][0];
+  if (cerca.length > 1) avisos.push(`fila ${fila} ${p.plato}: diferencia de proteína menor del 10 % (${cerca.join(', ')}): manda ${claveP}, que el nombre dice primero`);
   if (claveP === 'corvina' && /lubina/i.test(p.plato)) claveP = 'lubina';
   const proteinType = TIPO[claveP];
   // Verdura del plato (ejes de verduraVocabulary.json): la que lleva 40 g o más; la cebolla, solo si pasa de 100 g.
@@ -238,7 +253,7 @@ for (const fila of FILAS) {
     content: { p1, p2, shopping: compra, recipe: receta },
     engine2: { rol: 'rotativo', batchable, leftoverQuality, shelfLifeDays, energiaCocina, momento, tempFeel, plateType },
   });
-  if (Object.keys(protPorClave).length > 1) avisos.push(`fila ${fila} ${p.plato}: claveP ${claveP} (${Object.entries(protPorClave).map(([k, v]) => `${k} ${v.toFixed(1)} g`).join(', ')})`);
+  if (orden.length > 1) avisos.push(`fila ${fila} ${p.plato}: claveP ${claveP} (${orden.map(([k, v]) => `${k} ${v.toFixed(1)} g`).join(', ')}; la segunda, a un ${Math.round(100 * (1 - orden[1][1] / orden[0][1]))} % de la primera)`);
 }
 
 const ids = new Set();

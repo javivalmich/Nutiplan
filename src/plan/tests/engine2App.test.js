@@ -121,7 +121,7 @@ describe('generarPlanEngine2 — intolerancias y alimentos eliminados', () => {
     const p = plan({ eliminatedFoods: ['pollo'] });
     for (const m of comidasYCenas(p)) {
       if (m._spec && m._spec.isFree) continue;
-      expect([m.title, m.p1, ...(m.shopping || [])].join(' ')).not.toMatch(/pollo/i);
+      expect([m.title, m.p1, ...(m.shopping || [])].join(' ')).not.toMatch(/\bpollo/i); // palabra completa: «repollo» no es pollo
     }
   });
 });

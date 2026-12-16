@@ -9,6 +9,7 @@
 //     literal (decisión de Javi).
 //   - «habas»: también las habitas.
 //   - «soja»: también edamame, tofu, tempeh y miso.
+// La búsqueda es por palabra completa (ver eliminadoEn).
 //   - «legumbres»: lo mismo que la intolerancia a legumbres (alergenos.js), con sus excepciones (judías verdes,
 //     brotes de soja).
 import { alergenosDeTexto } from '../engine2/nutrientes/alergenos.js';
@@ -23,11 +24,35 @@ const SINONIMOS = Object.freeze([
   [/^soja$/, (t) => /soja|edamame|tofu|tempeh|\bmiso\b/.test(t)],
 ]);
 
+// Palabra completa, no trozo (encargo «quitar ingredientes», paso 1): antes «ajo» quitaba también «queso bajo en
+// grasa» y las «patatas gajo». Cuentan el singular y el plural («huevo», «huevos»; «guisantes», «guisante») y los
+// diminutivos en -illo/-ito («ajillo», «tomatitos»), y algunos derivados que no salen de la regla.
+const LETRA = 'a-z\u00f1';
+const escapar = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function formas(w) {
+  const sing = /es$/.test(w) && w.length > 4 ? [w.slice(0, -2), w.slice(0, -1)] : /s$/.test(w) && w.length > 3 ? [w.slice(0, -1)] : [];
+  const out = new Set([w, ...sing]);
+  for (const b of [w, ...sing]) {
+    out.add(`${b}s`); out.add(`${b}es`);
+    if (/[aeo]$/.test(b)) for (const d of ['illo', 'illa', 'ito', 'ita']) { out.add(b.slice(0, -1) + d); out.add(`${b.slice(0, -1)}${d}s`); }
+  }
+  return [...out];
+}
+const DERIVADOS = Object.freeze({ cebolla: /encebollad[oa]s?/ });
+function palabraEn(t, p) {
+  const ws = p.split(/\s+/);
+  const cuerpo = ws.map((w) => `(?:${formas(w).map(escapar).join('|')})`).join('\\s+');
+  const re = new RegExp(`(^|[^${LETRA}])${cuerpo}(?=[^${LETRA}]|$)`);
+  return re.test(t);
+}
+
 /** ¿Quita la palabra que escribió el usuario un plato con este texto? */
 export function eliminadoEn(texto, palabra) {
   const p = norm(palabra);
   if (!p) return false;
   const t = norm(texto);
-  if (t.includes(p)) return true;
+  if (palabraEn(t, p)) return true;
+  const sing = formas(p);
+  if (sing.some((x) => DERIVADOS[x] && DERIVADOS[x].test(t))) return true;
   return SINONIMOS.some(([re, quita]) => re.test(p) && quita(t, String(texto || '')));
 }

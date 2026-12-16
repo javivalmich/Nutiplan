@@ -5170,7 +5170,7 @@ Contexto
 - D-113 hacía que, con SIBO, el aceite aromatizado con ajo sustituyera al aceite de cocinar del plato, para que no hubiera dos aceites.
 
 Por qué revierte D-113
-Javi decide que, para SIBO, el ajo se quite sin sustituto y se cocine con el AOVE normal del plato: no se usa aceite aromatizado con ajo, ni como sustituto ni en el texto. Sin aceite aromatizado no queda nada que sustituir. El problema que resolvía D-113 (una segunda ración de aceite sin cantidad) no vuelve, porque la adaptación ya no añade ni cambia ningún aceite: el del plato se queda con su nombre y su cantidad. Se retira el código de D-113 (sustitución en la compra y texto coherente con ella).
+La guía de la AEG (Asociación Española de Gastroenterología) de dieta baja en FODMAP dice que con SIBO no se debe ingerir ni cocinar con ajo. Por eso Javi decide que, para SIBO, el ajo se quite sin sustituto y se cocine con el AOVE normal del plato, en vez de usar aceite aromatizado con ajo: no se usa ni como sustituto ni en el texto. Sin aceite aromatizado no queda nada que sustituir. El problema que resolvía D-113 (una segunda ración de aceite sin cantidad) no vuelve, porque la adaptación ya no añade ni cambia ningún aceite: el del plato se queda con su nombre y su cantidad. Se retira el código de D-113 (sustitución en la compra y texto coherente con ella).
 
 Decisión
 1. Con SIBO, el ajo se quita sin sustituto. En la compra se quitan las líneas que solo son ajo («Ajo (2 dientes)», «Ajo en polvo»); de «Ajo y perejil» queda «Perejil» (antes se perdía la línea entera). El aceite de cocinar no se toca: el AOVE sigue siendo AOVE, el girasol sigue siendo girasol.

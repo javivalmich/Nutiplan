@@ -1297,7 +1297,7 @@ export const RECETARIOS_COMBOS = congelar([
     },
     "identity": {
       "id": "rec_pollo_asado_al_limon_con_patatas",
-      "title": "Pollo asado al limón con patatas",
+      "title": "Pollo asado al limón con patatas y verduras",
       "emoji": "🍗",
       "protein": "pollo",
       "proteinType": "ave",
@@ -1309,13 +1309,16 @@ export const RECETARIOS_COMBOS = congelar([
       "containsGluten": false,
       "glutenFreeAdaptable": false,
       "containsLactosa": false,
-      "verdura": []
+      "verdura": [
+        "pimientos",
+        "calabacin"
+      ]
     },
     "nutrition": {
-      "baseKcal": 420,
-      "baseP": 43,
-      "baseF": 16,
-      "baseC": 25,
+      "baseKcal": 451,
+      "baseP": 45,
+      "baseF": 17,
+      "baseC": 30,
       "energyDensity": "medium"
     },
     "scaling": {
@@ -1343,12 +1346,14 @@ export const RECETARIOS_COMBOS = congelar([
       "familiar": true
     },
     "content": {
-      "p1": "Muslo de pollo (200g con hueso) · Patata (150g) · Cebolla (50g)",
-      "p2": "AOVE (10ml)",
+      "p1": "Muslo de pollo (200g con hueso) · Patata (150g) · Pimiento rojo (60g)",
+      "p2": "Calabacín (80g) · Cebolla (50g) · AOVE (10ml)",
       "shopping": [
         "Muslo de pollo (200g con hueso)",
         "Limón (½)",
         "Patata (150g)",
+        "Pimiento rojo (60g)",
+        "Calabacín (80g)",
         "Cebolla (50g)",
         "Romero o tomillo (1 pizca)",
         "Vino blanco (30ml)",
@@ -1356,7 +1361,7 @@ export const RECETARIOS_COMBOS = congelar([
       ],
       "recipe": [
         "Marina el pollo con el zumo de limón, las hierbas y sal 15 min.",
-        "Pon en la bandeja la patata y la cebolla en rodajas, y el pollo encima.",
+        "Pon en la bandeja la patata y la cebolla en rodajas, el pimiento rojo en tiras y el calabacín en rodajas, y el pollo encima.",
         "Riega con el vino y hornea a 200 °C 45 min, regando a mitad."
       ]
     },
@@ -1490,7 +1495,7 @@ export const RECETARIOS_COMBOS = congelar([
     "grupo": "grupo_merluza_a_la_gallega_con_cachelos",
     "identity": {
       "id": "rec_merluza_a_la_gallega_con_cachelos",
-      "title": "Merluza a la gallega con cachelos",
+      "title": "Merluza a la gallega con cachelos y judías verdes",
       "emoji": "🐟",
       "protein": "merluza",
       "proteinType": "pescado",
@@ -1502,13 +1507,15 @@ export const RECETARIOS_COMBOS = congelar([
       "containsGluten": false,
       "glutenFreeAdaptable": false,
       "containsLactosa": false,
-      "verdura": []
+      "verdura": [
+        "judias"
+      ]
     },
     "nutrition": {
-      "baseKcal": 386,
-      "baseP": 32,
-      "baseF": 14,
-      "baseC": 33,
+      "baseKcal": 414,
+      "baseP": 34,
+      "baseF": 15,
+      "baseC": 36,
       "energyDensity": "medium"
     },
     "scaling": {
@@ -1536,11 +1543,12 @@ export const RECETARIOS_COMBOS = congelar([
       "familiar": true
     },
     "content": {
-      "p1": "Merluza, rodajas (160g) · Patata (200g) · Cebolla (40g)",
-      "p2": "AOVE (12ml)",
+      "p1": "Merluza, rodajas (160g) · Patata (200g) · Judías verdes (100g)",
+      "p2": "Cebolla (40g) · AOVE (12ml)",
       "shopping": [
         "Merluza, rodajas (160g)",
         "Patata (200g)",
+        "Judías verdes (100g)",
         "Cebolla (40g)",
         "Ajo (1 diente)",
         "Pimentón dulce (1 cdita)",
@@ -1548,7 +1556,7 @@ export const RECETARIOS_COMBOS = congelar([
         "AOVE (12ml)"
       ],
       "recipe": [
-        "Cuece la patata en rodajas gruesas con la cebolla y el laurel, 15 min.",
+        "Cuece la patata en rodajas gruesas con la cebolla y el laurel, 15 min; a los 5 min, añade las judías verdes troceadas.",
         "Añade la merluza y cuece 5–6 min más; escurre.",
         "Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón (la ajada).",
         "Riega el pescado y las patatas con la ajada."
@@ -2475,13 +2483,16 @@ export const RECETARIOS_COMBOS = congelar([
       "containsGluten": false,
       "glutenFreeAdaptable": false,
       "containsLactosa": false,
-      "verdura": []
+      "verdura": [
+        "zanahoria",
+        "pimientos"
+      ]
     },
     "nutrition": {
-      "baseKcal": 358,
-      "baseP": 32,
-      "baseF": 14,
-      "baseC": 25,
+      "baseKcal": 396,
+      "baseP": 33,
+      "baseF": 15,
+      "baseC": 32,
       "energyDensity": "medium"
     },
     "scaling": {
@@ -2509,11 +2520,13 @@ export const RECETARIOS_COMBOS = congelar([
       "familiar": true
     },
     "content": {
-      "p1": "Ternera para asar, babilla o redondo (140g) · Patata (150g) · Cebolla (50g)",
-      "p2": "AOVE (10ml)",
+      "p1": "Ternera para asar, babilla o redondo (140g) · Patata (150g) · Zanahoria (60g)",
+      "p2": "Pimiento rojo (60g) · Cebolla (50g) · AOVE (10ml)",
       "shopping": [
         "Ternera para asar, babilla o redondo (140g)",
         "Patata (150g)",
+        "Zanahoria (60g)",
+        "Pimiento rojo (60g)",
         "Cebolla (50g)",
         "Ajo (1 diente)",
         "Vino blanco (30ml)",
@@ -2522,7 +2535,7 @@ export const RECETARIOS_COMBOS = congelar([
       ],
       "recipe": [
         "Unta la pieza con aceite, sal y romero y dórala entera.",
-        "Ponla en una bandeja sobre la patata y la cebolla en rodajas, riega con el vino.",
+        "Ponla en una bandeja sobre la patata, la cebolla y la zanahoria en rodajas y el pimiento rojo en tiras, y riega con el vino.",
         "Hornea a 180 °C 40–50 min y deja reposar 10 min antes de cortar.",
         "La ternera se asa en pieza y se sirve en filetes, 140 g por ración."
       ]
@@ -3899,13 +3912,15 @@ export const RECETARIOS_COMBOS = congelar([
       "containsGluten": false,
       "glutenFreeAdaptable": false,
       "containsLactosa": false,
-      "verdura": []
+      "verdura": [
+        "pimientos"
+      ]
     },
     "nutrition": {
-      "baseKcal": 386,
+      "baseKcal": 401,
       "baseP": 32,
-      "baseF": 14,
-      "baseC": 33,
+      "baseF": 15,
+      "baseC": 35,
       "energyDensity": "medium"
     },
     "scaling": {
@@ -3933,11 +3948,12 @@ export const RECETARIOS_COMBOS = congelar([
       "familiar": true
     },
     "content": {
-      "p1": "Pescado variado, merluza, rape o raya (160g) · Patata (200g) · Cebolla (40g)",
-      "p2": "AOVE (12ml)",
+      "p1": "Pescado variado, merluza, rape o raya (160g) · Patata (200g) · Pimiento verde (50g)",
+      "p2": "Cebolla (40g) · AOVE (12ml)",
       "shopping": [
         "Pescado variado, merluza, rape o raya (160g)",
         "Patata (200g)",
+        "Pimiento verde (50g)",
         "Cebolla (40g)",
         "Ajo (1 diente)",
         "Pimentón dulce (1 cdita)",
@@ -3947,7 +3963,9 @@ export const RECETARIOS_COMBOS = congelar([
       "recipe": [
         "Cuece las patatas con la cebolla y el laurel 15 min.",
         "Añade el pescado en trozos 6 min.",
-        "Sirve con la ajada por encima."
+        "Sofríe el pimiento verde picado en el aceite.",
+        "Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón (la ajada).",
+        "Sirve el pescado y las patatas con la ajada por encima."
       ]
     },
     "engine2": {

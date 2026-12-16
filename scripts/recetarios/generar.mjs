@@ -133,6 +133,33 @@ const LINEA = {
   129: { 'Cebolleta (solo la parte verde)': { compra: 'Cebolleta, solo la parte verde (condimento)' }, Jengibre: { compra: 'Jengibre (condimento)' } },
 };
 
+// Verdura añadida por Javi (2026-12-17) a cuatro platos que no llevaban: sin verdura y solo de comida, el paso 4
+// (verdura del día) los descartaba siempre. Las líneas se añaden tras la patata, en la forma de la hoja; la receta
+// cambia en el paso que lo dice; el nombre, solo donde se indicó. El id sigue siendo el del nombre de la hoja.
+const VERDURA_ANADIDA = {
+  46: {
+    titulo: 'Pollo asado al limón con patatas y verduras',
+    lineas: ['Pimiento rojo — 60 g', 'Calabacín — 80 g'],
+    paso: ['Pon en la bandeja la patata y la cebolla en rodajas, y el pollo encima.', 'Pon en la bandeja la patata y la cebolla en rodajas, el pimiento rojo en tiras y el calabacín en rodajas, y el pollo encima.'],
+  },
+  64: {
+    lineas: ['Zanahoria — 60 g', 'Pimiento rojo — 60 g'],
+    paso: ['Ponla en una bandeja sobre la patata y la cebolla en rodajas, riega con el vino.', 'Ponla en una bandeja sobre la patata, la cebolla y la zanahoria en rodajas y el pimiento rojo en tiras, y riega con el vino.'],
+  },
+  48: {
+    titulo: 'Merluza a la gallega con cachelos y judías verdes',
+    lineas: ['Judía verde — 100 g'],
+    paso: ['Cuece la patata en rodajas gruesas con la cebolla y el laurel, 15 min.', 'Cuece la patata en rodajas gruesas con la cebolla y el laurel, 15 min; a los 5 min, añade las judías verdes troceadas.'],
+  },
+  // La hoja sirve la caldeirada «con la ajada por encima» sin decir cómo se hace: el pimiento se sofríe en el aceite y
+  // la ajada se escribe como en la merluza a la gallega (fila 48), en frase aparte, para que la adaptación a SIBO
+  // cambie el ajo igual que allí y deje el pimiento.
+  94: {
+    lineas: ['Pimiento verde — 50 g'],
+    paso: ['Sirve con la ajada por encima.', ['Sofríe el pimiento verde picado en el aceite.', 'Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón (la ajada).', 'Sirve el pescado y las patatas con la ajada por encima.']],
+  },
+};
+
 const UNIDAD = /^(\d+(?:[.,]\d+)?|½|¼)\s*(g|ml)\b/;
 function lineaCompra(fila, linea, notas) {
   const [crudoNombre, q0 = ''] = linea.split(' — ');
@@ -174,7 +201,17 @@ for (const fila of FILAS) {
   const p = hoja.find((x) => x.fila_hoja === fila);
   const [plateType, tempFeel, emoji] = FICHA[fila];
   const notas = [];
-  const compra = p.ingredientes_por_racion_crudo.map((l) => lineaCompra(fila, l, notas)).filter(Boolean);
+  const anadida = VERDURA_ANADIDA[fila];
+  const lineasHoja = [...p.ingredientes_por_racion_crudo];
+  if (anadida) {
+    const i = lineasHoja.findIndex((l) => /^Patata —/.test(l));
+    if (i < 0) throw new Error(`fila ${fila}: sin patata donde añadir la verdura`);
+    lineasHoja.splice(i + 1, 0, ...anadida.lineas);
+    if (!p.elaboracion.includes(anadida.paso[0])) throw new Error(`fila ${fila}: no encuentro el paso «${anadida.paso[0]}»`);
+  }
+  const elaboracion = anadida ? p.elaboracion.flatMap((x) => (x === anadida.paso[0] ? [].concat(anadida.paso[1]) : [x])) : p.elaboracion;
+  const titulo = (anadida && anadida.titulo) || p.plato;
+  const compra = lineasHoja.map((l) => lineaCompra(fila, l, notas)).filter(Boolean);
   const lectura = leerComida({ shopping: compra, p1: '', p2: '' });
   if (lectura.sinCantidad.length) throw new Error(`fila ${fila}: sin cantidad ${lectura.sinCantidad}`);
   // Nutrientes y proteína principal, con la tabla.
@@ -214,7 +251,7 @@ for (const fila of FILAS) {
   // Receta: la de la hoja, sin las frases «sin ajo», más las notas. En un plato
   // sin gluten («Sí») cuya compra lleva pan sin gluten, el pan de la receta es ese.
   const panSG = /^Sí/.test(p.sin_gluten) && compra.some((l) => /^Pan sin gluten/.test(l));
-  const receta = [...p.elaboracion, ...notas].map((s) => s.replace(/,? sin ajo\b/gi, '').replace(/\s{2,}/g, ' '))
+  const receta = [...elaboracion, ...notas].map((s) => s.replace(/,? sin ajo\b/gi, '').replace(/\s{2,}/g, ' '))
     .map((s) => (panSG ? s.replace(/\bpan\b(?! sin gluten)/g, 'pan sin gluten') : s));
   // p1: los tres primeros ingredientes con peso; p2: el resto, también con su cantidad (las raciones la reescriben).
   const conPeso = compra.filter((l) => !INGREDIENTES[reconocer(l.replace(/\s*\(.*$/, ''))].despreciable && /\(/.test(l) && !/\(condimento\)/.test(l));
@@ -222,7 +259,7 @@ for (const fila of FILAS) {
   const aceite = conPeso.filter((l) => /^(AOVE|Aceite)/i.test(l));
   const p1 = principales.slice(0, 3).join(' · ');
   const p2 = [...principales.slice(3), ...aceite].join(' · ');
-  const texto = [p.plato, p1, p2, ...compra, ...receta].join(' · ');
+  const texto = [titulo, p1, p2, ...compra, ...receta].join(' · ');
   const al = alergenosDeTexto(texto);
   const id = `rec_${slug(p.plato)}`.slice(0, 60).replace(/_$/, '');
   platos.push({
@@ -230,7 +267,7 @@ for (const fila of FILAS) {
     recetarios: { fila, fuente: p.fuente, relacion: p.relacion, sinGluten: p.sin_gluten, frecuencia: p.frecuencia, ...(provisional.length ? { provisional } : {}) },
     ...(GRUPO_DE_FILA[fila] ? { grupo: GRUPO_DE_FILA[fila] } : {}),
     identity: {
-      id, title: p.plato, emoji, protein: claveP, proteinType, plateType,
+      id, title: titulo, emoji, protein: claveP, proteinType, plateType,
       tags: ['recetarios', p.familia],
       containsGluten: al.has('gluten'),
       glutenFreeAdaptable: /^Adaptable/.test(p.sin_gluten),

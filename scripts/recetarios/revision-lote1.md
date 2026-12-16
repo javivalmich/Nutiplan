@@ -60,9 +60,9 @@ Reglas: energiaCocina por el tiempo (≤30 min bajo, ≤75 medio, más alto). le
 | 28 | Lubina al horno con puerros | cena | pescado_horno | lubina | caliente | false (prov.) | baja (prov.) | 1 (prov.) | medio | — |
 | 35 | Ensalada de patata y mejillones | comida | ensalada | mejillones | frio | false (prov.) | baja (prov.) | 1 (prov.) | bajo | — |
 | 45 | Conejo guisado con almendras y patatas | comida | guiso | conejo | muy_caliente | false (prov.) | baja (prov.) | 1 (prov.) | medio | conejo_guisado_con_almendras_y_patatas |
-| 46 | Pollo asado al limón con patatas | comida | asado | pollo | caliente | false (prov.) | baja (prov.) | 1 (prov.) | medio | — |
+| 46 | Pollo asado al limón con patatas y verduras | comida | asado | pollo | caliente | false (prov.) | baja (prov.) | 1 (prov.) | medio | — |
 | 47 | Paella de pollo y verduras | comida | arroz_plato | pollo | caliente | false | media | 3 | medio | paella_de_pollo_y_verduras |
-| 48 | Merluza a la gallega con cachelos | comida | guiso | merluza | muy_caliente | false (prov.) | baja (prov.) | 1 (prov.) | bajo | merluza_a_la_gallega_con_cachelos |
+| 48 | Merluza a la gallega con cachelos y judías verdes | comida | guiso | merluza | muy_caliente | false (prov.) | baja (prov.) | 1 (prov.) | bajo | merluza_a_la_gallega_con_cachelos |
 | 50 | Pollo en salsa de champiñones con arroz | comida, cena | en_salsa | pollo | caliente | false | alta | 3 | bajo | — |
 | 51 | Lentejas estofadas con verduras | comida | legumbre | lentejas | muy_caliente | false | alta | 3 | medio | lentejas_con_pimenton_con_zanahoria |
 | 52 | Alubias blancas estofadas con verduras | comida | legumbre | alubias | muy_caliente | true | alta | 3 | alto | alubias_blancas_al_ajillo_con_pimientos |

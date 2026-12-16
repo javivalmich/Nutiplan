@@ -5208,3 +5208,54 @@ Medido
 
 Estado resultante
 Una persona con SIBO ve las recetas enteras sin el ajo, cocinadas con el aceite del plato y con la cantidad de la compra.
+
+## D-126 — [2026-12-17] Platos de los recetarios, lote 2: 67 platos, ocasionales y entradas BEDCA nuevas
+
+Decide: Javi (2026-12-17). Rama `datos/platos-recetarios-lote2`. Sigue a D-124; la lista de partida es `scripts/recetarios/fuera-lote1.md`.
+
+Decisión
+1. **Entradas de la tabla** (BEDCA de OneDrive, en solo lectura y sin subirlo; `src/engine2/nutrientes/fuentesBedca.js` e `ingredientes.js`; `composicion.js` regenerada con el mismo `bedca.json`, sha256 `402956be…`):
+   - Las 26 del punto 1a de `fuera-lote1.md`: apio, cerveza, piñones, almejas, pulpo cocido, sepia, vino tinto, costilla de cerdo, cordero (y la costilla de cordero para las chuletillas), vino dulce, pasas, palometa, caballa, jurel, langostinos, naranja, maicena, polenta (harina de maíz), avellanas, kale, rabanitos, brotes verdes (canónigos), trucha, castañas, manzana y alcaparras.
+   - Magro de cerdo → «chuleta, parte magra» (2697). Lacón: la entrada 2274, que ya estaba.
+   - Cocinados: ternera asada (989, el redondo frío), ternera estofada (997, la ropa vieja) y sardinas en aceite (2632).
+   - **Arroz cocido:** «Arroz, hervido» (2661) de BEDCA trae valores de arroz seco (392 kcal con un 4 % de agua). Se calcula como receta: arroz seco (2660) cocido, 100 g dan 275 g (140 kcal por 100 g). Pendiente del visto bueno de Javi.
+   - Alcaparras: despreciables (1 cdita, 4 g), como el vino blanco y el eneldo.
+   - Cerveza y vinos cuentan su energía pero son fijos en las raciones (grupo condimento). La maicena es fija como la harina (`SIEMPRE_FIJO` de `raciones.js`).
+2. **Lector** (`leerComida.js`): tinta de calamar como condimento, sin gramos de proteína; habas tiernas → habitas; placas de canelón → pasta seca; las especies y entradas nuevas.
+3. **Platos (67, `generar.mjs`).** 126 en total.
+   - Los 39 del lote 2. Las empanadillas de atún (60) se quedan fuera, con los ocasionales, sin hojaldre para las obleas.
+   - Los 15 ocasionales del lote 1.
+   - Los 5 que pedían un ingrediente cocinado. La tortilla de grelos se escribe con grelos crudos, cocidos en el paso 1.
+   - Primeros como plato único:
+     - Tal cual o con más proteína: lomo con manzanas (44) y chuletillas (14), con la patata fija; sopa de pescado con 150 g de pescado (33); caldo de gallina con 100 g de pollo y el ½ huevo duro fijo (116).
+     - Con proteína añadida: judías verdes con tomate y 2 huevos duros (38), judías verdes con jamón y huevo escalfado (115), acelgas con patata, pimentón y huevo escalfado (39), repollo con patatas y 80 g de lacón (114). El título dice lo añadido; el id es el de la hoja.
+   - Fuera: guisantes con jamón (5, con los primeros pendientes y sin cambiar el motor); calabacines (111) y berenjenas gratinados (112); sopas de verduras (36) y de puerros (37); coliflor (41); alcachofas (113); patatas con almejas (40); pez espada (101).
+   - «Ensalada — 150 g» → lechuga 100 g y tomate 50 g, sin cebolla. «Ensalada — 100 g» → 65 + 35 g, en la misma proporción. «Ensalada verde» → solo lechuga. «Ensalada de tomate y cebolla — 200 g» → tomate 150 g y cebolla 50 g.
+   - Almejas: un 25 % de la concha es carne, como los mejillones. Costilla de cerdo y jarrete, con su carne sin hueso.
+   - Platos «Sí» sin gluten con pasta, fideos o pan rallado: se escriben «X sin gluten» en la compra, la receta y el título («Espaguetis sin gluten al pesto…», «Fideos sin gluten a la cazuela…»), que es lo que lee el filtro de gluten.
+   - Proteína principal (claveP): chorizo, jamón, lacón, cordero, habas y las especies nuevas, cada una con su nombre. El chorizo deja de contar como cerdo: así el cerdo cocinado de un ancla no se aprovecha en unos macarrones con chorizo.
+4. **Ocasionales** (`src/engine2/walk/ocasional.js`). Los 29 platos que la hoja marca «Ocasional» llevan `ocasional: true`. Solo filtros y semilla:
+   - Como mucho 1 por semana entre comidas y cenas.
+   - Cada uno solo en 1 de cada 4 semanas: elegible si `hash(seed + id) % 4 === 0`, y la seed ya es `hash(usuario + semana)`. Regenerar la semana (sufijo `:regenN`) no cambia qué ocasionales son de esa semana.
+   - Si un hueco se queda sin candidatos, el filtro cede antes que repetir un plato (`ocasional_admitido`).
+   - Actúa en los huecos de comida y cena del walk, en el ancla de ingrediente base (`expandWeekArc`) y en la alternativa de la app. La causa queda en la evidencia (`ocasionales: descarta N candidatos…`) o en el log.
+5. **Arreglos que salieron al medir:**
+   - El ancla de pollo tomaba «repollo» como pollo (`llevaBase`: `\bpollo`). Lo destapó el caldo gallego con el catálogo nuevo: un día de aprovechar sin pollo. Afectaba también a dos platos nuevos con repollo.
+   - La cantidad que se guarda del ancla cuenta el magro, la costilla de cerdo y la ternera ya cocinada (`CLAVES_BASE` de `componer.js`).
+6. **Tests:**
+   - `runWalk.ocasional.test.js`: elegibilidad, tope, cesión, determinismo, el catálogo de la app y la alternativa.
+   - `recetariosCombos.test.js`, al día con el lote 2.
+   - Casos que dependen de la semana o del catálogo:
+     - `cremaVentana`: el caso forzado pasa de las semanas 60-63 a las 61-64.
+     - `topePescadoCede`: que el tope cede se prueba con el catálogo sin recetarios; las reglas, con los dos.
+     - `racionesDoble`: a 3714 kcal, una comida doble con todo en su máximo (legumbre en su tope y segundo en 300 g) puede quedar por debajo del 95 %, nunca del 90 %. El caso es la semana 63, miércoles: 1400 de 1486 kcal. El límite largo ya no miraba el 95 % a 3714 kcal. Pendiente del visto bueno de Javi.
+
+Medido
+- **Banco:** línea base regenerada. Control con el código nuevo y los 59 platos de antes: ninguna de las 96 semanas cambia de plato. Solo cambian tres contadores: textos sin cantidad en los perfiles vegetariano y vegano (+4 cada uno) y el desvío máximo vegano (6,5 → 6,6 %). Lo más probable es que venga de la maicena de los platos veganos, que antes se leía como condimento; no está comprobado plato a plato. Ida y vuelta de cantidades: 17 pruebas fuera (antes 10). Las 10 de siempre son de la hamburguesa con queso en lonchas. Las 7 nuevas, de «Huevos encapotados» (fila 25), cuya ficha pide «Huevos (2½)» con el medio huevo para rebozar: al ajustar, el lector relee los 2½ huevos. Partir el huevo en dos líneas rompe el ½ huevo fijo de D-112, así que se deja como pendiente.
+- **100 semanas por perfil:** `scripts/recetarios/medicion-100-lote2.md`.
+  - Ningún plato repetido; ninguna variante del mismo grupo en la misma semana.
+  - Semanas con 4 pescados: sin gluten 5 → 1, SIBO 9 → 0.
+  - Ocasionales: nunca más de 1 por semana y el filtro no cede nunca. Pero salen menos de lo buscado: en el 17–32 % de las semanas, y en estándar 21 de los 29 no salen nunca. El «1 de cada 4» se puede ajustar.
+
+Estado resultante
+El catálogo tiene 126 platos de los recetarios, 29 de ellos ocasionales, que salen como mucho uno por semana.

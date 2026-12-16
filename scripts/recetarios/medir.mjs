@@ -41,7 +41,7 @@ const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 // Ternera en guiso: platos de ternera cuyo nombre o plateType es de guiso.
 const esGuiso = (d) => /guis|estof|rag[uú]|en su salsa|en leche|caldeirada/i.test(d.nombre || '') || d.plateType === 'guiso';
 // Causas del decision log que dicen que un filtro no se pudo aplicar o que una red actuó.
-const CAUSA_HUECO = /sin_candidato|sin_aplicar|retirad|degradado|repeticion_por_catalogo_corto|reversion|relajad|pool_vacio/;
+const CAUSA_HUECO = /sin_candidato|sin_aplicar|retirad|degradado|repeticion_por_catalogo_corto|reversion|relajad|pool_vacio|ocasional_admitido/;
 
 function silenciar(fn) {
   const { log, error, warn } = console;
@@ -65,6 +65,7 @@ function medirPerfil(p) {
   const huevoSecundario = [];
   const huecos = {};
   const servidosNuevos = {};
+  const vecesOcasional = {}; // D-126: veces que sale cada ocasional
   let anterior = null;
   let prev = null;
   for (let s = 0; s < SEMANAS; s++) {
@@ -99,6 +100,8 @@ function medirPerfil(p) {
       if (typeof c === 'string' && CAUSA_HUECO.test(c)) inc(huecos, c);
     }
     for (const d of dishes) if (idsNuevos.has(d.id)) inc(servidosNuevos, d.nombre);
+    const ocasionales = dishes.filter((d) => d.ocasional).map((d) => d.nombre);
+    for (const n of ocasionales) inc(vecesOcasional, n);
     // Huevo secundario: platos que no son de la familia huevo cuya ficha pide como mucho 1 huevo y salen con 2 o más.
     plan.days.forEach((day, i) => {
       for (const m of day.meals || []) {
@@ -120,7 +123,7 @@ function medirPerfil(p) {
     semanas.push({
       semana, motor: plan.motor || 'legacy', aviso: plan.motorAviso || null,
       pescado, ...detallePescado, ternera: ternera.length, terneraGuiso: ternera.filter(esGuiso).length,
-      repetidosEnSemana, repetidosDeLaAnterior, variantesMismaSemana, variantesSemanaSeguida,
+      repetidosEnSemana, repetidosDeLaAnterior, variantesMismaSemana, variantesSemanaSeguida, ocasionales,
     });
     prev = { nombres, dishes };
     anterior = plan;
@@ -128,7 +131,8 @@ function medirPerfil(p) {
   const max = (k) => Math.max(...semanas.map((s) => s[k]));
   return {
     id: p.id, kcal: p.kcal,
-    catalogo: cat, nuevosDisponibles, nuevosQuitados, servidosNuevos,
+    catalogo: cat, nuevosDisponibles, nuevosQuitados, servidosNuevos, vecesOcasional,
+    ocasionalesDisponibles: catalogo.filter((d) => d.ocasional).map((d) => d.nombre),
     resumen: {
       pescadoMax: max('pescado'), pescadoMedio: r1(semanas.reduce((a, s) => a + s.pescado, 0) / semanas.length),
       terneraMax: max('ternera'), terneraGuisoMax: max('terneraGuiso'),
@@ -137,6 +141,7 @@ function medirPerfil(p) {
       variantesMismaSemana: semanas.reduce((a, s) => a + s.variantesMismaSemana.length, 0),
       variantesSemanaSeguida: semanas.reduce((a, s) => a + s.variantesSemanaSeguida.length, 0),
       motores: semanas.reduce((o, s) => (inc(o, s.motor), o), {}),
+      semanasPorOcasionales: semanas.reduce((o, s) => (inc(o, String(s.ocasionales.length)), o), {}),
     },
     huecos, huevoSecundario, semanas,
   };

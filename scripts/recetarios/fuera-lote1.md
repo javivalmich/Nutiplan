@@ -1,5 +1,14 @@
 # Los 77 platos de la hoja que no han entrado en el lote 1 (2026-12-17)
 
+> **Al día tras el lote 2 (D-126, 2026-12-17):** de estos 77 han entrado 67. En el catálogo hay 126 de los 136. Siguen fuera 10, con su motivo en `FUERA` de `scripts/recetarios/generar.mjs`:
+> - empanadillas de atún (60): con los ocasionales, sin hojaldre para las obleas;
+> - guisantes con jamón (5): con los primeros pendientes, sin cambiar el motor;
+> - calabacines (111) y berenjenas gratinados (112);
+> - sopas de verduras (36) y de puerros (37);
+> - coliflor (41) y alcachofas (113);
+> - patatas con almejas (40);
+> - pez espada (101).
+
 Hoja `platos-nuevos.json`: 136 platos. En el catálogo, 59 (D-124). Faltan 77:
 
 | Grupo | Platos | Motivo |

@@ -164,7 +164,9 @@ describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () =
     const cat = catalogoApp();
     const recientes = cat.filter((d) => !vegetalDeCrema(d.nombre) && d.momento.includes('cena')).map((d) => d.nombre);
     const p = PERFILES.find((x) => x.id === 'omni-2174');
-    const planes = [60, 61, 62, 63].map((w) => generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'crema-forzada', saveMealMemory: () => {}, platosRecientes: recientes, catalogo: cat }));
+    // Con el catálogo del lote 2 (D-126), la semana 60 deja la regla sin aplicar (crema_repetida_sin_aplicar) y no
+    // forma pareja: el caso se prueba en la 61-64.
+    const planes = [61, 62, 63, 64].map((w) => generarPlan(clonar(p.perfil), p.kcal, { month: 9, pastProteins: {}, freeFormPool: FREEFORM_POOL, weekNumber: w, userId: 'crema-forzada', saveMealMemory: () => {}, platosRecientes: recientes, catalogo: cat }));
     // Cada semana lleva su pareja: el mismo vegetal, a 2 o 3 días, de plantilla y escrita como pareja. (Con tan
     // pocas cenas, alguna otra crema se repite fuera de la ventana con su causa, crema_repetida_sin_aplicar.)
     for (const plan of planes) {
@@ -185,7 +187,7 @@ describe('D-122: en semanas reales, catálogo actual', { timeout: 300000 }, () =
     }
     // Cambiar la comida que cocina la pareja deja la otra como una crema normal, también con el catálogo actual. Se
     // prueba en la primera semana en que la alternativa encuentra plato: como todas las cenas que no son crema
-    // cuentan como recientes, en alguna semana (la 60) no hay ninguna y la comida no cambia.
+    // cuentan como recientes, en alguna semana no hay ninguna y la comida no cambia.
     let n = null;
     let m = null;
     for (const [k, plan] of planes.entries()) {

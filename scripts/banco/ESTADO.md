@@ -25,9 +25,13 @@
 
 D-125, fusionado con squash en `e0ea1d9`.
 
-## Rama `datos/platos-recetarios-lote2` (2026-12-17, sin merge)
+## Platos de los recetarios, lote 2 (PR #40, en `main` desde el 2026-12-17)
 
-Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
+Fusionado con squash en `6b0e967`. Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`).
+
+## Rama `motor/quitar-ingredientes` (2026-12-17, sin merge)
+
+Quitar ingredientes en vez de quitar platos (propuesta D-127 en `scripts/quitar-ingredientes/propuesta-D-127.md`, sin aprobar). Datos desde los CSV de Javi (`scripts/quitar-ingredientes/generar.mjs` → `src/data/sustitutos.js` y `src/data/protagonistas.js`), adaptación en `src/plan/quitar.js`, intolerancias huevo, lactosa y gluten adaptables, arreglo de SIBO + alimento quitado. Medición antes/después: `scripts/banco/medicion/quitar-ingredientes/resumen.md`. Línea base del banco regenerada. Pendientes: platos que pierden sus aromáticos, desayunos (otro PR), días sin proteína del perfil sin lactosa en el banco. Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
 
 
 - **Gusto por cocinar y tiempo disponible:** hoy no influyen en comidas ni cenas de engine2. Falta etiquetar los platos como cotidianos o de fin de semana (propuesta sin pesos en `medicion/investigacion-cuestionario.md`, punto 2).

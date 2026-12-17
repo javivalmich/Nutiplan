@@ -25,9 +25,13 @@
 
 D-125, fusionado con squash en `e0ea1d9`.
 
-## Rama `datos/platos-recetarios-lote2` (2026-12-17, sin merge)
+## Platos de los recetarios, lote 2 (PR #40, en `main` desde el 2026-12-17)
 
-Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
+Fusionado con squash en `6b0e967`. Lote 2 de los recetarios (D-126): 67 platos más, 126 en total, 29 ocasionales (como mucho 1 por semana, cada uno 1 de cada 2 semanas), entradas BEDCA nuevas (`bedca.json` de OneDrive en solo lectura, nunca en el repo). Medición: `scripts/recetarios/medicion-100-lote2.md`. Siguen fuera 10 platos (`fuera-lote1.md`).
+
+## Rama `motor/quitar-ingredientes` (2026-12-17, sin merge)
+
+Quitar ingredientes en vez de quitar platos (D-127 en `DECISIONS.md`, pendiente de la revisión del PR #41). Datos desde los CSV de Javi (`scripts/quitar-ingredientes/generar.mjs` → `src/data/sustitutos.js` y `src/data/protagonistas.js`), adaptación en `src/plan/quitar.js`. Intolerancias: huevo se adapta quitándolo; lactosa y gluten pasan cada ingrediente a su versión «sin» (corrección de Javi del 2026-12-17); bulgur y cuscús pasan a quinoa y las croquetas, a «sin lactosa»; frutos secos, sésamo, pescado, marisco y soja siguen quitando el plato. Arreglo de SIBO + alimento quitado. Medición antes/después y rendimiento: `scripts/banco/medicion/quitar-ingredientes/resumen.md`. Línea base del banco regenerada. Pendientes: platos que pierden sus aromáticos, desayunos (otro PR). Antes del merge: `pdb.characterization` en un entorno con `.env.local` (lo pasa Javi).
 
 
 - **Gusto por cocinar y tiempo disponible:** hoy no influyen en comidas ni cenas de engine2. Falta etiquetar los platos como cotidianos o de fin de semana (propuesta sin pesos en `medicion/investigacion-cuestionario.md`, punto 2).

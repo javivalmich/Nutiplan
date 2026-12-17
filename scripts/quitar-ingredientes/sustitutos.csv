@@ -1,0 +1,81 @@
+patron;ingrediente;grupo;si_no_es_protagonista;sustituto;nota
+\bajo\b|ajo en polvo;Ajo;Aromático;Se quita;;Si el plato lleva ajo en el aceite, se cocina con AOVE solo. Si el ajo es el plato (sopa de ajo, ajoblanco), el plato no sale.
+perejil;Perejil;Aromático;Se quita;;
+cilantro;Cilantro;Aromático;Se cambia;Perejil;Se cambia por perejil si la persona lo come.
+guindilla|cayena|chile|aji |sriracha|tabasco|harissa|gochujang;Guindilla / picante;Aromático;Se quita;;
+oregano|tomillo|romero|laurel|hierbas provenzales|albahaca|eneldo|menta|hierbabuena|lemongrass|galanga|lima kaffir;Hierbas;Aromático;Se quita;;"Se quita la hierba que la persona no come; las demás se quedan."
+pimenton;Pimentón;Especia;Se quita;;
+comino|curcuma|curry|garam masala|ras el hanout|canela|nuez moscada|azafran|cilantro molido|achiote;Especias;Especia;Se quita;;Si la especia da nombre al plato (curry), el plato no sale.
+pimienta;Pimienta;Especia;Se quita;;
+jengibre;Jengibre;Aromático;Se quita;;
+^lim(o|a)n?$|^lima$|piel de limon|^limon;Limón / lima;Aromático;Se quita;;
+vinagre|mirin;Vinagre;Condimento;Se cambia;Limón;En aliños se cambia por limón si la persona lo come.
+mostaza;Mostaza;Condimento;Se quita;;Si la mostaza da nombre al plato (lomo a la mostaza), se rehace el aliño con hierbas.
+miel|azucar|sirope;Miel / azúcar;Condimento;Se quita;;
+salsa de soja|salsa de pescado|salsa hoisin|tamarindo|miso|dashi;Salsa de soja y salsas asiáticas;Condimento;Se cambia;Sal y un chorrito de limón;Si es la base del plato (sopa de miso, teriyaki), el plato no sale.
+salsa verde mexicana|ketchup|tahini|crema de cacahuete|hummus;Salsas para untar;Condimento;Se quita;;
+levadura nutricional;Levadura nutricional;Condimento;Se quita;;
+vino|cerveza|moscatel;Vino / cerveza de cocinar;Alcohol de cocina;Se cambia;Caldo;
+alioli|mayonesa;Mayonesa / alioli;Salsa;Se cambia;Yogur natural con limón;
+tomate frito|salsa de tomate;Tomate frito;Salsa;Se cambia;Tomate triturado casero;Quien no come ajo o cebolla sabrá elegir un tomate que no los lleve.
+caldo de pescado|fumet;Caldo de pescado;Caldo;Se cambia;Caldo de verduras;
+caldo de verduras;Caldo de verduras;Caldo;Se cambia;Agua;
+caldo;Caldo;Caldo;Se cambia;Caldo de verduras o agua;
+tinta;Tinta de calamar;Salsa;Se quita;;Si da nombre al plato (en su tinta), el plato no sale.
+cebolla|cebolleta|cebolletas;Cebolla / cebolleta;Verdura de sofrito;Se cambia;Puerro (o sin cebolla);Si la cebolla es el plato (encebollado, sopa de cebolla), el plato no sale.
+puerro;Puerro;Verdura de sofrito;Se cambia;Cebolleta (o sin puerro);
+apio;Apio;Verdura de sofrito;Se quita;;
+tomate (triturado|rallado)|tomates? maduros?$;Tomate (en salsa);Verdura;Se cambia;Pimiento rojo asado triturado;
+tomate|tomates;Tomate (crudo o en trozos);Verdura;Se cambia;Pepino o pimiento;
+pimiento;Pimiento;Verdura;Se cambia;Calabacín;
+zanahoria;Zanahoria;Verdura;Se cambia;Calabaza o calabacín;
+calabacin;Calabacín;Verdura;Se cambia;Berenjena o judía verde;
+berenjena;Berenjena;Verdura;Se cambia;Calabacín;
+brocoli;Brócoli;Verdura;Se cambia;Judía verde o coliflor;
+coliflor;Coliflor;Verdura;Se cambia;Brócoli;
+judias? verdes?|judia verde plana;Judía verde;Verdura;Se cambia;Brócoli o calabacín;
+espinacas|acelgas;Espinacas / acelgas;Verdura;Se cambia;La otra de las dos, o judía verde;
+esparragos;Espárragos;Verdura;Se cambia;Judía verde;
+alcachofa;Alcachofa;Verdura;Se cambia;Judía verde;
+champinon|setas|shiitake;Champiñones / setas;Verdura;Se cambia;Calabacín;
+calabaza;Calabaza;Verdura;Se cambia;Zanahoria;
+repollo|berza|col |^col|coles de bruselas|pak choi|col china|col morada;Repollo / coles;Verdura;Se cambia;Judía verde o brócoli;
+grelos;Grelos;Verdura;Se cambia;Espinacas o acelgas;
+pepino|pepinillos;Pepino;Verdura cruda;Se quita;;
+lechuga|escarola|rucula|mezclum|ensalada;Lechuga / ensalada;Verdura cruda;Se cambia;Otra hoja verde;
+aguacate;Aguacate;Verdura cruda;Se quita;;
+brotes de soja;Brotes de soja;Verdura cruda;Se quita;;
+aceitunas|alcaparras;Aceitunas;Otros;Se quita;;
+maiz o guisantes;Maíz o guisantes;Verdura;Se cambia;El que la persona coma, o pimiento;
+^maiz;Maíz;Verdura;Se quita;;
+guisantes;Guisantes;Legumbre secundaria;Se cambia;Judía verde;
+habas;Habas;Legumbre;Se cambia;Judía verde;
+edamame;Edamame;Legumbre secundaria;Se cambia;Judía verde;
+garbanzos|lentejas|alubias|fabes;Legumbre;Legumbre;Se cambia;Patata o arroz (lo hace ya la guarnición de engine2);Casi siempre es el protagonista: entonces el plato no sale.
+patata|patatas|gnocchi;Patata;Hidrato;Se cambia;Boniato o arroz;
+boniato;Boniato;Hidrato;Se cambia;Patata;
+arroz;Arroz;Hidrato;Se cambia;Quinoa o patata;
+quinoa|bulgur;Quinoa / bulgur;Hidrato;Se cambia;Arroz;
+pasta|espaguetis|macarrones|fideos|placas de|lasana;Pasta;Hidrato;Se cambia;Pasta sin gluten o arroz;
+pan rallado;Pan rallado;Rebozado / ligazón;Se cambia;Pan rallado sin gluten o copos de avena;
+\bpan\b|pita|tortilla integral|tortillas de maiz|bao|brioche|obleas|masa para;Pan / masas;Hidrato;Se cambia;Pan sin gluten, o sin pan;Si la masa es el plato (empanada, empanadillas, gyozas), el plato no sale.
+harina|maicena;Harina;Rebozado / ligazón;Se cambia;Maicena o harina sin gluten;
+copos de avena;Avena;Hidrato;Se cambia;Pan rallado;
+castanas;Castañas;Hidrato;Se cambia;Patata;
+leche de coco;Leche de coco;Lácteo / sustituto;Se cambia;Leche evaporada o bebida vegetal;
+leche|bebida de soja;Leche;Lácteo;Se cambia;Bebida vegetal sin azúcar;
+mantequilla;Mantequilla;Lácteo;Se cambia;AOVE;
+queso|parmesano|mozzarella|pecorino|ricotta|feta|requeson;Queso;Lácteo;Se quita;;Si el queso es el plato (quesadilla, caprese), el plato no sale.
+yogur;Yogur;Lácteo;Se cambia;Yogur vegetal;
+nata;Nata;Lácteo;Se cambia;Leche evaporada o bebida vegetal para cocinar;
+pollo|pavo|ternera|cerdo|lomo|conejo|cordero|carne picada|merluza|bacalao|dorada|besugo|salmon|lubina|corvina|trucha|pescado|palometa|caballa|jurel|pez espada|calamar|sepia|pulpo|tofu|tempeh|seitan|soja texturizada|redondo|jarrete|costilla|chuletillas|solomillo|filete;Proteína principal;Proteína principal;Se quita;;Casi siempre es el protagonista: entonces el plato no sale.
+levadura quimica|alga;Otros;Otros;Se quita;;
+huevo|huevos|clara|yema;Huevo;Proteína;Se quita;;"Como topping se quita; si liga una masa (albóndigas), se usa pan remojado en leche."
+jamon|chorizo|panceta|guanciale|morcilla|lacon|unto|hueso de jamon;Jamón y embutidos;Proteína;Se quita;;
+atun|bonito|sardinas;Atún / pescado en conserva;Proteína;Se quita;;
+gambas|langostinos|almejas|chirlas|mejillones|berberechos;Marisco;Proteína;Se quita;;
+almendra|nueces|pinones|cacahuete|semillas|sesamo;Frutos secos y semillas;Otros;Se quita;;
+pasas|platano|pina|manzana;Fruta;Otros;Se quita;;
+aove|aceite de oliva;AOVE;Grasa;Se cambia;Aceite de girasol;
+aceite;Aceite;Grasa;Se cambia;AOVE;
+^sal( |$)|sal gruesa|sal gorda|sal en escamas;Sal;Condimento;Se quita;;

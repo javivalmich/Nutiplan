@@ -112,7 +112,7 @@ const RECONOCER = [
   [/boniato/, 'boniato'],
   [/patata/, 'patata'],
   [/pan rallado/, 'pan_rallado'],
-  [/pan sin gluten/, 'pan_sin_gluten'],
+  [/pan sin gluten|^pan\b(?!.*rallado).* sin gluten/, 'pan_sin_gluten'], // «Pan de pueblo sin gluten», «Pan integral sin gluten» (D-127)
   [/pan de centeno/, 'pan_centeno'],
   [/pan integral|pan brioche/, 'pan_integral'],
   [/^pan/, 'pan_blanco'],
@@ -147,7 +147,7 @@ const RECONOCER = [
   [/r[aá]banos?|rabanitos?/, 'rabanito'],
   [/alcaparra/, 'alcaparra'],
   [/^brotes verdes|can[oó]nigos/, 'brotes_verdes'],
-  [/jud[ií]as verdes/, 'judia_verde'],
+  [/jud[ií]as? verdes?/, 'judia_verde'], // «Judía verde» en singular: sustituto de la tabla (D-127)
   [/lechuga|mezclum|r[uú]cula/, 'lechuga'],
   [/pepinillo/, 'pepinillo'],
   [/pepino/, 'pepino'],

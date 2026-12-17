@@ -18,7 +18,9 @@
 // del plato. Solo se quita el trozo del ajo; el resto de la frase se conserva
 // («Dora el ajo laminado en el aceite, aparta del fuego y añade el pimentón» →
 // «Calienta el aceite, aparta del fuego y añade el pimentón»).
-const CAMBIOS = [
+// Las reglas del ajo (D-125) también las usa la adaptación de alimentos quitados (src/plan/quitar.js), para
+// quien escribe «ajo» en «alimentos eliminados».
+const CAMBIOS_AJO = [
   // Textos adaptados con el aceite aromatizado de D-113 (planes ya guardados):
   // el aceite aromatizado vuelve a ser el AOVE del plato.
   [/aceite aromatizado con ajo(\s*\(sin trozos( de ajo)?\))?/gi, 'AOVE'],
@@ -61,6 +63,9 @@ const CAMBIOS = [
   [/\s+de\s+ajo\b/gi, ''],
   [/\s*·\s*ajo\b/gi, ''],
   [/^\s*ajo\b\s*(·\s*)?/gi, ''],
+];
+const CAMBIOS = [
+  ...CAMBIOS_AJO,
   // Cebolla, cebolleta y puerro: su parte verde.
   [/\bcebollas?\s+(morada|dulce|blanca|roja|tierna)s?\b/gi, 'cebolleta (parte verde)'],
   [/\bcebolleta\b(?! \(parte verde)/gi, 'cebolleta (parte verde)'],
@@ -123,6 +128,18 @@ const sustituir = (por, args) => {
   const grupos = args.slice(1).filter((x) => typeof x === 'string' || x === undefined);
   return por.replace(/\$(\d)/g, (x, n) => grupos[n - 1] || '');
 };
+
+/** El texto sin el ajo (las reglas de D-125), sin tocar nada más. */
+export function quitarAjoDeTexto(texto) {
+  if (texto == null) return texto;
+  let t = String(texto);
+  for (const [re, por] of CAMBIOS_AJO) t = t.replace(re, (...args) => conMayuscula(args[0], sustituir(por, args)));
+  for (const [re, por] of LIMPIEZA) t = t.replace(re, por);
+  return t.trim().replace(/^[a-záéíóúñ]/, (c) => (/^[A-ZÁÉÍÓÚÑ]/.test(String(texto).trim()) ? c.toUpperCase() : c));
+}
+
+/** ¿La línea de la compra es solo ajo («Ajo (2 dientes)», «Ajo en polvo»)? */
+export const esSoloAjo = (linea) => SOLO_AJO.test(linea);
 
 export function adaptarTextoFodmap(texto) {
   if (texto == null) return texto;

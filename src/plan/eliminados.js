@@ -9,11 +9,12 @@
 //     literal (decisión de Javi).
 //   - «habas»: también las habitas.
 //   - «soja»: también edamame, tofu, tempeh y miso.
+// La búsqueda es por palabra completa (ver eliminadoEn).
 //   - «legumbres»: lo mismo que la intolerancia a legumbres (alergenos.js), con sus excepciones (judías verdes,
 //     brotes de soja).
 import { alergenosDeTexto } from '../engine2/nutrientes/alergenos.js';
 
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
 const ALUBIAS = /alubia|frijol|habichuela|judias? (blanca|pinta|roja|negra)|fabes|fabada/;
 const SINONIMOS = Object.freeze([
@@ -23,11 +24,42 @@ const SINONIMOS = Object.freeze([
   [/^soja$/, (t) => /soja|edamame|tofu|tempeh|\bmiso\b/.test(t)],
 ]);
 
+// Palabra completa, no trozo (encargo «quitar ingredientes», paso 1): antes «ajo» quitaba también «queso bajo en
+// grasa» y las «patatas gajo». Cuentan el singular y el plural («huevo», «huevos»; «guisantes», «guisante») y los
+// diminutivos en -illo/-ito («ajillo», «tomatitos»), y algunos derivados que no salen de la regla.
+const LETRA = 'a-z\u00f1';
+const escapar = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function formas(w) {
+  const sing = /es$/.test(w) && w.length > 4 ? [w.slice(0, -2), w.slice(0, -1)] : /s$/.test(w) && w.length > 3 ? [w.slice(0, -1)] : [];
+  const out = new Set([w, ...sing]);
+  for (const b of [w, ...sing]) {
+    out.add(`${b}s`); out.add(`${b}es`);
+    if (/[aeo]$/.test(b)) for (const d of ['illo', 'illa', 'ito', 'ita']) { out.add(b.slice(0, -1) + d); out.add(`${b.slice(0, -1)}${d}s`); }
+  }
+  return [...out];
+}
+const DERIVADOS = Object.freeze({ cebolla: /encebollad[oa]s?/ });
+// La expresión de cada palabra se compila una vez (el filtro la usa con cada plato del catálogo).
+const RE_PALABRA = new Map();
+function palabraEn(t, p) {
+  let re = RE_PALABRA.get(p);
+  if (!re) {
+    const cuerpo = p.split(/\s+/).map((w) => `(?:${formas(w).map(escapar).join('|')})`).join('\\s+');
+    re = new RegExp(`(^|[^${LETRA}])${cuerpo}(?=[^${LETRA}]|$)`);
+    RE_PALABRA.set(p, re);
+  }
+  return re.test(t);
+}
+const FORMAS = new Map();
+const formasDe = (p) => { if (!FORMAS.has(p)) FORMAS.set(p, formas(p)); return FORMAS.get(p); };
+
 /** ¿Quita la palabra que escribió el usuario un plato con este texto? */
 export function eliminadoEn(texto, palabra) {
   const p = norm(palabra);
   if (!p) return false;
   const t = norm(texto);
-  if (t.includes(p)) return true;
+  if (palabraEn(t, p)) return true;
+  const sing = formasDe(p);
+  if (sing.some((x) => DERIVADOS[x] && DERIVADOS[x].test(t))) return true;
   return SINONIMOS.some(([re, quita]) => re.test(p) && quita(t, String(texto || '')));
 }

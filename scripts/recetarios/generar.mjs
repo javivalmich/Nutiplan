@@ -283,7 +283,7 @@ function lineaCompra(fila, linea, notas) {
   if (esp) { if (esp.nota) notas.push(esp.nota); return esp.compra; }
   const nombre = nombreDe(crudoNombre);
   const q = q0.trim();
-  if (/opcional/i.test(q)) { notas.push(`Opcional: ${crudoNombre.trim().toLowerCase()}, ${q.replace(/\s*\(?opcional[^)]*\)?/i, '').trim()}.`.replace(', .', '.')); return null; }
+  if (/opcional/i.test(q)) { notas.push(`Opcional: ${crudoNombre.trim().toLowerCase()}, ${q.replace(/,\s*opcional\s*\)/i, ')').replace(/\s*\(?opcional[^)]*\)?/i, '').trim()}.`.replace(', .', '.')); return null; }
   if (/\bo\b.*\d/.test(q) && !/ o /.test(crudoNombre)) throw new Error(`fila ${fila}: «${linea}» tiene otra cantidad: va en LINEA`);
   if (!q || /^al gusto$/i.test(q)) return nombre;
   let m;

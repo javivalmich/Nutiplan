@@ -68,12 +68,27 @@ describe('pasta de los platos compuestos: lo decidido es lo que se muestra', () 
     }
   });
 
-  it('celíaco, sin lactosa, vegetariana y vegana: ninguna adaptación de un compuesto cambia de clave', () => {
-    const PERFILES = [{ ...SIN_SIBO, intolerances: ['gluten'] }, { ...SIN_SIBO, intolerances: ['lactosa'] }, { ...SIN_SIBO, dieta: 'vegetariana' }, { ...SIN_SIBO, dieta: 'vegana' }];
+  it('sin lactosa, vegetariana y vegana: ninguna adaptación de un compuesto cambia de clave', () => {
+    const PERFILES = [{ ...SIN_SIBO, intolerances: ['lactosa'] }, { ...SIN_SIBO, dieta: 'vegetariana' }, { ...SIN_SIBO, dieta: 'vegana' }];
     const compuestos = catalogoApp().filter((d) => tuplaDe(d.id));
     for (const p of PERFILES) for (const d of compuestos) {
       const m = adaptarSiProcede(componerPlato(d, d.momento.includes('comida') ? 'comida' : 'cena', 2000), p);
       expect(clavesDeAdaptacion(m, p).size).toBe(0);
     }
+  });
+
+  it('celíaco (D-127, propuesta): como con SIBO, solo la pasta integral cambia de clave, a pasta sin gluten, con los mismos gramos', () => {
+    const CELIACO = { ...SIN_SIBO, intolerances: ['gluten'] };
+    let conPasta = 0;
+    for (const d of catalogoApp().filter((x) => tuplaDe(x.id))) {
+      const m = adaptarSiProcede(componerPlato(d, d.momento.includes('comida') ? 'comida' : 'cena', 2000), CELIACO);
+      const mapa = clavesDeAdaptacion(m, CELIACO);
+      for (const [despues, antes] of mapa) expect([despues, antes]).toEqual(['pasta_seco', 'pasta_integral_seco']);
+      if (mapa.size) {
+        conPasta++;
+        expect(m.shopping.some((l) => /^Pasta sin gluten/.test(l)), m.title).toBe(true);
+      }
+    }
+    expect(conPasta).toBeGreaterThan(0);
   });
 });

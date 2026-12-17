@@ -120,7 +120,7 @@ export function clavesDeAdaptacion(meal, profile) {
   for (const linea of sinAdaptar.shopping || []) {
     const antes = leerComida({ shopping: [linea] }).items[0];
     if (!antes) continue;
-    const adaptada = adaptarSiProcede({ time: meal.time, title: '', p1: '', p2: '', shopping: [linea], recipe: [] }, profile);
+    const adaptada = adaptarSiProcede({ time: meal.time, title: '', p1: '', p2: '', shopping: [linea], recipe: [], _componer: meal._componer, _dishId: meal._dishId }, profile);
     const despues = leerComida({ shopping: adaptada.shopping || [] }).items.find((it) => it.gramos === antes.gramos) || null;
     if (despues && despues.clave !== antes.clave) mapa.set(despues.clave, antes.clave);
   }
@@ -273,6 +273,8 @@ export function ajustarDia(day, profile, targetKcal, { composicion = COMPOSICION
       const sinAdaptar = recomponer(m, porClave);
       delete sinAdaptar.adaptadoDieta;
       delete sinAdaptar.adaptadoFodmap;
+      delete sinAdaptar.adaptadoQuitar;
+      delete sinAdaptar._quitado;
       escrita = { meal: sinAdaptar, sinCambiar: 0 };
     } else {
       escrita = reescribirComida(m, items);

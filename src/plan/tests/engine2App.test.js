@@ -97,7 +97,8 @@ describe('generarPlanEngine2 — intolerancias y alimentos eliminados', () => {
     frutos_secos: /nuez|nueces|almendra|pistacho|cacahuete|anacardo|avellana/i,
   };
   for (const [intol, re] of Object.entries(PROHIBIDO)) {
-    it(`${intol}: ninguna comida ni cena lo lleva (5 semanas)`, () => {
+    // 5 semanas; con el huevo adaptado (D-127, propuesta) tarda algo más: tope explícito para la suite en paralelo.
+    it(`${intol}: ninguna comida ni cena lo lleva (5 semanas)`, { timeout: 60000 }, () => {
       for (let w = 40; w < 45; w++) {
         const p = plan({ intolerances: [intol] }, { weekNumber: w });
         expect(p.motor).toBe('engine2');

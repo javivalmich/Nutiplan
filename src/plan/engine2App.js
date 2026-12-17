@@ -31,7 +31,8 @@ import { componerComidaDoble, esComidaDoble } from './textos/comidaDoble.js';
 import { nombreDeBase, LEGUMBRES_GUARNICION } from './textos/compuestos.js';
 import { conGuarnicion } from './textos/guarnicion.js';
 import { limpiarComidaLegacy } from './textos/legacy.js';
-import { adaptarSiProcede, conSibo, conDieta } from './adaptar.js';
+import { adaptarSiProcede, conSibo, conDieta, conQuitar } from './adaptar.js';
+import { decidirQuitar, quitadosDe } from './quitar.js';
 import { evaluateVeto } from '../engine2/walk/vetoes.js';
 import { reglaLegumbreActiva } from '../engine2/walk/legumbre.js';
 import { esCompuestoLegumbre } from '../engine2/dishes/bases.js';
@@ -173,29 +174,42 @@ export function filtrarCatalogo(catalogBase, profile, targetKcal, opts) {
   const todas = profile.intolerances || [];
   const intol = todas.filter((i) => !VETO_PROPIO_ENGINE2.has(i));
   const eliminados = (profile.eliminatedFoods || []).map((f) => String(f).toLowerCase().trim()).filter(Boolean);
-  if (!todas.length && !eliminados.length && !conDieta(profile)) return { catalogo: catalog, quitados: [] };
+  if (!todas.length && !eliminados.length && !conDieta(profile)) return { catalogo: catalog, quitados: [], adaptados: [] };
 
   const compuestos = componerPlatos(catalog, profile, targetKcal, opts);
-  const textos = new Map();
-  for (const d of catalog) textos.set(d.id, `${d.nombre} · ${textoCompuesto(compuestos.get(d.id) || {})}`.toLowerCase());
+  // D-127 (propuesta): lo que la persona quita o no tolera (huevo, lactosa, gluten) se adapta, salvo que sea
+  // protagonista. Todo se mira en la comida ya adaptada, como la verá: también a SIBO (así, con SIBO y «sin
+  // ajo», no se pierde un plato del que SIBO ya quita el ajo).
+  const quitadosPerfil = quitadosDe(profile);
+  const ids = new Set(catalog.map((d) => d.id));
   const quitados = [];
+  const adaptados = [];
   const catalogo = catalog.filter((d) => {
     const prot = proteinaDe(d);
-    const texto = textos.get(d.id) || d.nombre.toLowerCase();
+    const m = compuestos.get(d.id);
+    const motivoQuitar = decidirQuitar(d, quitadosPerfil, ids);
+    if (motivoQuitar) { quitados.push({ id: d.id, nombre: d.nombre, motivo: motivoQuitar }); return false; }
+    const sinAdaptar = { ...(m || {}), title: d.nombre, _dishId: d.id };
+    const adaptada = adaptarSiProcede(sinAdaptar, profile);
+    // El título de la comida adaptada es el nombre del plato, ya adaptado.
+    const texto = textoCompuesto(adaptada).toLowerCase();
+    // Gluten y lactosa adaptados: la ficha habla del plato sin adaptar; manda el texto adaptado.
+    const adaptadoPara = new Set((adaptada._quitado || []).map((x) => x.alimento));
     // Por ingredientes y texto (alergenos.js, las 10 intolerancias de la app,
     // también gluten y lactosa además del veto propio de engine2) y, por si
     // acaso, las reglas anteriores por proteína y por texto.
-    const m = compuestos.get(d.id);
-    const porIngrediente = intoleranciasDe(m ? { ...m, title: `${d.nombre} · ${m.title || ''}` } : { title: d.nombre }, profile)[0];
-    const porFicha = todas.filter((i) => VETO_PROPIO_ENGINE2.has(i)).find((i) => evaluateVeto(d, [i]).some((v) => v.motivo === 'valor'));
-    const motivo = porIngrediente || porFicha
+    // intoleranciasDe adapta por su cuenta y mira el protagonista FODMAP en la comida sin adaptar.
+    const porIngrediente = intoleranciasDe(sinAdaptar, profile)[0];
+    const porFicha = todas.filter((i) => VETO_PROPIO_ENGINE2.has(i) && !adaptadoPara.has(i)).find((i) => evaluateVeto(d, [i]).some((v) => v.motivo === 'valor'));
+    const motivo = adaptada._fueraQuitar || porIngrediente || porFicha
       || intol.find((i) => (PROTEINA_INTOLERANCIA[i] && PROTEINA_INTOLERANCIA[i].has(prot))
       || (TEXTO_INTOLERANCIA[i] && TEXTO_INTOLERANCIA[i].test(texto)))
       || eliminados.find((e) => eliminadoEn(texto, e) || (prot && prot.includes(e)));
     if (motivo) quitados.push({ id: d.id, nombre: d.nombre, motivo });
+    else if (adaptada._quitado) adaptados.push({ id: d.id, nombre: d.nombre, cambios: adaptada._quitado });
     return !motivo;
   });
-  return { catalogo, quitados };
+  return { catalogo, quitados, adaptados };
 }
 
 // ─── Memoria de proteínas del motor viejo (por si se vuelve a él) ───────────
@@ -343,7 +357,10 @@ export function generarPlanEngine2(profile, targetKcal, opts = {}) {
     if (comida2.libre) {
       const iLibre = iComida >= 0 ? iComida : (mealsPerDay === 2 ? iCena : -1);
       const libre = iLibre >= 0 ? day.meals[iLibre] : null;
-      nuevaComida = libre ? { ...libre, time: 'Comida', p2: `Si prefieres cocinar: ${comida2.dish.nombre}.`, sugerencia: marca(comida, comida2.dish, 'comida') } : null;
+      // La sugerencia, adaptada al perfil como cualquier plato (D-127, propuesta: con un alimento quitado
+      // o una intolerancia adaptada, el nombre cambia).
+      const sugerencia = adaptarSiProcede(marca(comida, comida2.dish, 'comida'), profile);
+      nuevaComida = libre ? { ...libre, time: 'Comida', p2: `Si prefieres cocinar: ${sugerencia.title}.`, sugerencia } : null;
       memL.push('libre');
     } else {
       nuevaComida = marca(comida, platoComida, 'comida');
@@ -387,7 +404,7 @@ export function generarPlanEngine2(profile, targetKcal, opts = {}) {
 
   if (typeof opts.saveMealMemory === 'function') opts.saveMealMemory(opts.weekNumber ?? 0, memL, memD);
 
-  const adaptados = conSibo(profile) || conDieta(profile) ? days.map((d) => ({ ...d, meals: d.meals.map((m) => adaptarSiProcede(m, profile)) })) : days;
+  const adaptados = conSibo(profile) || conDieta(profile) || conQuitar(profile) ? days.map((d) => ({ ...d, meals: d.meals.map((m) => adaptarSiProcede(m, profile)) })) : days;
   // D-110: desayunos y tentempiés de engine2 (rutina semanal), para todos.
   // D-123: al regenerar la semana, los recientes llevan también los platos del plan actual, pero la semana
   // anterior que se guarda sigue siendo la de verdad (la usa la próxima regeneración de esta semana).

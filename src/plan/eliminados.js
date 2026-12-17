@@ -39,12 +39,19 @@ export function formas(w) {
   return [...out];
 }
 const DERIVADOS = Object.freeze({ cebolla: /encebollad[oa]s?/ });
+// La expresión de cada palabra se compila una vez (el filtro la usa con cada plato del catálogo).
+const RE_PALABRA = new Map();
 function palabraEn(t, p) {
-  const ws = p.split(/\s+/);
-  const cuerpo = ws.map((w) => `(?:${formas(w).map(escapar).join('|')})`).join('\\s+');
-  const re = new RegExp(`(^|[^${LETRA}])${cuerpo}(?=[^${LETRA}]|$)`);
+  let re = RE_PALABRA.get(p);
+  if (!re) {
+    const cuerpo = p.split(/\s+/).map((w) => `(?:${formas(w).map(escapar).join('|')})`).join('\\s+');
+    re = new RegExp(`(^|[^${LETRA}])${cuerpo}(?=[^${LETRA}]|$)`);
+    RE_PALABRA.set(p, re);
+  }
   return re.test(t);
 }
+const FORMAS = new Map();
+const formasDe = (p) => { if (!FORMAS.has(p)) FORMAS.set(p, formas(p)); return FORMAS.get(p); };
 
 /** ¿Quita la palabra que escribió el usuario un plato con este texto? */
 export function eliminadoEn(texto, palabra) {
@@ -52,7 +59,7 @@ export function eliminadoEn(texto, palabra) {
   if (!p) return false;
   const t = norm(texto);
   if (palabraEn(t, p)) return true;
-  const sing = formas(p);
+  const sing = formasDe(p);
   if (sing.some((x) => DERIVADOS[x] && DERIVADOS[x].test(t))) return true;
   return SINONIMOS.some(([re, quita]) => re.test(p) && quita(t, String(texto || '')));
 }

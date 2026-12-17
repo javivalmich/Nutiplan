@@ -116,11 +116,12 @@ export { adaptarSiProcede };
  * cebolla; con dieta vegetariana o vegana, lo de origen animal que queda
  * (carne, pescado, marisco, huevo, lácteo, miel).
  */
-export function intoleranciasDe(meal, profile) {
+/** @param {object} [yaAdaptada] la comida ya adaptada al perfil, si se tiene (el filtro del catálogo), para no adaptarla otra vez. */
+export function intoleranciasDe(meal, profile, yaAdaptada = null) {
   const intol = new Set((profile && profile.intolerances) || []);
   const vetadosDieta = VETADOS_POR_DIETA[dietaDe(profile)];
   if ((!intol.size && !vetadosDieta.length) || !meal) return [];
-  const adaptada = adaptarSiProcede(meal, profile);
+  const adaptada = yaAdaptada || adaptarSiProcede(meal, profile);
   const texto = textoCompuesto(adaptada);
   const out = [...alergenosDeTexto(texto)].filter((a) => intol.has(a));
   if (intol.has('sibo') && (protagonistaFodmap(textoCompuesto(meal)) || fodmapRestante(texto))) out.push('sibo');
@@ -177,7 +178,7 @@ export function filtrarCatalogo(catalogBase, profile, targetKcal, opts) {
   if (!todas.length && !eliminados.length && !conDieta(profile)) return { catalogo: catalog, quitados: [], adaptados: [] };
 
   const compuestos = componerPlatos(catalog, profile, targetKcal, opts);
-  // D-127 (propuesta): lo que la persona quita o no tolera (huevo, lactosa, gluten) se adapta, salvo que sea
+  // D-127: lo que la persona quita o no tolera (huevo, lactosa, gluten) se adapta, salvo que sea
   // protagonista. Todo se mira en la comida ya adaptada, como la verá: también a SIBO (así, con SIBO y «sin
   // ajo», no se pierde un plato del que SIBO ya quita el ajo).
   const quitadosPerfil = quitadosDe(profile);
@@ -198,8 +199,8 @@ export function filtrarCatalogo(catalogBase, profile, targetKcal, opts) {
     // Por ingredientes y texto (alergenos.js, las 10 intolerancias de la app,
     // también gluten y lactosa además del veto propio de engine2) y, por si
     // acaso, las reglas anteriores por proteína y por texto.
-    // intoleranciasDe adapta por su cuenta y mira el protagonista FODMAP en la comida sin adaptar.
-    const porIngrediente = intoleranciasDe(sinAdaptar, profile)[0];
+    // intoleranciasDe mira el protagonista FODMAP en la comida sin adaptar y el resto en la adaptada.
+    const porIngrediente = intoleranciasDe(sinAdaptar, profile, adaptada)[0];
     const porFicha = todas.filter((i) => VETO_PROPIO_ENGINE2.has(i) && !adaptadoPara.has(i)).find((i) => evaluateVeto(d, [i]).some((v) => v.motivo === 'valor'));
     const motivo = adaptada._fueraQuitar || porIngrediente || porFicha
       || intol.find((i) => (PROTEINA_INTOLERANCIA[i] && PROTEINA_INTOLERANCIA[i].has(prot))
@@ -357,7 +358,7 @@ export function generarPlanEngine2(profile, targetKcal, opts = {}) {
     if (comida2.libre) {
       const iLibre = iComida >= 0 ? iComida : (mealsPerDay === 2 ? iCena : -1);
       const libre = iLibre >= 0 ? day.meals[iLibre] : null;
-      // La sugerencia, adaptada al perfil como cualquier plato (D-127, propuesta: con un alimento quitado
+      // La sugerencia, adaptada al perfil como cualquier plato (D-127: con un alimento quitado
       // o una intolerancia adaptada, el nombre cambia).
       const sugerencia = adaptarSiProcede(marca(comida, comida2.dish, 'comida'), profile);
       nuevaComida = libre ? { ...libre, time: 'Comida', p2: `Si prefieres cocinar: ${sugerencia.title}.`, sugerencia } : null;

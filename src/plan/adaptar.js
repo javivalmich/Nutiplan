@@ -27,7 +27,7 @@ export function adaptarSiProcede(meal, profile) {
   let m = meal;
   if (conDieta(profile) && m.adaptadoDieta !== dietaDe(profile)) m = adaptarComidaDieta(m, dietaDe(profile));
   if (conSibo(profile) && !m.adaptadoFodmap) m = adaptarComidaFodmap(m);
-  // Alimentos quitados e intolerancias adaptables (D-127, propuesta): después de la dieta y de SIBO.
+  // Alimentos quitados e intolerancias adaptables (D-127): después de la dieta y de SIBO.
   if (conQuitar(profile) && !m.adaptadoQuitar) m = adaptarComidaQuitar(m, quitadosDe(profile));
   return m;
 }

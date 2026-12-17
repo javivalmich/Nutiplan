@@ -112,7 +112,7 @@ const RECONOCER = [
   [/boniato/, 'boniato'],
   [/patata/, 'patata'],
   [/pan rallado/, 'pan_rallado'],
-  [/pan sin gluten/, 'pan_sin_gluten'],
+  [/pan sin gluten|^pan\b(?!.*rallado).* sin gluten/, 'pan_sin_gluten'], // «Pan de pueblo sin gluten», «Pan integral sin gluten» (D-127)
   [/pan de centeno/, 'pan_centeno'],
   [/pan integral|pan brioche/, 'pan_integral'],
   [/^pan/, 'pan_blanco'],

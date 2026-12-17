@@ -169,7 +169,7 @@ describe('intolerancias adaptables (paso 4)', { timeout: 120000 }, () => {
     const m = comida('Ensalada de pasta con atún, huevo y tomate', { intolerances: ['huevo'] });
     expect(texto(m)).not.toMatch(/huevo/i);
   });
-  it('gluten: un plato de pasta se adapta a pasta sin gluten; el pan rallado, a pan rallado sin gluten', () => {
+  it('gluten: ningún plato adaptado conserva gluten, ni en el texto ni en la compra', () => {
     const r = filtrar({ intolerances: ['gluten'] });
     const adaptados = r.adaptados.filter((a) => a.cambios.some((c) => c.alimento === 'gluten'));
     expect(adaptados.length).toBeGreaterThan(0);
@@ -179,13 +179,37 @@ describe('intolerancias adaptables (paso 4)', { timeout: 120000 }, () => {
       for (const l of m.shopping) expect(alergenosDeTexto(l).has('gluten'), l).toBe(false);
     }
   });
-  it('lactosa: la leche y el yogur pasan a su versión sin lactosa (D-110)', () => {
+  it('lactosa: no se quita ningún lácteo, cada uno pasa a su versión sin lactosa y la proteína no cambia', () => {
     const r = filtrar({ intolerances: ['lactosa'] });
-    for (const a of r.adaptados.filter((x) => x.cambios.some((c) => c.alimento === 'lactosa'))) {
+    const adaptados = r.adaptados.filter((x) => x.cambios.some((c) => c.alimento === 'lactosa'));
+    expect(adaptados.length).toBeGreaterThan(0);
+    for (const a of adaptados) {
       const m = comida(a.nombre, { intolerances: ['lactosa'] });
       expect(alergenosDeTexto(texto(m)).has('lactosa'), a.nombre).toBe(false);
-      for (const l of m.shopping) expect(alergenosDeTexto(l).has('lactosa'), l).toBe(false);
+      for (const c of a.cambios.filter((x) => x.alimento === 'lactosa')) expect(c.a, a.nombre).toMatch(/sin lactosa/);
     }
+    const griega = comida('Ensalada griega con pollo y feta', { intolerances: ['lactosa'] });
+    expect(griega.title).toBe('Ensalada griega con pollo y feta sin lactosa');
+    expect(griega.shopping).toContain('Queso feta sin lactosa (80g)');
+    expect(griega.shopping.some((l) => /^Pechuga de pollo/.test(l))).toBe(true);
+    const canelones = comida('Canelones de carne', { intolerances: ['lactosa'] });
+    expect(canelones.shopping).toEqual(expect.arrayContaining(['Leche semidesnatada sin lactosa (120ml)', 'Queso rallado sin lactosa (10g)']));
+    expect(sale(r, 'Canelones de carne')).toBe(true);
+  });
+  it('gluten: cada ingrediente pasa a su versión sin gluten, no a otra cosa', () => {
+    const r = filtrar({ intolerances: ['gluten'] });
+    const merluza = comida('Merluza en salsa verde', { intolerances: ['gluten'] });
+    expect(merluza.shopping.some((l) => /^Harina sin gluten/.test(l))).toBe(true);
+    expect(texto(merluza)).not.toMatch(/maicena/i);
+    const teriyaki = comida('Pollo teriyaki con arroz jazmín y verduras', { intolerances: ['gluten'] });
+    expect(teriyaki.shopping).toContain('Salsa de soja sin gluten, tamari (30ml)');
+    expect(comida('Pollo guisado con cerveza y cebolla', { intolerances: ['gluten'] }).shopping).toContain('Cerveza sin gluten (80ml)');
+    const empanada = comida('Empanada gallega de atún con ensalada', { intolerances: ['gluten'] });
+    expect(empanada.shopping).toContain('Masa para empanada sin gluten (160g)');
+    expect(comida('Canelones de carne', { intolerances: ['gluten'] }).shopping).toContain('Placas de canelón sin gluten (4, 30g)');
+    for (const n of ['Empanada gallega de atún con ensalada', 'Canelones de carne', 'Croquetas de pollo con ensalada', 'Merluza en salsa verde']) expect(sale(r, n), n).toBe(true);
+    // Lo que no tiene versión sin gluten (bulgur) se queda y el plato no sale.
+    expect(sale(r, 'Falafel con tabulé de bulgur y yogur de menta')).toBe(false);
   });
   it('frutos secos, sésamo, pescado, marisco y soja siguen quitando el plato entero', () => {
     const r = filtrar({ intolerances: ['frutos_secos'] });

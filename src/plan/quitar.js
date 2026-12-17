@@ -1,28 +1,28 @@
-// quitar — alimentos quitados: se adapta el plato, salvo que sea su protagonista (encargo de Javi del
-// 2026-12-16, propuesta D-127; amplía D-103 y D-104).
+// quitar — alimentos quitados e intolerancias: se adapta el plato, salvo que lo quitado sea su protagonista (D-127;
+// amplía D-103 y D-104).
 //
-// Quien escribe un alimento en «alimentos eliminados», o tiene intolerancia al huevo, a la lactosa o al gluten,
-// ya no pierde todos los platos que lo nombran:
-//   1. decidirQuitar: si el alimento toca un protagonista del plato, el plato no sale. Protagonistas: los de
+// Alimento eliminado (la persona no come X) e intolerancia al huevo: lo quitado se quita o se cambia por otra cosa.
+//   1. decidirQuitar: si toca un protagonista del plato, el plato no sale. Protagonistas: los de
 //      src/data/protagonistas.js (redactados, de dieta y de los recetarios) o la proteína de la tupla (plantilla);
-//      y siempre la proteína principal de la ficha (claveP). En plantilla, si el alimento es la verdura o el
-//      hidrato de la tupla y la tupla con la pieza cambiada ya está en el catálogo, el plato no sale: ya sale el otro.
-//   2. adaptarComidaQuitar: cada línea de la compra que lleva el alimento se quita o se cambia (primero lo que dice
-//      el plato en protagonistas.js, si no la tabla general src/data/sustitutos.js; gana la primera que casa). El
-//      sustituto es la primera opción que la persona come. Del texto se quita o se cambia solo el trozo afectado
-//      (como D-125), con el artículo concordado. La compra conserva los gramos; el medidor recalcula.
-//   3. Red de seguridad: si tras adaptar el alimento sigue en algún texto, el plato no sale (`_fueraQuitar`).
-// Intolerancias (decisión de Javi): huevo, lactosa y gluten se adaptan; el gluten solo con su lista de
-// ingredientes y, como el resto, solo si al final ningún texto lleva el alérgeno (alergenos.js). Las demás
-// intolerancias siguen quitando el plato entero. SIBO sigue con fodmap.js, que se aplica antes.
+//      y siempre la proteína principal de la ficha (claveP). En plantilla, si es la verdura o el hidrato de la tupla
+//      y la tupla con la pieza cambiada ya está en el catálogo, el plato no sale: ya sale el otro.
+//   2. adaptarComidaQuitar: cada línea de la compra que lo lleva se quita o se cambia (primero lo que dice el plato
+//      en protagonistas.js, si no la tabla general src/data/sustitutos.js; gana la primera que casa). El sustituto es
+//      la primera opción que la persona come. Del texto se quita o se cambia solo el trozo afectado (como D-125), con
+//      el artículo concordado. La compra conserva los gramos; el medidor recalcula.
+// Intolerancia a la lactosa o al gluten: no se quita nada ni se cambia por otra cosa. Cada ingrediente pasa a su
+// versión «sin» («queso rallado» → «queso rallado sin lactosa», «harina» → «harina sin gluten», «salsa de soja» →
+// «salsa de soja sin gluten, tamari»). Lo que no tiene versión (bulgur, cuscús, seitán) se queda.
+//   3. Red de seguridad: si tras adaptar lo quitado sigue en algún texto, el plato no sale (`_fueraQuitar`). Para el
+//      gluten, con la lista explícita de Javi y con alergenos.js, sin contar las versiones «sin gluten».
+// Frutos secos, sésamo, pescado, marisco y soja siguen quitando el plato entero. SIBO sigue con fodmap.js, antes.
 //
 // Solo filtros y sustituciones en orden: no puntúa ni ordena platos.
 
 import { SUSTITUTOS } from '../data/sustitutos.js';
 import { PROTAGONISTAS } from '../data/protagonistas.js';
 import { eliminadoEn, formas, norm } from './eliminados.js';
-import { alergenosDeTexto } from '../engine2/nutrientes/alergenos.js';
-import { adaptarTextoLactosa } from '../engine2/nutrientes/lactosa.js';
+import { tieneAlergeno } from '../engine2/nutrientes/alergenos.js';
 import { quitarAjoDeTexto, esSoloAjo } from '../engine2/nutrientes/fodmap.js';
 import { leerComida } from './medidor/leerComida.js';
 
@@ -38,16 +38,60 @@ const ADJ = '(?:\\s+(?:cherry|morad[ao]s?|dulces?|roj[ao]s?|verdes?|maduros?|fre
 const NUM = '(?:(?:\\d+(?:[.,]\\d+)?|½|medio|media)\\s+)';
 
 // ─── Lo que la persona no come ───────────────────────────────────────────────────────────────────
-const GLUTEN_ADAPTABLE = 'pan rallado|pan|pastas?|espaguetis|macarrones|fideos|tallarines|harinas?';
+// ─── Intolerancias con versión «sin» (decisión de Javi del 2026-12-17) ─────────────────────────────
+// Con intolerancia a la lactosa o al gluten no se quita ni se cambia por otra cosa: cada ingrediente pasa a su
+// versión sin lactosa o sin gluten («queso rallado» → «queso rallado sin lactosa», «harina» → «harina sin
+// gluten»). Lo que no tiene versión sin gluten (seitán, cuscús, bulgur) se queda y el plato no sale.
+const LACTEOS = 'leche|yogur(?:es)?|quesos?|mozzarella|parmesano|feta|reques[oó]n|ricotta|burrata|mantequilla|nata|bechamel|k[eé]fir|skyr|cuajada|crema de leche';
+const ADJ_LACTEO = 'fresco|frescos|batido|rallado|griego|natural|desnatad[oa]|semidesnatad[oa]|entera|light|0 ?%|curado|semicurado|tierno|de cabra|de oveja|manchego|en lonchas|tipo burgos|bajo en grasa|ligera|reducida|en dados|para cocinar|para montar|azul|cottage|de burgos|light rallado';
+// Ingredientes con gluten que tienen versión sin gluten, y platos cuyo nombre ya dice el gluten («croquetas»).
+const CON_GLUTEN = 'harinas?(?: de trigo)?|pan rallado|panko|pan|pita|picatostes|masas?(?: de (?:empanada|pizza|hojaldre|empanadillas|quebrada))?|hojaldre|obleas(?: de gyoza)?|placas de (?:canel[oó]n|canelones|lasa[ñn]a)|lasa[ñn]as?|canel[oó]n(?:es)?|pastas?|espaguetis|macarrones|fideos|fideu[aá]|tallarines|gnocchi|[ñn]oquis|tortillas? (?:integral(?:es)?|de trigo)|wraps?|salsa de soja(?: baja en sal)?|soja baja en sal|salsa teriyaki|teriyaki|ponzu|salsa hoisin|cerveza|croquetas?|empanad[ao]s?|empanadillas?|rebozad[ao]s?|gyozas?|ramen|udon|tempura|bechamel|galletas?';
+const ADJ_GLUTEN = 'integral|integrales|dur[oa]|finos|corta|larga|de pueblo|de molde|blanco|blanca|brioche|tostad[oa]s?|para burger|de hamburguesa|grande|pequeñ[oa]|del d[ií]a anterior|caser[oa]s?|gallega|fresca|seca|rubia|negra|baja en sal|espesa|fina';
+// Lo que no lleva gluten aunque lo nombre: «X sin gluten», trigo sarraceno, fideos de arroz, harina de maíz, tamari…
+const NO_GLUTEN_DETRAS = /^\s+(sin gluten|de (arroz|ma[ií]z|garbanzos?|lentejas?|trigo sarraceno|miso|s[eé]samo|curry|tomate|gochujang|aceitunas|chile))/i;
+const NO_LACTOSA_DETRAS = /^\s+(sin lactosa|de (coco|tigre|almendras?|arroz|avena|soja|cacahuete)|vegetal|vegan[oa])/i;
+
+function versionSinDe(palabras, adjetivos, sufijo, noDetras) {
+  const re = new RegExp(`(?<![${L}])(${palabras})((?:\\s+(?:${adjetivos}))*)(?![${L}])`, 'gi');
+  // «Masa sin gluten para empanada sin gluten» → «Masa para empanada sin gluten»: una vez por trozo.
+  // Solo dentro de un mismo ingrediente: a 1 o 2 palabras y sin saltar «y», «e», «o» ni «con» («la bechamel sin lactosa
+  // y el queso…», «del pan sin gluten pueden usarse 20 g de fideos sin gluten»).
+  const doble = new RegExp(` ${sufijo}((?:\\s(?!(?:y|e|o|con)\\s)[^\\s,.;:·()]+){1,2}) ${sufijo}`, 'gi');
+  return (texto) => {
+    if (texto == null) return texto;
+    const t = String(texto).replace(re, (m, w, adj, off, str) => {
+      if (noDetras.test(str.slice(off + m.length))) return m;
+      if (/^(harina|harinas) de trigo$/i.test(w)) return `${w.replace(/ de trigo$/i, '')}${adj} ${sufijo}`;
+      return `${m} ${sufijo}`;
+    });
+    return t.replace(doble, (m, entre) => `${entre} ${sufijo}`);
+  };
+}
+const sinLactosaEnTexto = versionSinDe(LACTEOS, ADJ_LACTEO, 'sin lactosa', NO_LACTOSA_DETRAS);
+// «Pan de espelta de masa madre o sin gluten»: el plato ya da la opción; se queda la versión sin gluten.
+const O_SIN_GLUTEN = /\b(pan|pasta|harina)\b[^,·()]*?\s+o\s+sin gluten/gi;
+const sinGlutenEnTexto = versionSinDe(CON_GLUTEN, ADJ_GLUTEN, 'sin gluten', NO_GLUTEN_DETRAS);
+// Para detectar: se borran las versiones «sin» (el ingrediente, sus adjetivos y el «sin X») y las excepciones.
+// Hasta 5 palabras entre el ingrediente y el «sin X», sin saltar «y», «e», «o», «con» ni signos («pan integral para
+// burger sin gluten», «queso bajo en grasa sin lactosa»).
+const reBorrar = (palabras, adjetivos, sufijo) => new RegExp(`(?<![${L}])(?:${palabras})(?:\\s+(?!(?:y|e|o|con)\\s)[${L}0-9%]+){0,5}\\s+${sufijo}`, 'gi');
+const BORRA_SIN_GLUTEN = reBorrar(CON_GLUTEN, ADJ_GLUTEN, 'sin gluten');
+const BORRA_SIN_LACTOSA = reBorrar(LACTEOS, ADJ_LACTEO, 'sin lactosa');
+const NO_GLUTEN = /(\S+ )?sin gluten|trigo sarraceno|tamari|\b(fideos|pasta|espaguetis|harina|pan|tortillas?)\s+de\s+(arroz|ma[ií]z|garbanzos?|lentejas?|trigo sarraceno)\b|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas|chile)/gi;
+const sinExcepcionesGluten = (t) => String(t || '').replace(BORRA_SIN_GLUTEN, ' ').replace(NO_GLUTEN, ' ');
+const sinExcepcionesLactosa = (t) => String(t || '').replace(BORRA_SIN_LACTOSA, ' ');
+// Lista explícita de Javi: si tras adaptar queda cualquiera, el plato no sale.
 const GLUTEN_LISTA = /\b(trigo|harinas?|pan|pan rallado|pastas?|espaguetis|macarrones|fideos|tallarines|lasa[ñn]as?|canel[oó]n(es)?|cusc[uú]s|bulgur|cebada|centeno|cerveza|salsa de soja|seit[aá]n|obleas?|masas?)\b/i;
 
-// Lo que no lleva gluten aunque lo parezca: «X sin gluten», el trigo sarraceno (alforfón) y la pasta de arroz,
-// maíz o legumbres.
-const NO_GLUTEN = /(\S+ )?sin gluten|trigo sarraceno|\b(fideos|pasta|espaguetis|harina|pan)\s+de\s+(arroz|ma[ií]z|garbanzos?|lentejas?|trigo sarraceno)\b/gi;
-const sinExcepcionesGluten = (t) => String(t || '').replace(NO_GLUTEN, ' ');
-
 /** Lo que el perfil no come y se puede adaptar: alimentos eliminados e intolerancias adaptables. */
+// Se guarda por lista de eliminados e intolerancias: el filtro lo pide con cada plato del catálogo.
+const QUITADOS = new Map();
 export function quitadosDe(profile) {
+  const k = JSON.stringify([(profile && profile.eliminatedFoods) || [], (profile && profile.intolerances) || []]);
+  if (!QUITADOS.has(k)) QUITADOS.set(k, Object.freeze(calcularQuitados(profile)));
+  return QUITADOS.get(k);
+}
+function calcularQuitados(profile) {
   const out = [];
   for (const e of (profile && profile.eliminatedFoods) || []) {
     const w = String(e).trim();
@@ -57,9 +101,9 @@ export function quitadosDe(profile) {
     out.push({ clave: norm(w), etiqueta: `alimento eliminado: «${w}»`, afecta: (t) => eliminadoEn(t, w), palabras, ajo: ws.length === 1 && ['ajo', 'ajos'].includes(ws[0]) });
   }
   const intol = new Set((profile && profile.intolerances) || []);
-  if (intol.has('huevo')) out.push({ clave: 'huevo', intolerancia: 'huevo', etiqueta: 'intolerancia: huevo', afecta: (t) => alergenosDeTexto(t).has('huevo'), palabras: 'huevos?|claras?|yemas?' });
-  if (intol.has('lactosa')) out.push({ clave: 'lactosa', intolerancia: 'lactosa', etiqueta: 'intolerancia: lactosa', afecta: (t) => alergenosDeTexto(t).has('lactosa'), palabras: 'leche|yogur(?:es)?|quesos?|nata|mantequilla|reques[oó]n|ricotta|mozzarella|parmesano|feta|burrata|k[eé]fir' });
-  if (intol.has('gluten')) out.push({ clave: 'gluten', intolerancia: 'gluten', etiqueta: 'intolerancia: gluten', afecta: (t) => { const x = sinExcepcionesGluten(t); return alergenosDeTexto(x).has('gluten') || GLUTEN_LISTA.test(x); }, palabras: GLUTEN_ADAPTABLE });
+  if (intol.has('huevo')) out.push({ clave: 'huevo', intolerancia: 'huevo', etiqueta: 'intolerancia: huevo', afecta: (t) => tieneAlergeno(t, 'huevo'), palabras: 'huevos?|claras?|yemas?' });
+  if (intol.has('lactosa')) out.push({ clave: 'lactosa', intolerancia: 'lactosa', etiqueta: 'intolerancia: lactosa', afecta: (t) => tieneAlergeno(sinExcepcionesLactosa(t), 'lactosa'), palabras: LACTEOS });
+  if (intol.has('gluten')) out.push({ clave: 'gluten', intolerancia: 'gluten', etiqueta: 'intolerancia: gluten', afecta: (t) => { const x = sinExcepcionesGluten(t); return tieneAlergeno(x, 'gluten') || GLUTEN_LISTA.test(x); }, palabras: CON_GLUTEN });
   return out;
 }
 
@@ -67,7 +111,7 @@ export const conQuitar = (profile) => quitadosDe(profile).length > 0;
 
 // Gluten y lactosa tienen versión «sin» (pasta sin gluten, yogur sin lactosa): un protagonista que la tiene no
 // echa el plato.
-const versionSin = (texto, q) => (q.intolerancia === 'gluten' ? sinGlutenEnTexto(texto) : q.intolerancia === 'lactosa' ? adaptarTextoLactosa(texto) : texto);
+const versionSin = (texto, q) => (q.intolerancia === 'gluten' ? sinGlutenEnTexto(texto) : q.intolerancia === 'lactosa' ? sinLactosaEnTexto(texto) : texto);
 
 // ─── Protagonistas (decidirQuitar) ───────────────────────────────────────────────────────────────
 const tuplaDeId = (id) => { if (!String(id).startsWith('[')) return null; try { return JSON.parse(id); } catch { return null; } };
@@ -188,8 +232,35 @@ function borde(re) { return `(?<![${L}])${re}(?![${L}])`; }
 const VERBOS_SOLO = '(?:a[ñn]ade|echa|incorpora|agrega|espolvorea|termina con|decora con|sirve con|acompa[ñn]a con)';
 // Frases cuyo único objeto es el ingrediente («Hierve los huevos 10 min, pélalos y córtalos en cuartos.»): si
 // detrás del verbo y el ingrediente no se nombra ningún otro de la compra, la frase se va entera.
+// Las expresiones de cada alimento quitado se compilan una vez.
+const REGLAS = new Map();
+function reglasDe(palabras) {
+  if (REGLAS.has(palabras)) return REGLAS.get(palabras);
+  // Con su cantidad entre paréntesis detrás, si la lleva («Cebolla (40g)»).
+  const X = borde(`${NUM}?${patron(palabras)}(?:\\s*\\([^)]*\\))?`);
+  const r = {
+    frase: new RegExp(`^[${L}]+\\s+${borde(`${NUM}?${patron(palabras)}`)}`, 'i'),
+    trozos: [
+      // Frase que solo añade el ingrediente: fuera entera.
+      [new RegExp(`(^|(?<=[.!?]\\s))${VERBOS_SOLO}\\s+${X}(\\s+\\d+\\s*min)?(\\s+(por encima|al final|al servir))?\\s*\\.(?=\\s|$)`, 'gi'), ''],
+      // «limón, orégano y ajo» → «limón y orégano».
+      [new RegExp(`,\\s*([^,.;·()]+?)\\s+y\\s+${X}(?!\\s*,)`, 'gi'), (m, x) => ` y ${x}`],
+      [new RegExp(`\\bcon\\s+${X}\\s+y\\s+`, 'gi'), 'con '],
+      [new RegExp(`\\s+y\\s+${X}\\s*,`, 'gi'), ','],
+      [new RegExp(`,\\s*${X}`, 'gi'), ''],
+      [new RegExp(`(^|(?<=[\\s·(]))${X},\\s*`, 'gi'), ''],
+      [new RegExp(`\\s+y\\s+${X}`, 'gi'), ''],
+      [new RegExp(`(^|(?<=[\\s·(]))${X}\\s+y\\s+`, 'gi'), ''],
+      [new RegExp(`\\s+con\\s+${X}`, 'gi'), ''],
+      [new RegExp(`\\s*·\\s*${X}(?=\\s*(·|$))`, 'gi'), ''],
+    ],
+  };
+  REGLAS.set(palabras, r);
+  return r;
+}
+
 function quitarFrases(texto, q, otros) {
-  const X = new RegExp(`^[${L}]+\\s+${borde(`${NUM}?${patron(q.palabras)}`)}`, 'i');
+  const X = reglasDe(q.palabras).frase;
   const sobra = (f) => {
     const m = f.match(X);
     if (!m) return false;
@@ -217,22 +288,7 @@ function quitarDeTexto(texto, q, otros = []) {
   let t = String(texto);
   if (q.ajo) t = quitarAjoDeTexto(t);
   t = quitarFrases(t, q, otros);
-  // Con su cantidad entre paréntesis detrás, si la lleva («Cebolla (40g)»).
-  const X = borde(`${NUM}?${patron(q.palabras)}(?:\\s*\\([^)]*\\))?`);
-  const reglas = [
-    // Frase que solo añade el ingrediente: fuera entera.
-    [new RegExp(`(^|(?<=[.!?]\\s))${VERBOS_SOLO}\\s+${X}(\\s+\\d+\\s*min)?(\\s+(por encima|al final|al servir))?\\s*\\.(?=\\s|$)`, 'gi'), ''],
-    // «limón, orégano y ajo» → «limón y orégano».
-    [new RegExp(`,\\s*([^,.;·()]+?)\\s+y\\s+${X}(?!\\s*,)`, 'gi'), (m, x) => ` y ${x}`],
-    [new RegExp(`\\bcon\\s+${X}\\s+y\\s+`, 'gi'), 'con '],
-    [new RegExp(`\\s+y\\s+${X}\\s*,`, 'gi'), ','],
-    [new RegExp(`,\\s*${X}`, 'gi'), ''],
-    [new RegExp(`(^|(?<=[\\s·(]))${X},\\s*`, 'gi'), ''],
-    [new RegExp(`\\s+y\\s+${X}`, 'gi'), ''],
-    [new RegExp(`(^|(?<=[\\s·(]))${X}\\s+y\\s+`, 'gi'), ''],
-    [new RegExp(`\\s+con\\s+${X}`, 'gi'), ''],
-    [new RegExp(`\\s*·\\s*${X}(?=\\s*(·|$))`, 'gi'), ''],
-  ];
+  const reglas = reglasDe(q.palabras).trozos;
   for (const [re, por] of reglas) t = t.replace(re, por);
   return limpiar(t, texto);
 }
@@ -255,13 +311,6 @@ function cambiarEnTexto(texto, q, nombre, opcion) {
     return `${articulo(art.trim(), opcion)} ${nuevo}`;
   });
   return limpiar(t, texto);
-}
-
-function sinGlutenEnTexto(texto) {
-  if (texto == null) return texto;
-  const re = new RegExp(borde(`(${GLUTEN_ADAPTABLE})(?:\\s+(?:integral|integrales|finos|corta|larga|de pueblo|de molde|blanco|brioche|del d[ií]a anterior))*`), 'gi');
-  // «Harina de trigo» no: la cambia la tabla de sustitutos (maicena). «Fideos de arroz» no llevan gluten.
-  return String(texto).replace(re, (m, w, off, s) => (/^\s+(sin gluten|de trigo\b(?! sarraceno)|de (arroz|ma[ií]z|garbanzos?|lentejas?|trigo sarraceno))/i.test(s.slice(off + m.length)) ? m : `${w} sin gluten`));
 }
 
 const LIMPIEZA = [
@@ -323,23 +372,33 @@ export function adaptarComidaQuitar(meal, quitados) {
   let m = { ...meal, shopping: [...(meal.shopping || [])], recipe: Array.isArray(meal.recipe) ? [...meal.recipe] : meal.recipe };
   const hechos = [];
   // Otros ingredientes de la compra (primera palabra), para saber si una frase habla de algo más.
-  const otrosDe = (q) => m.shopping.filter((l) => !q.afecta(l)).map((l) => norm(l.replace(/\s*\(.*$/, '')).split(/[\s:]+/).find((w) => w.length >= 4)).filter(Boolean);
+  // Se calcula una vez por cambio de la compra, no en cada campo de texto.
+  const otrosCache = new Map();
+  const otrosDe = (q) => {
+    const k = `${q.clave}|${m.shopping.join('|')}`;
+    if (!otrosCache.has(k)) otrosCache.set(k, m.shopping.filter((l) => !q.afecta(l)).map((l) => norm(l.replace(/\s*\(.*$/, '')).split(/[\s:]+/).find((w) => w.length >= 4)).filter(Boolean));
+    return otrosCache.get(k);
+  };
   const mapTextos = (f) => {
     m.title = f(m.title); m.p1 = f(m.p1); m.p2 = f(m.p2);
     if (Array.isArray(m.recipe)) m.recipe = m.recipe.map((p) => (typeof p === 'string' ? f(p) : p)).filter((p) => p !== '');
   };
   for (const q of quitados) {
     if (!q.afecta(textoDe(m))) continue;
-    // Intolerancias con versión sin el alérgeno: lactosa (D-110) y gluten («X sin gluten»).
-    if (q.intolerancia === 'lactosa') {
-      const antes = textoDe(m);
-      mapTextos(adaptarTextoLactosa); m.shopping = m.shopping.map(adaptarTextoLactosa);
-      if (textoDe(m) !== antes) hechos.push({ alimento: q.clave, accion: 'cambia', de: 'lácteos', a: 'sin lactosa' });
-    }
-    if (q.intolerancia === 'gluten') {
-      const antes = textoDe(m);
-      mapTextos(sinGlutenEnTexto); m.shopping = m.shopping.map(sinGlutenEnTexto);
-      if (textoDe(m) !== antes) hechos.push({ alimento: q.clave, accion: 'cambia', de: 'pan, pasta y harina', a: 'sin gluten' });
+    // Lactosa y gluten: cada ingrediente pasa a su versión «sin»; lo que no la tiene se queda y lo ve la red de
+    // seguridad. Nunca se quita ni se cambia por otra cosa.
+    if (q.intolerancia === 'lactosa' || q.intolerancia === 'gluten') {
+      const sinX = q.intolerancia === 'lactosa' ? sinLactosaEnTexto : (t) => sinGlutenEnTexto(t == null ? t : String(t).replace(O_SIN_GLUTEN, '$1 sin gluten'));
+      const antesTexto = textoDe(m);
+      const n0 = hechos.length;
+      mapTextos(sinX);
+      m.shopping = m.shopping.map((l) => {
+        const nueva = sinX(l).replace(/^(salsa de soja|soja)( baja en sal)? sin gluten/i, 'Salsa de soja sin gluten, tamari');
+        if (nueva !== l) hechos.push({ alimento: q.clave, accion: 'cambia', de: l.replace(/\s*\(.*$/, '').trim(), a: nueva.replace(/\s*\(.*$/, '').trim() });
+        return nueva;
+      });
+      if (hechos.length === n0 && textoDe(m) !== antesTexto) hechos.push({ alimento: q.clave, accion: 'cambia', de: q.clave, a: `sin ${q.clave}` });
+      continue;
     }
     const compra = [];
     for (const linea of m.shopping) {
@@ -377,6 +436,6 @@ export function adaptarComidaQuitar(meal, quitados) {
 /** Solo el título (comida doble: cada plato ya se adaptó por separado). */
 export function adaptarTituloQuitar(titulo, quitados) {
   let t = titulo;
-  for (const q of quitados) if (q.afecta(t)) t = quitarDeTexto(t, q);
+  for (const q of quitados) if (q.afecta(t)) t = q.intolerancia === 'lactosa' || q.intolerancia === 'gluten' ? versionSin(t, q) : quitarDeTexto(t, q);
   return t;
 }

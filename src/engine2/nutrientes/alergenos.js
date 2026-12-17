@@ -16,12 +16,12 @@ const R = (s) => new RegExp(s, 'i');
 
 export const ALERGENOS = Object.freeze({
   gluten: {
-    si: R('\\bpan\\b|pan de|pan integral|pan rallado|baguette|brioche|pita|tortilla (integral|de trigo)|wrap|pasta|espagueti|macarr|tallar|lasa[ñn]a|fideo|fideu|harina|cusc[uú]s|bulgur|seit[aá]n|cebada|centeno|espelta|trigo|avena|muesli|granola|cereal|galleta|bizcocho|\\bmasas?\\b|empanad|hojaldre|croqueta|rebozad|empanizad|gyoza|ramen|udon|cerveza|salsa de soja|soja baja|teriyaki|ponzu|tostada|picatoste|gnocchi|[ñn]oqui|bechamel|tempura|panko|canel[oó]n|canelones|placas de (canel|lasa)'),
-    no: R('pan rallado sin gluten|(\\S+ )?(de |integral )?sin gluten|(cancha|ma[ií]z|almendras?|semillas?|s[eé]samo|pipas?|cacahuetes?|frutos secos) tostad[ao]s?|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas)|fideos de arroz|harina de (ma[ií]z|arroz|garbanzo)|tortillas? de ma[ií]z|pan de ma[ií]z|tamari'),
+    si: R('\\bpan\\b|pan de|pan integral|pan rallado|baguette|brioche|pita|tortilla (integral|de trigo)|wrap|pasta|espagueti|macarr|tallar|lasa[ñn]a|fideo|fideu|harina|cusc[uú]s|bulgur|seit[aá]n|cebada|centeno|espelta|trigo|avena|muesli|granola|cereal|galleta|bizcocho|\\bmasas?\\b|empanad|hojaldre|croqueta|rebozad|empanizad|gyoza|\\bramen\\b|\\budon\\b|cerveza|salsa de soja|soja baja|teriyaki|ponzu|tostada|picatoste|gnocchi|[ñn]oqui|bechamel|tempura|panko|canel[oó]n|canelones|placas de (canel|lasa)'),
+    no: R('(\\S+ )?(de |integral )?sin gluten|((?!(?:y|e|o|con)\\s)[a-záéíóúñü0-9%]+ ){1,5}sin gluten|(cancha|ma[ií]z|almendras?|semillas?|s[eé]samo|pipas?|cacahuetes?|frutos secos) tostad[ao]s?|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas|chile)|fideos de arroz|harina de (ma[ií]z|arroz|garbanzo)|tortillas? de ma[ií]z|pan de ma[ií]z|tamari'),
   },
   lactosa: {
     si: R('leche|yogur|queso|mozzarella|parmesano|feta|reques[oó]n|ricotta|burrata|mantequilla|nata\\b|bechamel|k[eé]fir|skyr|batido de|cuajada|natillas|helado|crema de leche|ghee'),
-    no: R('yogur griego sin lactosa|queso fresco batido sin lactosa|leche de tigre|leche de coco|bebida vegetal|leche vegetal|(\\S+ )?sin lactosa|leche de (almendra|avena|soja|arroz)|mantequilla de cacahuete|yogur(es)? (de soja|vegetal|de coco)|nata vegetal|bechamel vegetal|queso vegano'),
+    no: R('yogur griego sin lactosa|queso fresco batido sin lactosa|leche de tigre|leche de coco|bebida vegetal|leche vegetal|(\\S+ )?sin lactosa|((?!(?:y|e|o|con)\\s)[a-záéíóúñü0-9%]+ ){1,5}sin lactosa|leche de (almendra|avena|soja|arroz)|mantequilla de cacahuete|yogur(es)? (de soja|vegetal|de coco)|nata vegetal|bechamel vegetal|queso vegano'),
   },
   huevo: {
     si: R('huevo|clara|yema|tortilla(?!s? (integral|de trigo|de ma[ií]z|grande))|revuelto|mayonesa|alioli|carbonara|shakshuka|rebozad|brioche|merengue|flan|pasta fresca|croqueta'),
@@ -59,18 +59,21 @@ export const ALERGENOS = Object.freeze({
 
 export const CLAVES_ALERGENOS = Object.freeze(Object.keys(ALERGENOS));
 
+// La versión global de cada excepción se compila una vez.
+const NO_GLOBAL = Object.freeze(Object.fromEntries(Object.entries(ALERGENOS).filter(([, a]) => a.no).map(([k, a]) => [k, new RegExp(a.no.source, 'gi')])));
+
+/** ¿Lleva el texto este alérgeno? Lo mismo que alergenosDeTexto(texto).has(clave), mirando solo ese. */
+export function tieneAlergeno(texto, clave) {
+  const t = String(texto || '');
+  const { si } = ALERGENOS[clave];
+  if (!si.test(t)) return false;
+  // La excepción solo anula si no queda ninguna otra mención del alérgeno.
+  return !NO_GLOBAL[clave] || si.test(t.replace(NO_GLOBAL[clave], ' '));
+}
+
 /** Alérgenos de una línea de texto (sin las excepciones que lo descartan). */
 export function alergenosDeTexto(texto) {
-  const t = String(texto || '');
   const out = new Set();
-  for (const [clave, { si, no }] of Object.entries(ALERGENOS)) {
-    if (!si.test(t)) continue;
-    // La excepción solo anula si no queda ninguna otra mención del alérgeno.
-    if (no) {
-      const sinExcepciones = t.replace(new RegExp(no.source, 'gi'), ' ');
-      if (!si.test(sinExcepciones)) continue;
-    }
-    out.add(clave);
-  }
+  for (const clave of CLAVES_ALERGENOS) if (tieneAlergeno(texto, clave)) out.add(clave);
   return out;
 }

@@ -2720,7 +2720,7 @@ export const RECETARIOS_COMBOS = congelar([
         "Cuece el huevo 10 min y pícalo.",
         "Pica el tomate, el pimiento y la cebolleta en dados pequeños.",
         "Mezcla todo, aliña y deja 15 min en la nevera antes de comer.",
-        "Opcional: atún al natural, 50 g (1 lata pequeña,."
+        "Opcional: atún al natural, 50 g (1 lata pequeña)."
       ]
     },
     "engine2": {

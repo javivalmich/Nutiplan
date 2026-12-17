@@ -1,11 +1,11 @@
-// Quitar ingredientes (D-127, propuesta), paso 6: MEDICIÓN, no cambia reglas.
+// Quitar ingredientes (D-127), paso 6: MEDICIÓN, no cambia reglas.
 //   1. Platos que pierden 3 o más aromáticos o especias (grupos «Aromático» y «Especia» de sustitutos.csv), con
 //      «sin ajo», «sin cebolla» y las dos a la vez (pendiente de Javi: ¿filtro para esos platos?).
-//   2. Perfil celíaco: qué platos entran con la adaptación al gluten y cómo quedan.
+//   2. Celíaco y sin lactosa: qué platos entran con la versión «sin», cuáles siguen fuera y por qué.
 //   3. Tres menús de ejemplo (semanas 60-62) del perfil estándar sin ajo, con lo que se ha cambiado.
 //
-// Uso: node --import ./scripts/banco/resolver.mjs scripts/banco/medicion/quitarEjemplos.mjs <salida.md> [antes.json]
-//   antes.json: la salida de quitarIngredientes.mjs en main (para la lista de platos del celíaco de antes).
+// Uso: node --import ./scripts/banco/resolver.mjs scripts/banco/medicion/quitarEjemplos.mjs <salida.md>
+//   Los platos de antes (main 6b0e967) de celíaco y sin lactosa: quitar-ingredientes/*-antes-ids.json.
 import fs from 'node:fs';
 
 const R = new URL('../../../', import.meta.url).href;
@@ -16,7 +16,7 @@ const { SUSTITUTOS } = await import(R + 'src/data/sustitutos.js');
 const { FREEFORM_POOL } = await import(R + 'src/data/freeformPool.js');
 const { PERFILES, clonar, MES } = await import(R + 'scripts/banco/perfiles.mjs');
 
-const [salida, antesIds] = process.argv.slice(2);
+const [salida] = process.argv.slice(2);
 const callado = (f) => { const l = console.log, e = console.error, w = console.warn; console.log = console.error = console.warn = () => {}; try { return f(); } finally { console.log = l; console.error = e; console.warn = w; } };
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const grupoDe = (nombre) => { const f = SUSTITUTOS.find((s) => new RegExp(s.patron).test(norm(nombre))); return f ? f.grupo : null; };
@@ -37,25 +37,33 @@ for (const quitados of [['ajo'], ['cebolla'], ['ajo', 'cebolla']]) {
 }
 md.push('');
 
-// 2. Celíaco
-const CEL = PERFILES.find((p) => p.id === 'celiaco-2400');
-const rc = callado(() => filtrarCatalogo(base, clonar(CEL.perfil), CEL.kcal));
-const glutenAdaptados = rc.adaptados.filter((a) => a.cambios.some((c) => c.alimento === 'gluten'));
-md.push('## 2. Perfil celíaco (celiaco-2400)', '');
-let antes = null;
-if (antesIds && fs.existsSync(antesIds)) antes = new Set(JSON.parse(fs.readFileSync(antesIds, 'utf8')));
-md.push(`Platos de comida o cena: ${antes ? `${antes.size} → ` : ''}${rc.catalogo.length}. Adaptados al gluten: ${glutenAdaptados.length}.`, '');
-if (antes) {
-  const entran = rc.catalogo.filter((d) => !antes.has(d.id));
-  const salen = [...antes].filter((id) => !rc.catalogo.some((d) => d.id === id));
-  md.push(`Entran ${entran.length}; salen ${salen.length}${salen.length ? `: ${salen.join(', ')}` : ''}.`, '');
+// 2. Celíaco y sin lactosa: versión «sin» de cada ingrediente (D-127)
+const { adaptarSiProcede } = await import(R + 'src/plan/adaptar.js');
+const { componerPlato } = await import(R + 'src/plan/textos/componer.js');
+const { quitadosDe } = await import(R + 'src/plan/quitar.js');
+const DIR = new URL('quitar-ingredientes/', import.meta.url);
+for (const [pid, intol, antesArchivo] of [['celiaco-2400', 'gluten', 'celiaco-antes-ids.json'], ['sin-lactosa-2000', 'lactosa', 'sin-lactosa-antes-ids.json']]) {
+  const P = PERFILES.find((p) => p.id === pid);
+  const r = callado(() => filtrarCatalogo(base, clonar(P.perfil), P.kcal));
+  const adaptadosI = r.adaptados.filter((a) => a.cambios.some((c) => c.alimento === intol));
+  const antes = new Set(JSON.parse(fs.readFileSync(new URL(antesArchivo, DIR), 'utf8')));
+  const entran = r.catalogo.filter((d) => !antes.has(d.id));
+  const salen = [...antes].filter((id) => !r.catalogo.some((d) => d.id === id));
+  md.push(`## 2. ${pid}: versión sin ${intol}`, '');
+  md.push(`Platos de comida o cena: ${antes.size} → ${r.catalogo.length}. Adaptados: ${adaptadosI.length}. Entran ${entran.length}; salen ${salen.length}${salen.length ? `: ${salen.join(', ')}` : ''}.`, '');
+  const q = quitadosDe(clonar(P.perfil)).find((x) => x.intolerancia === intol);
+  md.push('Siguen fuera:', '');
+  for (const x of r.quitados) {
+    const d = base.find((y) => y.id === x.id);
+    const m = callado(() => adaptarSiProcede({ ...componerPlato(d, 'comida', P.kcal), title: d.nombre, _dishId: d.id }, clonar(P.perfil)));
+    const textos = [m.title, m.p1, m.p2, ...(m.shopping || []), ...(m.recipe || []).filter((z) => typeof z === 'string')];
+    const culpa = q ? textos.filter((z) => q.afecta(z)).slice(0, 1) : [];
+    md.push(`- ${x.nombre}: ${x.motivo}${culpa.length ? ` («${culpa[0].slice(0, 100)}»)` : ' (lo dice la ficha del plato; el texto no nombra ningún ingrediente que adaptar)'}`);
+  }
+  md.push('', '| Plato | Cambios |', '|---|---|');
+  for (const a of adaptadosI) md.push(`| ${a.nombre} | ${a.cambios.filter((c) => c.alimento === intol).map((c) => `${c.de} → ${c.a}`).join('; ')} |`);
+  md.push('');
 }
-md.push('| Plato | Cambios |', '|---|---|');
-for (const a of glutenAdaptados) md.push(`| ${a.nombre} | ${a.cambios.map((c) => (c.accion === 'quita' ? `sin ${c.de.toLowerCase()}` : `${c.de} → ${c.a}`)).join('; ')} |`);
-md.push('');
-const motivos = {};
-for (const q of rc.quitados) { const k = String(q.motivo).replace(/\(.*$/, '').trim(); motivos[k] = (motivos[k] || 0) + 1; }
-md.push('Siguen fuera, por motivo:', '', ...Object.entries(motivos).sort((a, b) => b[1] - a[1]).map(([k, n]) => `- ${k}: ${n}`), '');
 
 // 3. Menús sin ajo
 md.push('## 3. Tres menús de ejemplo: perfil estándar sin ajo (semanas 60-62)', '');

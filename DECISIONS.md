@@ -5263,3 +5263,83 @@ Medido
 
 Estado resultante
 El catálogo tiene 126 platos de los recetarios, 29 de ellos ocasionales, que salen como mucho uno por semana.
+
+## D-127 — [2026-12-17] Quitar ingredientes en vez de quitar platos; intolerancias a lactosa y gluten con la versión «sin» (amplía D-103, D-104 y D-110)
+
+Decide: Javi (2026-12-16 y 2026-12-17). Rama `motor/quitar-ingredientes`, PR #41. Datos: `sustitutos.csv` e `ingredientes-por-plato.csv` de Javi (`scripts/quitar-ingredientes/generar.mjs` → `src/data/sustitutos.js` y `src/data/protagonistas.js`).
+
+Decisión
+1. **Alimento eliminado** (la persona no come X): el plato se adapta en vez de desaparecer, salvo que X sea su protagonista.
+   - **Protagonistas.** El plato no sale si X toca un protagonista:
+     - platos redactados, de dieta y de los recetarios: los de `protagonistas.js`;
+     - proteína añadida por el catálogo, también protagonista: el huevo en las filas 38, 39 y 115 de la hoja y el lacón en la 114;
+     - plantilla: la proteína de la tupla;
+     - siempre: la proteína principal de la ficha (`claveP`).
+   - **Adaptación** (`src/plan/quitar.js`, dentro de `adaptarSiProcede`, después de la dieta y de SIBO):
+     - cada línea de la compra con X se quita o se cambia;
+     - manda primero lo que dice el plato en `protagonistas.js` y, si no, la tabla general `sustitutos.js`; gana la primera fila que casa;
+     - los 7 sustitutos de la hoja escritos como frase siguen la tabla de la propuesta;
+     - el sustituto es la primera opción que la persona come, que no esté ya en el plato y que valga cocinada si el plato la cocina (el pepino, solo en crudo). Si no queda ninguna, se quita;
+     - la compra conserva los gramos y el medidor recalcula;
+     - del texto se quita o se cambia solo el trozo afectado, como en D-125: con el artículo, «medio/media» y el participio concordados, y sin las oraciones cuyo único objeto es X ni los «Opcional: …» que lo nombran;
+     - el título cambia con el resto.
+   - **Plantilla.** Si X es la verdura o el hidrato de la tupla y la tupla con la pieza cambiada ya está en el catálogo, el plato no sale: ya sale el otro.
+   - **Red de seguridad.** Si tras adaptar X sigue en algún texto, el plato no sale (`_fueraQuitar`).
+2. **Intolerancias** (corrección de Javi del 2026-12-17: no se tratan como alimentos eliminados):
+   - **Huevo:** se adapta quitándolo, como un alimento eliminado.
+   - **Lactosa:** no se quita ningún lácteo. Cada uno pasa a su versión sin lactosa: queso → «queso … sin lactosa» (mozzarella, parmesano, feta…), leche, yogur, nata, mantequilla y bechamel → «… sin lactosa». La proteína del plato no cambia.
+   - **Gluten (celíaco):** cada ingrediente con gluten pasa a su versión sin gluten, no a otra cosa:
+     - harina → harina sin gluten (no maicena);
+     - pan, pan rallado y picatostes → «… sin gluten»;
+     - masa de empanada o de pizza, obleas y placas de canelón o de lasaña → «… sin gluten»;
+     - pasta, fideos y gnocchi → «… sin gluten»;
+     - salsa de soja → «Salsa de soja sin gluten, tamari»;
+     - cerveza → cerveza sin gluten.
+
+     Solo se queda fuera lo que no tiene versión sin gluten: seitán, bulgur y cuscús.
+     El control final sigue: la lista explícita de Javi y después `alergenosDeTexto`, con el texto completo del plato adaptado. Ninguno de los dos cuenta como gluten «X sin gluten», el tamari, el trigo sarraceno ni la pasta, los fideos o la harina de arroz, maíz o legumbres (excepciones en `alergenos.js` y `quitar.js`).
+   - **Frutos secos, sésamo, pescado, marisco y soja:** siguen quitando el plato entero.
+3. **SIBO + alimento eliminado.** El filtro del catálogo mira el texto ya adaptado (dieta, SIBO y quitar). Con SIBO y «sin ajo» salen los mismos platos que con SIBO solo.
+4. **Sugerencia de la comida libre.** Se adapta al perfil como cualquier plato, también su nombre.
+5. **Fuera de este cambio:**
+   - desayunos y tentempiés (otro PR);
+   - comidas sin datos del plato: el filtro de siempre;
+   - platos que pierden la gracia al quitar sus aromáticos: pendientes.
+6. **Arreglos de paso:**
+   - la frase rota de la ensalada de garbanzos aliñados: ahora «Opcional: atún al natural, 50 g (1 lata pequeña).», en `scripts/recetarios/generar.mjs`;
+   - el lector lee «pan … sin gluten» como pan sin gluten.
+7. **Rendimiento.** Las expresiones de cada alimento quitado, la lista de quitados del perfil y la comprobación de un alérgeno (`tieneAlergeno`) se compilan o calculan una vez, no con cada plato del catálogo.
+
+Medido (`scripts/banco/medicion/quitar-ingredientes/resumen.md`)
+- **Perfil estándar**, platos de comida o cena que quedan:
+  - sin ajo 155 → 365;
+  - sin cebolla 241 → 366;
+  - sin tomate 243 → 321;
+  - sin huevo 289 → 312;
+  - sin guisantes 361 → 367;
+  - sin queso 338 → 348.
+- **Celíaco:** 269 → 366. Sigue fuera 1 plato, el falafel con tabulé de bulgur. Cuscús y seitán solo salen en platos de dieta.
+- **Sin lactosa:** 315 → 366. Sigue fuera 1 plato, las croquetas caseras de jamón: lo quita la ficha y el texto no nombra ningún lácteo que adaptar.
+- **Días sin proteína en el banco:**
+  - sin lactosa: 8 en main, 13 en la primera versión, 10 ahora. El medidor lee los mismos ingredientes con los mismos gramos; los 2 días de más vienen de que el walk elige entre 51 platos más;
+  - celíaco: 16 → 16.
+- **`generarPlan`, una semana, media de 10** (main → rama):
+  - sin restricciones: 129 → 124 ms;
+  - sin huevo: 98 → 130 ms;
+  - sin ajo: 85 → 198 ms;
+  - celíaco: 115 → 212 ms.
+
+  Lo que sube es unos 50 ms de adaptar el catálogo entero en `filtrarCatalogo`. El resto viene de que hay más platos: con todos los platos, el walk tarda lo mismo que en el perfil sin restricciones.
+- **Línea base del banco**, regenerada:
+  - celíaco, sin lactosa y sin atún cambian de menú;
+  - en SIBO y la vegana cambia solo la sugerencia del sábado, ahora adaptada;
+  - en los omnívoros y el ancla, solo la frase arreglada.
+
+Pendiente
+- Cuscús y bulgur para celíaco. Propuesta: quinoa en los dos. El seitán, sin sustituto.
+- Croquetas de jamón para sin lactosa.
+- Platos que pierden sus aromáticos (con ajo y cebolla a la vez, 2 pierden 3 o más contando la cebolla).
+- Desayunos y tentempiés.
+
+Estado resultante
+Quitar un alimento ya no vacía el catálogo: el plato se adapta salvo que lo quitado sea su protagonista. Con intolerancia a la lactosa o al gluten, el plato es el mismo, con cada ingrediente en su versión «sin».

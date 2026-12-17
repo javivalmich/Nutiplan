@@ -208,8 +208,26 @@ describe('intolerancias adaptables (paso 4)', { timeout: 120000 }, () => {
     expect(empanada.shopping).toContain('Masa para empanada sin gluten (160g)');
     expect(comida('Canelones de carne', { intolerances: ['gluten'] }).shopping).toContain('Placas de canelón sin gluten (4, 30g)');
     for (const n of ['Empanada gallega de atún con ensalada', 'Canelones de carne', 'Croquetas de pollo con ensalada', 'Merluza en salsa verde']) expect(sale(r, n), n).toBe(true);
-    // Lo que no tiene versión sin gluten (bulgur) se queda y el plato no sale.
-    expect(sale(r, 'Falafel con tabulé de bulgur y yogur de menta')).toBe(false);
+    // Bulgur y cuscús, sin versión sin gluten, pasan a quinoa, también en el nombre.
+    expect(sale(r, 'Falafel con tabulé de bulgur y yogur de menta')).toBe(true);
+    const falafel = comida('Falafel con tabulé de bulgur y yogur de menta', { intolerances: ['gluten'] });
+    expect(falafel.title).toBe('Falafel con tabulé de quinoa y yogur de menta');
+    expect(falafel.shopping).toContain('Quinoa (60g seco)');
+    expect(texto(falafel)).not.toMatch(/bulgur|cusc[uú]s/i);
+    expect(texto(falafel)).toMatch(/Cuece la quinoa/);
+  });
+  it('gluten: el seitán, sin versión sin gluten, sigue quitando el plato', () => {
+    const r = filtrar({ dieta: 'vegana', intolerances: ['gluten'] });
+    expect(r.catalogo.some((d) => /seit[aá]n/i.test(d.nombre))).toBe(false);
+    expect(r.quitados.some((x) => /seit[aá]n/i.test(x.nombre))).toBe(true);
+  });
+  it('lactosa: las croquetas de jamón pasan a «croquetas de jamón sin lactosa» en la compra y el nombre', () => {
+    const r = filtrar({ intolerances: ['lactosa'] });
+    expect(sale(r, 'Croquetas caseras de jamón al airfryer con ensalada')).toBe(true);
+    const m = comida('Croquetas caseras de jamón al airfryer con ensalada', { intolerances: ['lactosa'] });
+    expect(m.title).toBe('Croquetas caseras de jamón sin lactosa al airfryer con ensalada');
+    expect(m.shopping[0]).toMatch(/^Croquetas caseras de jamón( congeladas)? sin lactosa \(/);
+    expect(r.quitados).toEqual([]);
   });
   it('frutos secos, sésamo, pescado, marisco y soja siguen quitando el plato entero', () => {
     const r = filtrar({ intolerances: ['frutos_secos'] });

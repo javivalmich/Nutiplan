@@ -12,7 +12,8 @@
 //      el artículo concordado. La compra conserva los gramos; el medidor recalcula.
 // Intolerancia a la lactosa o al gluten: no se quita nada ni se cambia por otra cosa. Cada ingrediente pasa a su
 // versión «sin» («queso rallado» → «queso rallado sin lactosa», «harina» → «harina sin gluten», «salsa de soja» →
-// «salsa de soja sin gluten, tamari»). Lo que no tiene versión (bulgur, cuscús, seitán) se queda.
+// «salsa de soja sin gluten, tamari»). Bulgur y cuscús pasan a quinoa;
+// las croquetas, a «croquetas … sin lactosa». Lo que no tiene versión ni sustituto (seitán) se queda.
 //   3. Red de seguridad: si tras adaptar lo quitado sigue en algún texto, el plato no sale (`_fueraQuitar`). Para el
 //      gluten, con la lista explícita de Javi y con alergenos.js, sin contar las versiones «sin gluten».
 // Frutos secos, sésamo, pescado, marisco y soja siguen quitando el plato entero. SIBO sigue con fodmap.js, antes.
@@ -42,11 +43,14 @@ const NUM = '(?:(?:\\d+(?:[.,]\\d+)?|½|medio|media)\\s+)';
 // Con intolerancia a la lactosa o al gluten no se quita ni se cambia por otra cosa: cada ingrediente pasa a su
 // versión sin lactosa o sin gluten («queso rallado» → «queso rallado sin lactosa», «harina» → «harina sin
 // gluten»). Lo que no tiene versión sin gluten (seitán, cuscús, bulgur) se queda y el plato no sale.
-const LACTEOS = 'leche|yogur(?:es)?|quesos?|mozzarella|parmesano|feta|reques[oó]n|ricotta|burrata|mantequilla|nata|bechamel|k[eé]fir|skyr|cuajada|crema de leche';
-const ADJ_LACTEO = 'fresco|frescos|batido|rallado|griego|natural|desnatad[oa]|semidesnatad[oa]|entera|light|0 ?%|curado|semicurado|tierno|de cabra|de oveja|manchego|en lonchas|tipo burgos|bajo en grasa|ligera|reducida|en dados|para cocinar|para montar|azul|cottage|de burgos|light rallado';
+// Las croquetas (de jamón, de pollo…) llevan bechamel: pasan a «Croquetas de jamón sin lactosa», como con el gluten.
+const CROQUETAS = 'croquetas?(?: caseras?)?(?: de (?:jam[oó]n|pollo|bacalao|cocido|setas|espinacas|at[uú]n))?';
+const RE_CROQUETAS = new RegExp(`(?<![${L}])${CROQUETAS}(?![${L}])`, 'i');
+const LACTEOS = `${CROQUETAS}|leche|yogur(?:es)?|quesos?|mozzarella|parmesano|feta|reques[oó]n|ricotta|burrata|mantequilla|nata|bechamel|k[eé]fir|skyr|cuajada|crema de leche`;
+const ADJ_LACTEO = 'congelad[ao]s?|fresco|frescos|batido|rallado|griego|natural|desnatad[oa]|semidesnatad[oa]|entera|light|0 ?%|curado|semicurado|tierno|de cabra|de oveja|manchego|en lonchas|tipo burgos|bajo en grasa|ligera|reducida|en dados|para cocinar|para montar|azul|cottage|de burgos|light rallado';
 // Ingredientes con gluten que tienen versión sin gluten, y platos cuyo nombre ya dice el gluten («croquetas»).
-const CON_GLUTEN = 'harinas?(?: de trigo)?|pan rallado|panko|pan|pita|picatostes|masas?(?: de (?:empanada|pizza|hojaldre|empanadillas|quebrada))?|hojaldre|obleas(?: de gyoza)?|placas de (?:canel[oó]n|canelones|lasa[ñn]a)|lasa[ñn]as?|canel[oó]n(?:es)?|pastas?|espaguetis|macarrones|fideos|fideu[aá]|tallarines|gnocchi|[ñn]oquis|tortillas? (?:integral(?:es)?|de trigo)|wraps?|salsa de soja(?: baja en sal)?|soja baja en sal|salsa teriyaki|teriyaki|ponzu|salsa hoisin|cerveza|croquetas?|empanad[ao]s?|empanadillas?|rebozad[ao]s?|gyozas?|ramen|udon|tempura|bechamel|galletas?';
-const ADJ_GLUTEN = 'integral|integrales|dur[oa]|finos|corta|larga|de pueblo|de molde|blanco|blanca|brioche|tostad[oa]s?|para burger|de hamburguesa|grande|pequeñ[oa]|del d[ií]a anterior|caser[oa]s?|gallega|fresca|seca|rubia|negra|baja en sal|espesa|fina';
+const CON_GLUTEN = `harinas?(?: de trigo)?|pan rallado|panko|pan|pita|picatostes|masas?(?: de (?:empanada|pizza|hojaldre|empanadillas|quebrada))?|hojaldre|obleas(?: de gyoza)?|placas de (?:canel[oó]n|canelones|lasa[ñn]a)|lasa[ñn]as?|canel[oó]n(?:es)?|pastas?|espaguetis|macarrones|fideos|fideu[aá]|tallarines|gnocchi|[ñn]oquis|tortillas? (?:integral(?:es)?|de trigo)|wraps?|salsa de soja(?: baja en sal)?|soja baja en sal|salsa teriyaki|teriyaki|ponzu|salsa hoisin|cerveza|${CROQUETAS}|empanad[ao]s?|empanadillas?|rebozad[ao]s?|gyozas?|ramen|udon|tempura|bechamel|galletas?`;
+const ADJ_GLUTEN = 'congelad[ao]s?|integral|integrales|dur[oa]|finos|corta|larga|de pueblo|de molde|blanco|blanca|brioche|tostad[oa]s?|para burger|de hamburguesa|grande|pequeñ[oa]|del d[ií]a anterior|caser[oa]s?|gallega|fresca|seca|rubia|negra|baja en sal|espesa|fina';
 // Lo que no lleva gluten aunque lo nombre: «X sin gluten», trigo sarraceno, fideos de arroz, harina de maíz, tamari…
 const NO_GLUTEN_DETRAS = /^\s+(sin gluten|de (arroz|ma[ií]z|garbanzos?|lentejas?|trigo sarraceno|miso|s[eé]samo|curry|tomate|gochujang|aceitunas|chile))/i;
 const NO_LACTOSA_DETRAS = /^\s+(sin lactosa|de (coco|tigre|almendras?|arroz|avena|soja|cacahuete)|vegetal|vegan[oa])/i;
@@ -70,7 +74,22 @@ function versionSinDe(palabras, adjetivos, sufijo, noDetras) {
 const sinLactosaEnTexto = versionSinDe(LACTEOS, ADJ_LACTEO, 'sin lactosa', NO_LACTOSA_DETRAS);
 // «Pan de espelta de masa madre o sin gluten»: el plato ya da la opción; se queda la versión sin gluten.
 const O_SIN_GLUTEN = /\b(pan|pasta|harina)\b[^,·()]*?\s+o\s+sin gluten/gi;
-const sinGlutenEnTexto = versionSinDe(CON_GLUTEN, ADJ_GLUTEN, 'sin gluten', NO_GLUTEN_DETRAS);
+const soloVersionSinGluten = versionSinDe(CON_GLUTEN, ADJ_GLUTEN, 'sin gluten', NO_GLUTEN_DETRAS);
+// Bulgur y cuscús no tienen versión sin gluten: pasan a quinoa (Javi, revisión del PR #41), también en el nombre
+// («tabulé de quinoa»). La quinoa se cuece; no basta con hidratarla.
+const CEREAL = '(?:bulgur|cusc[uú]s)(?:\\s+(?:fino|integral|grueso))?';
+const A_QUINOA = [
+  [new RegExp(`\\bhidrata(?:\\s+el)?\\s+${CEREAL}\\b`, 'gi'), 'cuece la quinoa'],
+  [new RegExp(`\\b(del|al|el)\\s+${CEREAL}\\b`, 'gi'), (m, a) => `${{ del: 'de la', al: 'a la', el: 'la' }[a.toLowerCase()]} quinoa`],
+  [new RegExp(`\\b${CEREAL}\\b`, 'gi'), 'quinoa'],
+];
+const aQuinoa = (t) => {
+  let r = t;
+  for (const [re, por] of A_QUINOA) r = r.replace(re, (...a) => { const x = typeof por === 'function' ? por(...a) : por; return /^[A-ZÁÉÍÓÚ]/.test(a[0]) ? x[0].toUpperCase() + x.slice(1) : x; });
+  return r;
+};
+/** Versión sin gluten de un texto: «… sin gluten», la opción sin gluten si el plato ya la da, y bulgur o cuscús → quinoa. */
+const sinGlutenEnTexto = (t) => (t == null ? t : soloVersionSinGluten(aQuinoa(String(t).replace(O_SIN_GLUTEN, '$1 sin gluten'))));
 // Para detectar: se borran las versiones «sin» (el ingrediente, sus adjetivos y el «sin X») y las excepciones.
 // Hasta 5 palabras entre el ingrediente y el «sin X», sin saltar «y», «e», «o», «con» ni signos («pan integral para
 // burger sin gluten», «queso bajo en grasa sin lactosa»).
@@ -102,7 +121,7 @@ function calcularQuitados(profile) {
   }
   const intol = new Set((profile && profile.intolerances) || []);
   if (intol.has('huevo')) out.push({ clave: 'huevo', intolerancia: 'huevo', etiqueta: 'intolerancia: huevo', afecta: (t) => tieneAlergeno(t, 'huevo'), palabras: 'huevos?|claras?|yemas?' });
-  if (intol.has('lactosa')) out.push({ clave: 'lactosa', intolerancia: 'lactosa', etiqueta: 'intolerancia: lactosa', afecta: (t) => tieneAlergeno(sinExcepcionesLactosa(t), 'lactosa'), palabras: LACTEOS });
+  if (intol.has('lactosa')) out.push({ clave: 'lactosa', intolerancia: 'lactosa', etiqueta: 'intolerancia: lactosa', afecta: (t) => { const x = sinExcepcionesLactosa(t); return tieneAlergeno(x, 'lactosa') || RE_CROQUETAS.test(x); }, palabras: LACTEOS });
   if (intol.has('gluten')) out.push({ clave: 'gluten', intolerancia: 'gluten', etiqueta: 'intolerancia: gluten', afecta: (t) => { const x = sinExcepcionesGluten(t); return tieneAlergeno(x, 'gluten') || GLUTEN_LISTA.test(x); }, palabras: CON_GLUTEN });
   return out;
 }
@@ -388,7 +407,7 @@ export function adaptarComidaQuitar(meal, quitados) {
     // Lactosa y gluten: cada ingrediente pasa a su versión «sin»; lo que no la tiene se queda y lo ve la red de
     // seguridad. Nunca se quita ni se cambia por otra cosa.
     if (q.intolerancia === 'lactosa' || q.intolerancia === 'gluten') {
-      const sinX = q.intolerancia === 'lactosa' ? sinLactosaEnTexto : (t) => sinGlutenEnTexto(t == null ? t : String(t).replace(O_SIN_GLUTEN, '$1 sin gluten'));
+      const sinX = q.intolerancia === 'lactosa' ? sinLactosaEnTexto : sinGlutenEnTexto;
       const antesTexto = textoDe(m);
       const n0 = hechos.length;
       mapTextos(sinX);

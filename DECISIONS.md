@@ -5266,7 +5266,7 @@ El catálogo tiene 126 platos de los recetarios, 29 de ellos ocasionales, que sa
 
 ## D-127 — [2026-12-17] Quitar ingredientes en vez de quitar platos; intolerancias a lactosa y gluten con la versión «sin» (amplía D-103, D-104 y D-110)
 
-Decide: Javi (2026-12-16 y 2026-12-17). Rama `motor/quitar-ingredientes`, PR #41. Datos: `sustitutos.csv` e `ingredientes-por-plato.csv` de Javi (`scripts/quitar-ingredientes/generar.mjs` → `src/data/sustitutos.js` y `src/data/protagonistas.js`).
+Decide: Javi (2026-12-16 y 2026-12-17; quinoa y croquetas, en la revisión del PR #41). Rama `motor/quitar-ingredientes`, PR #41. Datos: `sustitutos.csv` e `ingredientes-por-plato.csv` de Javi (`scripts/quitar-ingredientes/generar.mjs` → `src/data/sustitutos.js` y `src/data/protagonistas.js`).
 
 Decisión
 1. **Alimento eliminado** (la persona no come X): el plato se adapta en vez de desaparecer, salvo que X sea su protagonista.
@@ -5287,16 +5287,17 @@ Decisión
    - **Red de seguridad.** Si tras adaptar X sigue en algún texto, el plato no sale (`_fueraQuitar`).
 2. **Intolerancias** (corrección de Javi del 2026-12-17: no se tratan como alimentos eliminados):
    - **Huevo:** se adapta quitándolo, como un alimento eliminado.
-   - **Lactosa:** no se quita ningún lácteo. Cada uno pasa a su versión sin lactosa: queso → «queso … sin lactosa» (mozzarella, parmesano, feta…), leche, yogur, nata, mantequilla y bechamel → «… sin lactosa». La proteína del plato no cambia.
+   - **Lactosa:** no se quita ningún lácteo. Cada uno pasa a su versión sin lactosa: queso → «queso … sin lactosa» (mozzarella, parmesano, feta…), leche, yogur, nata, mantequilla y bechamel → «… sin lactosa». Las croquetas de jamón (y las demás croquetas) → «Croquetas de jamón sin lactosa», en la compra, el nombre y el resto del texto, igual que con el gluten. La proteína del plato no cambia.
    - **Gluten (celíaco):** cada ingrediente con gluten pasa a su versión sin gluten, no a otra cosa:
      - harina → harina sin gluten (no maicena);
      - pan, pan rallado y picatostes → «… sin gluten»;
      - masa de empanada o de pizza, obleas y placas de canelón o de lasaña → «… sin gluten»;
      - pasta, fideos y gnocchi → «… sin gluten»;
      - salsa de soja → «Salsa de soja sin gluten, tamari»;
-     - cerveza → cerveza sin gluten.
+     - cerveza → cerveza sin gluten;
+     - bulgur y cuscús, que no tienen versión sin gluten → quinoa, también en el nombre visible («Falafel con tabulé de quinoa…»); «hidrata el bulgur» pasa a «cuece la quinoa».
 
-     Solo se queda fuera lo que no tiene versión sin gluten: seitán, bulgur y cuscús.
+     Solo se queda fuera lo que no tiene versión sin gluten ni sustituto: el seitán.
      El control final sigue: la lista explícita de Javi y después `alergenosDeTexto`, con el texto completo del plato adaptado. Ninguno de los dos cuenta como gluten «X sin gluten», el tamari, el trigo sarraceno ni la pasta, los fideos o la harina de arroz, maíz o legumbres (excepciones en `alergenos.js` y `quitar.js`).
    - **Frutos secos, sésamo, pescado, marisco y soja:** siguen quitando el plato entero.
 3. **SIBO + alimento eliminado.** El filtro del catálogo mira el texto ya adaptado (dieta, SIBO y quitar). Con SIBO y «sin ajo» salen los mismos platos que con SIBO solo.
@@ -5318,16 +5319,17 @@ Medido (`scripts/banco/medicion/quitar-ingredientes/resumen.md`)
   - sin huevo 289 → 312;
   - sin guisantes 361 → 367;
   - sin queso 338 → 348.
-- **Celíaco:** 269 → 366. Sigue fuera 1 plato, el falafel con tabulé de bulgur. Cuscús y seitán solo salen en platos de dieta.
-- **Sin lactosa:** 315 → 366. Sigue fuera 1 plato, las croquetas caseras de jamón: lo quita la ficha y el texto no nombra ningún lácteo que adaptar.
+- **Celíaco:** 269 → 367, el catálogo entero; no queda fuera ningún plato. El seitán solo sale en platos veganos: con celíaco y dieta vegana, los 5 de seitán quedan fuera. Hoy no hay ningún plato con cuscús.
+- **Sin lactosa:** 315 → 367, el catálogo entero; no queda fuera ningún plato.
 - **Días sin proteína en el banco:**
-  - sin lactosa: 8 en main, 13 en la primera versión, 10 ahora. El medidor lee los mismos ingredientes con los mismos gramos; los 2 días de más vienen de que el walk elige entre 51 platos más;
-  - celíaco: 16 → 16.
+  - sin lactosa: 8 en main, 13 en la primera versión, 10 con la versión «sin» y 11 con las croquetas. El medidor lee los mismos ingredientes con los mismos gramos; los días de más vienen de que el walk elige entre 52 platos más;
+  - celíaco: 16 en main, 18 ahora;
+  - las croquetas de jamón tienen poca proteína (15-19 g en la comida): están en 1 de esos 11 días y en 2 de los 18.
 - **`generarPlan`, una semana, media de 10** (main → rama):
-  - sin restricciones: 129 → 124 ms;
-  - sin huevo: 98 → 130 ms;
-  - sin ajo: 85 → 198 ms;
-  - celíaco: 115 → 212 ms.
+  - sin restricciones: 129 → 127 ms;
+  - sin huevo: 98 → 122 ms;
+  - sin ajo: 85 → 193 ms;
+  - celíaco: 115 → 220 ms.
 
   Lo que sube es unos 50 ms de adaptar el catálogo entero en `filtrarCatalogo`. El resto viene de que hay más platos: con todos los platos, el walk tarda lo mismo que en el perfil sin restricciones.
 - **Línea base del banco**, regenerada:
@@ -5336,8 +5338,6 @@ Medido (`scripts/banco/medicion/quitar-ingredientes/resumen.md`)
   - en los omnívoros y el ancla, solo la frase arreglada.
 
 Pendiente
-- Cuscús y bulgur para celíaco. Propuesta: quinoa en los dos. El seitán, sin sustituto.
-- Croquetas de jamón para sin lactosa.
 - Platos que pierden sus aromáticos (con ajo y cebolla a la vez, 2 pierden 3 o más contando la cebolla).
 - Desayunos y tentempiés.
 

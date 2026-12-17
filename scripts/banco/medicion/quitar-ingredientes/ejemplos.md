@@ -10,11 +10,10 @@ Cuenta, en los platos adaptados del perfil estándar, las líneas de la compra q
 
 ## 2. celiaco-2400: versión sin gluten
 
-Platos de comida o cena: 269 → 366. Adaptados: 96. Entran 97; salen 0.
+Platos de comida o cena: 269 → 367. Adaptados: 97. Entran 98; salen 0.
 
 Siguen fuera:
 
-- Falafel con tabulé de bulgur y yogur de menta: intolerancia: gluten (queda en el texto tras adaptar) («Falafel con tabulé de bulgur y yogur de menta»)
 
 | Plato | Cambios |
 |---|---|
@@ -63,7 +62,7 @@ Siguen fuera:
 | Hamburguesa de pollo con pan integral y patatas gajo | Pan integral para burger → Pan integral para burger sin gluten |
 | Carpaccio de ternera con rúcula, parmesano y pan | Pan integral → Pan integral sin gluten |
 | Pollo crujiente al airfryer con boniato asado | Pan rallado integral → Pan rallado integral sin gluten |
-| Croquetas caseras de jamón al airfryer con ensalada | Croquetas caseras de jamón congeladas → Croquetas caseras sin gluten de jamón congeladas |
+| Croquetas caseras de jamón al airfryer con ensalada | Croquetas caseras de jamón congeladas → Croquetas caseras de jamón congeladas sin gluten |
 | Nuggets caseros de pollo al airfryer con patata gajo | Pan rallado integral → Pan rallado integral sin gluten |
 | Huevos rellenos de atún con ensalada | gluten → sin gluten |
 | Espárragos con mayonesa, atún y huevo duro | Pan integral → Pan integral sin gluten |
@@ -71,6 +70,7 @@ Siguen fuera:
 | Pollo teriyaki con arroz jazmín y verduras | Salsa de soja → Salsa de soja sin gluten, tamari |
 | Sopa castellana con jamón serrano y huevo pochado | Pan de pueblo → Pan de pueblo sin gluten |
 | Berberechos al vapor con limón y pan tostado | Pan de pueblo → Pan de pueblo sin gluten |
+| Falafel con tabulé de bulgur y yogur de menta | Bulgur fino → Quinoa; Pita integral → Pita integral sin gluten |
 | Sardinas a la plancha con escalivada y pan tostado | Pan de pueblo o integral → Pan de pueblo sin gluten o integral |
 | Mejillones en salsa verde con pan de pueblo | Harina de trigo → Harina sin gluten; Pan de pueblo → Pan de pueblo sin gluten |
 | Pita de pollo a la harissa con ensalada árabe y yogur | Pita integral → Pita integral sin gluten |
@@ -117,11 +117,10 @@ Siguen fuera:
 
 ## 2. sin-lactosa-2000: versión sin lactosa
 
-Platos de comida o cena: 315 → 366. Adaptados: 51. Entran 51; salen 0.
+Platos de comida o cena: 315 → 367. Adaptados: 52. Entran 52; salen 0.
 
 Siguen fuera:
 
-- Croquetas caseras de jamón al airfryer con ensalada: lactosa (lo dice la ficha del plato; el texto no nombra ningún ingrediente que adaptar)
 
 | Plato | Cambios |
 |---|---|
@@ -152,6 +151,7 @@ Siguen fuera:
 | Hamburguesa de pavo con pan integral y patatas gajo | Yogur natural → Yogur natural sin lactosa |
 | Hamburguesa de pollo con pan integral y patatas gajo | Yogur natural → Yogur natural sin lactosa |
 | Carpaccio de ternera con rúcula, parmesano y pan | Parmesano en lascas → Parmesano sin lactosa en lascas |
+| Croquetas caseras de jamón al airfryer con ensalada | Croquetas caseras de jamón congeladas → Croquetas caseras de jamón congeladas sin lactosa |
 | Nuggets caseros de pollo al airfryer con patata gajo | Parmesano → Parmesano sin lactosa; Mostaza dulce o yogur natural → Mostaza dulce o yogur natural sin lactosa |
 | Verduras crujientes al airfryer con pollo | Yogur natural → Yogur natural sin lactosa |
 | Falafel con tabulé de bulgur y yogur de menta | Yogur griego natural → Yogur griego natural sin lactosa |

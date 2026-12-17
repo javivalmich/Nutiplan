@@ -154,73 +154,73 @@
     },
     {
       "perfil": "celiaco-2400",
-      "sinQuitar": 366,
+      "sinQuitar": 367,
       "alimentos": {
         "ajo": {
-          "quedan": 364,
+          "quedan": 365,
           "quitadosPorAlimento": 2,
-          "adaptados": 251
+          "adaptados": 252
         },
         "cebolla": {
-          "quedan": 365,
+          "quedan": 366,
           "quitadosPorAlimento": 1,
-          "adaptados": 186
+          "adaptados": 187
         },
         "tomate": {
-          "quedan": 320,
+          "quedan": 321,
           "quitadosPorAlimento": 46,
-          "adaptados": 126
+          "adaptados": 127
         },
         "huevo": {
-          "quedan": 311,
+          "quedan": 312,
           "quitadosPorAlimento": 55,
-          "adaptados": 79
+          "adaptados": 80
         },
         "guisantes": {
-          "quedan": 366,
+          "quedan": 367,
           "quitadosPorAlimento": 0,
-          "adaptados": 101
+          "adaptados": 102
         },
         "queso": {
-          "quedan": 347,
+          "quedan": 348,
           "quitadosPorAlimento": 19,
-          "adaptados": 84
+          "adaptados": 85
         }
       }
     },
     {
       "perfil": "sin-lactosa-2000",
-      "sinQuitar": 366,
+      "sinQuitar": 367,
       "alimentos": {
         "ajo": {
-          "quedan": 364,
+          "quedan": 365,
           "quitadosPorAlimento": 2,
-          "adaptados": 226
+          "adaptados": 227
         },
         "cebolla": {
-          "quedan": 365,
+          "quedan": 366,
           "quitadosPorAlimento": 1,
-          "adaptados": 152
+          "adaptados": 153
         },
         "tomate": {
-          "quedan": 320,
+          "quedan": 321,
           "quitadosPorAlimento": 46,
-          "adaptados": 100
+          "adaptados": 101
         },
         "huevo": {
-          "quedan": 311,
+          "quedan": 312,
           "quitadosPorAlimento": 55,
-          "adaptados": 62
+          "adaptados": 63
         },
         "guisantes": {
-          "quedan": 366,
+          "quedan": 367,
           "quitadosPorAlimento": 0,
-          "adaptados": 57
+          "adaptados": 58
         },
         "queso": {
-          "quedan": 343,
+          "quedan": 344,
           "quitadosPorAlimento": 19,
-          "adaptados": 28
+          "adaptados": 29
         }
       }
     },

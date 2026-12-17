@@ -14,7 +14,7 @@
 //     brotes de soja).
 import { alergenosDeTexto } from '../engine2/nutrientes/alergenos.js';
 
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
 const ALUBIAS = /alubia|frijol|habichuela|judias? (blanca|pinta|roja|negra)|fabes|fabada/;
 const SINONIMOS = Object.freeze([
@@ -29,7 +29,7 @@ const SINONIMOS = Object.freeze([
 // diminutivos en -illo/-ito («ajillo», «tomatitos»), y algunos derivados que no salen de la regla.
 const LETRA = 'a-z\u00f1';
 const escapar = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function formas(w) {
+export function formas(w) {
   const sing = /es$/.test(w) && w.length > 4 ? [w.slice(0, -2), w.slice(0, -1)] : /s$/.test(w) && w.length > 3 ? [w.slice(0, -1)] : [];
   const out = new Set([w, ...sing]);
   for (const b of [w, ...sing]) {

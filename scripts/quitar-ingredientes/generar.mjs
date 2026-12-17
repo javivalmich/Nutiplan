@@ -68,6 +68,10 @@ for (const p of PLATOS_DIETA) idsCatalogo.set(p.identity.id, { id: p.identity.id
 const filaDeTitulo = new Map(HOJA.map((h) => [h.plato, h.fila_hoja]));
 const comboDeFila = new Map(RECETARIOS_COMBOS.map((c) => [c.recetarios.fila, c]));
 
+// Platos de la hoja a los que el catálogo añadió una proteína que el CSV no recoge (filas 38, 39, 114 y 115).
+// Decisión de Javi (2026-12-16): esa proteína también es protagonista.
+const PROTEINA_ANADIDA = Object.freeze({ 38: 'Huevo', 39: 'Huevo', 115: 'Huevo', 114: 'Lacón' });
+
 const protagonistas = {};
 const sinCasar = [];
 const casadosOtroTitulo = [];
@@ -75,6 +79,7 @@ const vistos = new Set();
 for (const f of porPlato) {
   if (f.origen === 'Catálogo (plantilla)') { vistos.add(f.id); continue; }
   let id = null;
+  let filaHoja = null;
   if (f.origen === 'Catálogo (redactado)') {
     if (idsCatalogo.has(f.id)) id = f.id;
   } else if (f.origen === 'Hoja (libros)') {
@@ -82,6 +87,7 @@ for (const f of porPlato) {
     const combo = fila != null ? comboDeFila.get(fila) : null;
     if (combo) {
       id = combo.identity.id;
+      filaHoja = fila;
       if (combo.identity.title !== f.plato) casadosOtroTitulo.push({ fila, csv: f.plato, catalogo: combo.identity.title });
     } else sinCasar.push({ origen: f.origen, id: f.id, plato: f.plato, motivo: fila == null ? 'título sin fila en la hoja' : `fila ${fila} sin combo (no entró al catálogo)` });
   } else throw new Error(`origen desconocido «${f.origen}»`);
@@ -91,7 +97,8 @@ for (const f of porPlato) {
   }
   if (protagonistas[id]) throw new Error(`plato repetido en el CSV: ${id}`);
   vistos.add(id);
-  protagonistas[id] = { protagonistas: lista(f.protagonista), seQuita: lista(f.se_quita), seCambia: cambios(f.se_cambia) };
+  const anadida = PROTEINA_ANADIDA[filaHoja];
+  protagonistas[id] = { protagonistas: [...lista(f.protagonista), ...(anadida ? [anadida] : [])], seQuita: lista(f.se_quita), seCambia: cambios(f.se_cambia) };
 }
 const sinFila = [...idsCatalogo.values()].filter((d) => !vistos.has(d.id)).map((d) => ({ id: d.id, nombre: d.nombre, reserva: !!d.reserva, dieta: d.dieta || null }));
 

@@ -17,7 +17,7 @@ const R = (s) => new RegExp(s, 'i');
 export const ALERGENOS = Object.freeze({
   gluten: {
     si: R('\\bpan\\b|pan de|pan integral|pan rallado|baguette|brioche|pita|tortilla (integral|de trigo)|wrap|pasta|espagueti|macarr|tallar|lasa[ñn]a|fideo|fideu|harina|cusc[uú]s|bulgur|seit[aá]n|cebada|centeno|espelta|trigo|avena|muesli|granola|cereal|galleta|bizcocho|\\bmasas?\\b|empanad|hojaldre|croqueta|rebozad|empanizad|gyoza|ramen|udon|cerveza|salsa de soja|soja baja|teriyaki|ponzu|tostada|picatoste|gnocchi|[ñn]oqui|bechamel|tempura|panko|canel[oó]n|canelones|placas de (canel|lasa)'),
-    no: R('(\\S+ )?(de |integral )?sin gluten|(cancha|ma[ií]z|almendras?|semillas?|s[eé]samo|pipas?|cacahuetes?|frutos secos) tostad[ao]s?|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas)|fideos de arroz|harina de (ma[ií]z|arroz|garbanzo)|tortillas? de ma[ií]z|pan de ma[ií]z|tamari'),
+    no: R('pan rallado sin gluten|(\\S+ )?(de |integral )?sin gluten|(cancha|ma[ií]z|almendras?|semillas?|s[eé]samo|pipas?|cacahuetes?|frutos secos) tostad[ao]s?|pasta de (miso|s[eé]samo|curry|tomate|gochujang|aceitunas)|fideos de arroz|harina de (ma[ií]z|arroz|garbanzo)|tortillas? de ma[ií]z|pan de ma[ií]z|tamari'),
   },
   lactosa: {
     si: R('leche|yogur|queso|mozzarella|parmesano|feta|reques[oó]n|ricotta|burrata|mantequilla|nata\\b|bechamel|k[eé]fir|skyr|batido de|cuajada|natillas|helado|crema de leche|ghee'),

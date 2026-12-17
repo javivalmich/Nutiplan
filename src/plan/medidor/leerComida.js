@@ -147,7 +147,7 @@ const RECONOCER = [
   [/r[aá]banos?|rabanitos?/, 'rabanito'],
   [/alcaparra/, 'alcaparra'],
   [/^brotes verdes|can[oó]nigos/, 'brotes_verdes'],
-  [/jud[ií]as verdes/, 'judia_verde'],
+  [/jud[ií]as? verdes?/, 'judia_verde'], // «Judía verde» en singular: sustituto de la tabla (D-127)
   [/lechuga|mezclum|r[uú]cula/, 'lechuga'],
   [/pepinillo/, 'pepinillo'],
   [/pepino/, 'pepino'],

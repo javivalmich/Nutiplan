@@ -4184,7 +4184,8 @@ export const PROTAGONISTAS = Object.freeze({
   "rec_judias_verdes_con_tomate": {
     "protagonistas": [
       "Judía verde",
-      "Tomate triturado"
+      "Tomate triturado",
+      "Huevo"
     ],
     "seQuita": [
       "Ajo",
@@ -4199,7 +4200,8 @@ export const PROTAGONISTAS = Object.freeze({
   },
   "rec_acelgas_con_patata_y_pimenton": {
     "protagonistas": [
-      "Acelgas"
+      "Acelgas",
+      "Huevo"
     ],
     "seQuita": [
       "Ajo",
@@ -5366,7 +5368,8 @@ export const PROTAGONISTAS = Object.freeze({
   "rec_repollo_con_patatas": {
     "protagonistas": [
       "Repollo",
-      "Patata"
+      "Patata",
+      "Lacón"
     ],
     "seQuita": [
       "Ajo",
@@ -5376,7 +5379,8 @@ export const PROTAGONISTAS = Object.freeze({
   },
   "rec_judias_verdes_con_jamon": {
     "protagonistas": [
-      "Judía verde"
+      "Judía verde",
+      "Huevo"
     ],
     "seQuita": [
       "Jamón serrano en taquitos"

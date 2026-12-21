@@ -193,7 +193,7 @@ describe('la comida doble con una sola comida principal, con SIBO y con dietas',
     const aove = /^AOVE \(\d+ ml\)/;
     expect(c1.some((l) => aove.test(l))).toBe(true);
     expect(c2.some((l) => aove.test(l))).toBe(true);
-    expect([m.p1, m.p2, ...m.shopping].join(' · ')).not.toMatch(/\bajos?\b|aromatizado/i);
+    expect(([m.p1, m.p2, ...m.shopping].join(' · ')).replace(/sin (cebolla ni )?ajo\b/gi, ' ')).not.toMatch(/\bajos?\b|aromatizado/i);
     // Ya adaptada: volver a pasarla por la adaptación no la toca.
     expect(adaptarSiProcede(m, sibo)).toBe(m);
     // Y las raciones la vuelven a escribir adaptada, plato a plato.

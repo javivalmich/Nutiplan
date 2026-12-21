@@ -18,7 +18,7 @@ const CASOS = [
     "pasos": [
       {
         "original": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade ajo, perejil y guindilla, media cebolla picada y un vaso de agua o caldo, y cuécela a fuego suave 40-45 min (15 min en olla exprés).",
-        "adaptado": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo, y cuécela a fuego suave 40-45 min (15 min en olla exprés)."
+        "adaptado": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo casero sin cebolla ni ajo, y cuécela a fuego suave 40-45 min (15 min en olla exprés)."
       }
     ]
   },
@@ -29,7 +29,7 @@ const CASOS = [
     "pasos": [
       {
         "original": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade ajo, perejil y guindilla, media cebolla picada y un vaso de agua o caldo, y cuécela a fuego suave 40-45 min (15 min en olla exprés).",
-        "adaptado": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo, y cuécela a fuego suave 40-45 min (15 min en olla exprés)."
+        "adaptado": "Trocea la ternera y dórala en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo casero sin cebolla ni ajo, y cuécela a fuego suave 40-45 min (15 min en olla exprés)."
       }
     ]
   },
@@ -40,7 +40,7 @@ const CASOS = [
     "pasos": [
       {
         "original": "Trocea el bacalao y dóralo en una cazuela con un poco del aceite. Añade ajo, perejil y guindilla, media cebolla picada y un vaso de agua o caldo, y cuécelo a fuego suave 8-10 min.",
-        "adaptado": "Trocea el bacalao y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo, y cuécelo a fuego suave 8-10 min."
+        "adaptado": "Trocea el bacalao y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo casero sin cebolla ni ajo, y cuécelo a fuego suave 8-10 min."
       }
     ]
   },
@@ -51,7 +51,7 @@ const CASOS = [
     "pasos": [
       {
         "original": "Trocea el conejo y dóralo en una cazuela con un poco del aceite. Añade ajo, perejil y guindilla, media cebolla picada y un vaso de agua o caldo, y cuécelo a fuego suave 35-40 min.",
-        "adaptado": "Trocea el conejo y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo, y cuécelo a fuego suave 35-40 min."
+        "adaptado": "Trocea el conejo y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo casero sin cebolla ni ajo, y cuécelo a fuego suave 35-40 min."
       }
     ]
   },
@@ -62,7 +62,7 @@ const CASOS = [
     "pasos": [
       {
         "original": "Trocea el lomo y dóralo en una cazuela con un poco del aceite. Añade ajo, perejil y guindilla, media cebolla picada y un vaso de agua o caldo, y cuécelo a fuego suave 30 min.",
-        "adaptado": "Trocea el lomo y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo, y cuécelo a fuego suave 30 min."
+        "adaptado": "Trocea el lomo y dóralo en una cazuela con un poco del aceite. Añade perejil y guindilla, media cebolleta (parte verde) picada y un vaso de agua o caldo casero sin cebolla ni ajo, y cuécelo a fuego suave 30 min."
       }
     ]
   },
@@ -157,6 +157,8 @@ const CASOS = [
 ];
 
 // Palabras que pueden desaparecer de un paso: el ajo y lo que solo describe el ajo.
+// «Caldo casero sin cebolla ni ajo» y «mayonesa sin ajo» (D-128) no llevan ajo.
+const sinDecirSin = (t) => t.replace(/sin (cebolla ni )?ajo\b/gi, ' ');
 const DEL_AJO = new Set(['ajo', 'ajos', 'laminado', 'picado', 'machacado', 'ajada', 'dora', 'sofríe', 'saltea', 'pocha', 'añade', 'echa', 'que', 'sin', 'hasta', 'dorado', 'dore', 'la', 'el', 'los', 'las', 'en', 'y', 'cebolla']);
 const palabras = (s) => s.toLowerCase().match(/[a-záéíóúñü]+/g) || [];
 
@@ -192,7 +194,7 @@ describe('SIBO: de la frase del ajo solo se quita el ajo (13 platos)', () => {
         expect(perdidas, p.original).toEqual([]);
       }
       const todo = [a.title, a.p1, a.p2, ...a.shopping, ...a.recipe.filter((x) => typeof x === 'string')].join(' · ');
-      expect(todo).not.toMatch(/\bajos?\b|ajillo|aromatizado|aceite de ajo/i);
+      expect(sinDecirSin(todo)).not.toMatch(/\bajos?\b|ajillo|aromatizado|aceite de ajo/i);
     });
   });
 });

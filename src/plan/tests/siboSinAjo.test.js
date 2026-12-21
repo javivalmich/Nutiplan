@@ -74,7 +74,7 @@ describe('SIBO: un plan sin ajo', () => {
         if (!m || !m.adaptadoFodmap) continue;
         vistas++;
         const donde = `${w} ${d.name} ${m.time}: ${m.title}`;
-        expect(textoDe(m) + ' · ' + compraDe(m), donde).not.toMatch(/\bajos?\b|ajillo|aromatizado|aceite de ajo/i);
+        expect((textoDe(m) + ' · ' + compraDe(m)).replace(/sin (cebolla ni )?ajo\b/gi, ' '), donde).not.toMatch(/\bajos?\b|ajillo|aromatizado|aceite de ajo/i);
         if (/\baove\b|aceite de oliva/i.test(textoDe(m))) expect(compraDe(m), donde).toMatch(/\baove\b|aceite de oliva/i);
         if (/aceite de girasol/i.test(textoDe(m))) expect(compraDe(m), donde).toMatch(/aceite de girasol/i);
       }

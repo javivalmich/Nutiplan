@@ -5,7 +5,8 @@
 //   1. adaptarTextoFodmap: cambia lo que tiene sustituto de uso habitual en
 //      dietas bajas en FODMAP: el ajo se quita sin sustituto (D-125), la cebolla y el puerro pasan a su parte verde,
 //      el trigo a sin gluten, los lácteos a sin lactosa y la miel a sirope de
-//      arce.
+//      arce. Desde D-128 (guía de la AEG), también el vinagre balsámico, la
+//      leche evaporada, el tomate frito, el caldo y la mayonesa.
 //   2. fodmapRestante: lo que queda alto en FODMAP y no tiene sustituto
 //      razonable porque es parte central del plato (legumbres, coliflor,
 //      setas, espárragos, alcachofa, aguacate, manzana, pera…, o un plato
@@ -78,7 +79,20 @@ const CAMBIOS = [
   [/\besp[aá]rragos?( verdes| trigueros)?\b/gi, 'judías verdes'],
   [/\s*[·,]\s*guisantes\b/gi, ''],
   [/\s+y\s+guisantes\b/gi, ''],
+  // Salsas y básicos de despensa (D-128, guía de la AEG).
+  [/\bvinagreta de m[oó]dena\b/gi, 'vinagreta de vinagre de vino'],
+  [/\bvinagre\s+(bals[aá]mico|de m[oó]dena)(\s+de m[oó]dena)?(?![a-záéíóúñ])/gi, 'vinagre de vino'],
+  [/\b((crema|reducci[oó]n|glaseado)\s+(de\s+)?)?bals[aá]mic[oa](\s+de m[oó]dena)?(?![a-záéíóúñ])/gi, 'vinagre de vino'],
+  [/\btomate frito(\s+casero)?\b/gi, 'tomate triturado casero'],
+  // El caldo que se compra o se echa. El que ya está en la olla («cubre con el caldo», «añade caldo caliente») es ese
+  // mismo y no se toca; tampoco el caldo gallego ni el de kombu. Conserva de qué es: lo necesitan las alergias (pescado).
+  [/\b(caldo|fumet)(\s+casero)?\s+de\s+(gallina o pollo|pollo|verduras?|pescado|marisco|carne|ave|gallina)\b(\s+(casero|umami)\b)?(?! con fideos| o pollo|\s*\uE000)/gi,
+    (m, que, c, tipo) => `${que.toLowerCase()} casero de ${tipo} sin cebolla ni ajo`],
+  [/\bcaldo hecho\b/gi, 'caldo ya hecho sin cebolla ni ajo'],
+  [/(?<!\b(el|del|al|ese|este|poco de)\s)\bcaldo(\s+casero)?(?=\s*(\(|[,.;·)]|$)|\s+(y|o)\s)/gi, 'caldo casero sin cebolla ni ajo'],
+  [/\bmayonesa\b(\s+(ligera|vegana|casera)\b)?(?!\s+(ligera|vegana|casera)\b)(?!\s*\uE001)/gi, (m) => `${m.toLowerCase()} sin ajo`],
   // Trigo, lácteos y miel.
+  [/\bleche(\s+sin lactosa)?\s+evaporada(\s+sin lactosa)?(\s+o bebida vegetal)?\b/gi, 'leche sin lactosa'],
   [/\bpan rallado( integral)?\b(?! sin gluten)/gi, 'pan rallado sin gluten'],
   [/\bpan\s+(integral|de pueblo|de centeno|blanco|de molde|brioche)(\s+para burger)?\b/gi, 'pan sin gluten'],
   [/\bpan\b(?! sin gluten| rallado)/gi, 'pan sin gluten'],
@@ -141,12 +155,19 @@ export function quitarAjoDeTexto(texto) {
 /** ¿La línea de la compra es solo ajo («Ajo (2 dientes)», «Ajo en polvo»)? */
 export const esSoloAjo = (linea) => SOLO_AJO.test(linea);
 
+// «Sin cebolla ni ajo» y «sin ajo» ya dicen lo que hay que decir: se apartan mientras se aplican los cambios para que
+// las reglas de la cebolla y del ajo no los toquen (tampoco al adaptar dos veces).
+const SIN_CEBOLLA_NI_AJO = '\uE000';
+const SIN_AJO = '\uE001';
+const guardarSin = (t) => t.replace(/\bsin cebolla ni ajo\b/gi, SIN_CEBOLLA_NI_AJO).replace(/\bsin ajo\b/gi, SIN_AJO);
+const devolverSin = (t) => t.replaceAll(SIN_CEBOLLA_NI_AJO, 'sin cebolla ni ajo').replaceAll(SIN_AJO, 'sin ajo');
+
 export function adaptarTextoFodmap(texto) {
   if (texto == null) return texto;
-  let t = String(texto);
-  for (const [re, por] of CAMBIOS) t = t.replace(re, (...args) => conMayuscula(args[0], sustituir(por, args)));
+  let t = guardarSin(String(texto));
+  for (const [re, por] of CAMBIOS) t = guardarSin(t.replace(re, (...args) => conMayuscula(args[0], sustituir(por, args))));
   for (const [re, por] of LIMPIEZA) t = t.replace(re, por);
-  t = t.replace(/\(parte verde\) \(/g, '(parte verde, ');
+  t = devolverSin(t).replace(/\(parte verde\) \(/g, '(parte verde, ');
   return t.trim().replace(/^[a-záéíóúñ]/, (c) => (/^[A-ZÁÉÍÓÚÑ]/.test(String(texto).trim()) ? c.toUpperCase() : c));
 }
 
@@ -181,11 +202,11 @@ export function adaptarCompraFodmap(lineas) {
   return adaptarCompra(lineas);
 }
 
-const RESTANTE = /lenteja|garbanzo|alubia|jud[ií]as? (blanca|pinta|roja|negra)|fabes|frijol|habichuela|guisante|hummus|falafel|\bhab(as?|itas?)\b|edamame|cusc[uú]s|bulgur|seit[aá]n|centeno|cebada|coliflor|champi[ñn]ones(?! en conserva)|champi[ñn][oó]n\b|\bsetas?\b|shiitake|esp[aá]rrago|alcachofa|aguacate|guacamole|anacardo|pistacho|manzana|\bperas?\b|mango|sand[ií]a|melocot[oó]n|ciruela|cereza|\bajo\b|ajillo|\bcebolla\b|sopa de cebolla|crema de puerro|inulina|agave|\bpasas\b|\buvas? pasas?\b|vino dulce|moscatel|oporto|pedro xim[eé]nez|\bapio\b/i;
+const RESTANTE = /lenteja|garbanzo|alubia|jud[ií]as? (blanca|pinta|roja|negra)|fabes|frijol|habichuela|guisante|hummus|falafel|\bhab(as?|itas?)\b|edamame|cusc[uú]s|bulgur|seit[aá]n|centeno|cebada|coliflor|champi[ñn]ones(?! en conserva)|champi[ñn][oó]n\b|\bsetas?\b|shiitake|esp[aá]rrago|alcachofa|aguacate|guacamole|anacardo|pistacho|manzana|\bperas?\b|mango|sand[ií]a|melocot[oó]n|ciruela|cereza|\bajo\b|ajillo|\bcebolla\b|sopa de cebolla|crema de puerro|inulina|agave|\bpasas\b|\buvas? pasas?\b|vino dulce|moscatel|oporto|pedro xim[eé]nez|\bapio\b|soja texturizada|(bebida|leche) de soja|tofu sedoso|reques[oó]n|ricotta|(?<!\b(casi|bien|est[eé]|quede|medio|poco|apenas|ya)\s)\bcuajada\b|\bk[eé]fir\b|\balmendras?\b|\bd[aá]til(es)?\b|\borej[oó]n(es)?\b|\bhigos? secos?\b/i;
 
 /** Lo alto en FODMAP que queda tras adaptar (null si nada). */
 export function fodmapRestante(texto) {
-  const t = String(texto || '').replace(/sin gluten|sin lactosa/gi, ' ');
+  const t = String(texto || '').replace(/sin gluten|sin lactosa|sin cebolla ni ajo|sin ajo/gi, ' ');
   const m = t.match(RESTANTE);
   return m ? m[0].toLowerCase() : null;
 }

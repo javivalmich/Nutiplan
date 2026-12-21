@@ -57,7 +57,8 @@ const formasDe = (p) => { if (!FORMAS.has(p)) FORMAS.set(p, formas(p)); return F
 export function eliminadoEn(texto, palabra) {
   const p = norm(palabra);
   if (!p) return false;
-  const t = norm(texto);
+  // «Caldo casero sin cebolla ni ajo», «mayonesa sin ajo» (SIBO, D-128): no los llevan.
+  const t = norm(texto).replace(/\bsin (cebolla ni )?ajo\b/g, ' ');
   if (palabraEn(t, p)) return true;
   const sing = formasDe(p);
   if (sing.some((x) => DERIVADOS[x] && DERIVADOS[x].test(t))) return true;

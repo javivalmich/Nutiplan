@@ -5343,3 +5343,33 @@ Pendiente
 
 Estado resultante
 Quitar un alimento ya no vacía el catálogo: el plato se adapta salvo que lo quitado sea su protagonista. Con intolerancia a la lactosa o al gluten, el plato es el mismo, con cada ingrediente en su versión «sin».
+
+## D-128 — [2026-12-21] SIBO: más alimentos que no se ofrecen y cambios de salsas y básicos, según la guía de la AEG (extiende D-104)
+
+Decide: Javi (2026-12-21). Rama `motor/sibo-guia-aeg`. D-104 y D-125 siguen vigentes.
+
+Contexto
+La guía de la AEG de dieta baja en FODMAP nombra alimentos que la adaptación a SIBO dejaba pasar. El archivo con el resumen de la guía no estaba disponible al implementar: la lista es la del encargo de Javi.
+
+Decisión
+1. **No se ofrecen** (`RESTANTE` en `fodmap.js`): soja texturizada, bebida de soja (también «leche de soja»), tofu sedoso, requesón, ricotta, cuajada, kéfir, almendra, pasas (ya estaban), dátiles, orejones e higos secos. No afecta al tofu firme, la salsa ni los brotes de soja, los higos frescos, ni a «casi cuajada» en las tortillas.
+2. **Cambian** (`CAMBIOS`), solo el trozo afectado de cada frase, como en D-125:
+   - vinagre balsámico o de Módena → vinagre de vino («vinagreta de Módena» → «vinagreta de vinagre de vino»);
+   - leche evaporada → leche sin lactosa. Antes quedaba «leche sin lactosa evaporada»;
+   - tomate frito → tomate triturado casero;
+   - caldo → «caldo casero sin cebolla ni ajo»; mayonesa → «mayonesa sin ajo».
+3. **El caldo conserva de qué es:** «Caldo casero de pescado sin cebolla ni ajo». Así el control de alérgenos sigue viendo el pescado en quien tiene SIBO y alergia. El fumet se trata igual. El caldo que ya está en la olla («cubre con el caldo») y los platos que se llaman caldo («caldo gallego») no se tocan.
+4. **«Sin ajo» y «sin cebolla ni ajo» no cuentan como ajo ni cebolla,** ni para SIBO ni en los alimentos eliminados (`eliminadoEn`). Sin esto, SIBO con «sin ajo» perdía 8 platos más.
+5. No queda «aromatizado» en ningún texto adaptado.
+
+Medido (`scripts/banco/medicion/sibo-guia-aeg/resumen.md`)
+- SIBO: 305 → 301 comidas y cenas, 25 → 22 desayunos, 12 → 9 tentempiés. No entra ninguno.
+- SIBO + vegetariana, 67 → 56; SIBO + vegana, 24 → 18. La semana sigue saliendo entera con engine2.
+- Banco: solo cambia `sibo-2000`; línea base regenerada. 0 comidas con vetados.
+
+Tests: `src/plan/tests/siboGuiaAeg.test.js`.
+
+Pendiente
+- **Aviso a las 4 semanas:** no hay dónde guardar la fecha de activación. Propuesta en el resumen, a la espera de Javi.
+- **Topes de cantidad por verdura:** gramos medidos en el resumen; faltan los límites de la guía.
+- **Alioli:** lleva ajo y se sigue ofreciendo con SIBO en la fideuá.

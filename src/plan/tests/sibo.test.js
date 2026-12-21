@@ -60,7 +60,7 @@ describe('planes con SIBO', { timeout: 120000 }, () => {
       for (const d of p.days) for (const m of d.meals) {
         if (!m) continue;
         expect(intoleranciasDe(m, P), `${d.name} ${m.time}: ${m.title}`).toEqual([]);
-        expect(texto(m)).not.toMatch(/\bajo\b|ajillo|aromatizado|\bcebolla\b|pan integral|yogur griego 0/i);
+        expect(texto(m).replace(/sin (cebolla ni )?ajo\b/gi, ' ')).not.toMatch(/\bajo\b|ajillo|aromatizado|\bcebolla\b|pan integral|yogur griego 0/i);
       }
     }
   });

@@ -8,6 +8,10 @@
 *.js text eol=lf
 *.jsx text eol=lf
 
+# Catálogo ratificado en D-028: su sha256 (exportCuadernoV5.js) es el del archivo con CRLF. Sin esta
+# regla, un clon nuevo (Mac o Windows) lo saca con LF, el hash no coincide y fallan los tests de phaseB2.
+scripts/phaseB2/output/dishes.json text eol=crlf
+
 # Binarios
 *.xlsx binary
 *.png binary
